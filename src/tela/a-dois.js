@@ -1,10 +1,10 @@
 // As cenas de dois: `p` chama e conduz, e `q` fica por conta dele (M.segurar) até a cena acabar. Se a pessoa pegar `q` no
 // meio, a cena para ali. Que cena serve para cada dupla, e as falas, estão em src/nucleo/entre-eles.js.
-import { VI, vTrufa } from '../joli-farm/render/modelos.js';
-import { vBiscoito, vBolinha } from '../joli-farm/render/bonecos.js';
+import { vBolinha } from '../joli-farm/render/bonecos.js';
 import * as E from '../nucleo/entre-eles.js';
 import { ate, esperar, rnd, sorteia } from '../nucleo/roteiro.js';
-import { RITMO, coisa } from './atores.js';
+import { RITMO } from './atores.js';
+import { coisa, lancheDe } from './objetos.js';
 
 const MAOS = ['✊', '✋', '✌️'];
 
@@ -22,7 +22,7 @@ function desenharSetinha() {
   return c;
 }
 
-export function criarADois(M, { calado, texto: falaDe, andar, posar, arremessar, chegarEm, LANCHES }) {
+export function criarADois(M, { calado, texto: falaDe, andar, posar, arremessar, chegarEm }) {
   const { palco, papel, folhas } = M;
   const sinal = v => (Math.random() < 0.5 ? -v : v);
   /** a fala de p para q, com o apelido */
@@ -292,8 +292,7 @@ export function criarADois(M, { calado, texto: falaDe, andar, posar, arremessar,
 
   dividir: cena('dividir', function* (p, q) {
     yield* dizer(p, q, E.DIVIDIR.chama);
-    const nome = LANCHES[p.quem], modelo = { trufa: vTrufa, biscoito: vBiscoito }[nome] ?? VI[nome];
-    const prato = quem => palco.por(coisa('lanche' + nome, modelo, 40), { x: quem.pos.x, z: quem.pos.y + 0.5, raio: 0.25, alto: 0.4 });
+    const prato = quem => palco.por(lancheDe(p.quem, 40), { x: quem.pos.x, z: quem.pos.y + 0.5, raio: 0.25, alto: 0.4 });
     const pratos = [prato(p), prato(q)];
     try {
       deFrente(p, q);

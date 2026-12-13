@@ -1,7 +1,7 @@
 // A bolinha da Luma quando é a pessoa que joga: ela se pega com o mouse, voa na velocidade em que foi solta, quica, rola e
 // bate nas beiradas da tela.
 import { vBolinha } from '../joli-farm/render/bonecos.js';
-import { coisa } from './atores.js';
+import { coisa } from './objetos.js';
 
 const GRAVIDADE = 9, QUIQUE = 0.55, ATRITO = 1.5, PARADA = 0.25;
 const RAIO = 4.9 / 46, NA_MAO = 0.3;

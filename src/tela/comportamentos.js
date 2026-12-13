@@ -2,7 +2,7 @@
 // `yield`: o que ele põe na tela ou na mão de alguém sai num `finally`.
 import * as THREE from 'three';
 import { VI, vSolo, vAboboraEd, vRamaAbobora, vTrufa, vTecoTeco, vHelice } from '../joli-farm/render/modelos.js';
-import { vBiscoito, vOsso, vCaneca, vCanecaJoli } from '../joli-farm/render/bonecos.js';
+import { vOsso, vCaneca, vCanecaJoli } from '../joli-farm/render/bonecos.js';
 import { ate, esperar, rnd, sorteia, sorteiaPeso } from '../nucleo/roteiro.js';
 import * as E from '../nucleo/entre-eles.js';
 import { maisNovo } from '../nucleo/familia.js';
@@ -10,10 +10,11 @@ import * as F from '../nucleo/falas.js';
 import { linguaDe } from '../nucleo/linguas.js';
 import { FAIXAS, RECADOS, avisoDaVersao } from '../nucleo/recados.js';
 import { BATISMO } from '../nucleo/voce.js';
-import { RITMO, coisa, vCaixote, vFumaca, vMacarrao, vMelanciona, vPrato, vTerrinha } from './atores.js';
+import { RITMO } from './atores.js';
 import { criarADois } from './a-dois.js';
 import { criarBola } from './bola.js';
 import { criarDisco } from './disco.js';
+import { coisa, lancheDe, vCaixote, vFumaca, vMacarrao, vMelanciona, vPrato, vTerrinha } from './objetos.js';
 
 const PRODUTOS = ['tomate', 'cenoura', 'milho', 'abobora', 'morango', 'alface', 'ovo', 'leite'];
 const LADO_A_LADO = 0.85;
@@ -22,7 +23,6 @@ const ESPERA_JOGADA = 14;
 // de onde ele corre para pular na poça, e até onde a lama espirra, em ladrilhos
 const DISTANCIA = 1.45, RESPINGO = 1.7;
 const porquinho = q => q.quem !== 'luma';
-const LANCHES = { ed: 'abobora', hud: 'morango', milton: 'milho', beto: 'tomate', pelucio: 'cenoura', patrinho: 'trufa', maurinho: 'ovo', picoca: 'alface', picolla: 'tomate', dani: 'melancia', kevin: 'milho', luma: 'biscoito' };
 
 export function criarComportamentos(M) {
   const { palco, papel, folhas } = M;
@@ -790,9 +790,9 @@ export function criarComportamentos(M) {
   },
   /** cai uma comida do lado dele, e ele come em três mordidas */
   *lanche(p) {
-    const falas = F.LANCHE[p.quem] || {}, nome = LANCHES[p.quem], modelo = { trufa: vTrufa, biscoito: vBiscoito }[nome] ?? VI[nome];
+    const falas = F.LANCHE[p.quem] || {};
     const [x, z] = palco.dentro(p.pos.x + (beirada(p) < 0 ? 0.9 : -0.9), p.pos.y + 0.1);
-    const comida = palco.por(coisa('lanche' + nome, modelo, 34), { x, z, raio: 0.25, alto: 0.5 }), { objeto } = comida;
+    const comida = palco.por(lancheDe(p.quem, 34), { x, z, raio: 0.25, alto: 0.5 }), { objeto } = comida;
     try {
       p.olhar(x, z);
       for (let y = 1.8, v = 0; y > 0;) { const dt = yield; v += 9 * dt; y -= v * dt; objeto.position.y = Math.max(0, y); }
@@ -897,5 +897,5 @@ export function criarComportamentos(M) {
     if (vez % 3 === 0) yield* dizer(p, F.CHAMADO); else yield* esperar(5);
   },
   };
-  return Object.assign(comportamentos, criarADois(M, { calado, texto, andar, posar, arremessar, chegarEm, LANCHES }));
+  return Object.assign(comportamentos, criarADois(M, { calado, texto, andar, posar, arremessar, chegarEm }));
 }
