@@ -19,7 +19,7 @@ const ESPERA_JOGADA = 14;
 // de onde ele corre para pular na poça, e até onde a lama espirra, em ladrilhos
 const DISTANCIA = 1.45, RESPINGO = 1.7;
 const porquinho = q => q.quem !== 'luma';
-const LANCHES = { ed: 'abobora', hud: 'morango', milton: 'milho', beto: 'tomate', pelucio: 'cenoura', patrinho: 'trufa', maurinho: 'ovo', picoca: 'alface', dani: 'melancia', luma: 'biscoito' };
+const LANCHES = { ed: 'abobora', hud: 'morango', milton: 'milho', beto: 'tomate', pelucio: 'cenoura', patrinho: 'trufa', maurinho: 'ovo', picoca: 'alface', dani: 'melancia', kevin: 'milho', luma: 'biscoito' };
 
 export function criarComportamentos(M) {
   const { palco, papel, folhas } = M;
@@ -202,7 +202,7 @@ export function criarComportamentos(M) {
       p.olharFrente();
       yield* posar(p, 'sentado', 1.1);
       const rola = yield* diz(p, F.LAMA.rola);
-      p.pose = 'rolando';
+      p.deLado(); p.pose = 'rolando';
       yield* esperar(0.3);
       cairNaLama(p, 18, 0.6);
       yield* chafurdar(p, 3.4, 0.54);
@@ -211,6 +211,7 @@ export function criarComportamentos(M) {
       p.pose = 'rolando';
       yield* chafurdar(p, Math.max(1.9, rola - 6.3), 0.62);
       p.pose = null;
+      p.olharFrente();
       cairNaLama(p, 10, 0.45);
       yield* esperar(0.7);
       yield* sacudir(p);
@@ -444,6 +445,42 @@ export function criarComportamentos(M) {
   },
 
   // a Picoça: cuida dos irmãos, e de quem está do outro lado da tela
+  // o Kevin: um susto em quem estiver por perto; sozinho, em quem está do outro lado da tela
+  *assustar(p) {
+    const q = M.companhia(p);
+    if (q) { yield* comportamentos.susto(p, q); return; }
+    p.olharFrente();
+    yield* dizer(p, F.KEVIN.trama);
+    const lado = beirada(p);
+    yield* irLaFora(p, lado, 2.2);
+    try {
+      p.pose = 'espreita'; p.ritmo = 0.26;
+      p.ir([palco.dentro(p.pos.x - lado * 2.6, p.pos.y + 0.6)]);
+      yield* ate(() => p.estado !== 'andando', 20);
+      p.olharFrente();
+      yield* esperar(0.9);
+      p.pose = 'buu'; p.pulo = 0.45;
+      yield* esperar((yield* diz(p, F.KEVIN.buu)) * 0.6);
+      papel.calar(p);
+      p.pose = 'rindo';
+      yield* dizer(p, F.KEVIN.ri);
+    } finally { p.pose = null; p.ritmo = RITMO.anda; }
+  },
+  /** sai, volta de lençol e assombra a tela até alguém ver as patinhas */
+  *assombrar(p) {
+    try {
+      yield* irLaFora(p, beirada(p), 1.6, () => p.fantasiar(true));
+      for (let i = 0; i < 3; i++) { yield* diz(p, F.KEVIN.fantasma); yield* andar(p, palco.lugar()); yield* esperar(0.6); }
+      const q = M.companhia(p);
+      p.olharFrente();
+      if (q) { q.conversarCom(p); yield* calado(p); yield* dizer(q, F.KEVIN.flagra); }
+      yield* calado(p);
+      p.pulo = 0.45; p.fantasiar(false);
+      yield* esperar(0.4);
+      p.pose = 'rindo';
+      yield* dizer(p, F.KEVIN.revela);
+    } finally { p.fantasiar(false); p.pose = null; }
+  },
   // o Dani: uma melancia do tamanho dele, de lanche
   *melancia(p) {
     p.olharFrente();

@@ -55,6 +55,10 @@ export const PEGA = { comeca: ['Tá com você, {n}!', 'Pega-pega! Conto até tr�
 export const DANCA = { chama: ['Essa é a nossa música, {n}!', 'Bora dançar, {n}?', 'Olha o passinho!'], fim: ['Arrasamos!', 'Que par! Oinc!', 'De novo! De novo!'] };
 export const JOKENPO = { chama: ['Jokenpô, {n}? Quem perder rega a horta!', 'Melhor de uma, {n}!'], ganha: ['Ganhei! Aoooa!', 'Eu li o seu pensamento!'], perde: ['Revanche!', 'Você demorou pra mostrar!'], empata: ['Empate! De novo!'] };
 export const SUSTO = { vai: ['Shhh...', 'Shhh... não conta nada.'], grita: ['BU!', 'BUUU!'], leva: ['AOOOOA!', 'SOCORRO!', 'QUE ISSO?!'], ri: ['Hahaha! A sua cara!', 'Caiu direitinho, {n}!'], reclama: ['Vou contar pra Picoça!', 'Meu coraçãozinho, {n}!'] };
+export const SUSTO_DO_KEVIN = {
+  grita: ['BUUU!', 'RÓÓÓNC! Te peguei!', 'BU-BU-BU!', 'Olha o lobisomem!'], leva: ['AAAH! Kevin!', 'Uiii! Kevin, seu arteiro!', 'Ai! Meu coração saiu pela boca!', 'De novo, Kevin?!'],
+  ri: ['Você tinha que ver a sua cara!', 'Caiu de novo, {n}!', 'Hahaha! Melhor susto do dia!', 'Placar: Kevin 1, {n} 0!'],
+};
 export const BOLA = { chama: ['Pensa rápido, {n}!', 'Bola, {n}?'], erra: ['Ai! Na testa não!', 'Opa... tava olhando a tela.'], ri: ['Hahaha! Desculpa!', 'Era pra usar a mão, {n}!'] };
 export const CARONA = { pede: ['{N}, me leva nas costas?', 'Cavalinho, {n}! Cavalinho!'], luma: ['Au! (quer colo)'], leva: ['Segura firme!', 'Sobe aí! Próxima parada: a lixeira.'], anda: ['Upa, upa!', 'Mais rápido!', 'Daqui eu vejo a tela toda!'], passeia: ['Au au! (orelhas no vento)'], desce: ['Ufa... você tá comendo bem, hein?', 'Fim da linha!'] };
 // o fotógrafo é o Hud: as falas dele sobre as fotos vêm da v1 (FALAS_HUD_FOTO, 055-recanto-fundo-mata.js)
@@ -71,6 +75,37 @@ export const DIVIDIR = { chama: ['Metade pra mim, metade pra você, {n}!', 'Sobr
 
 /** as conversas de cada dupla: [quem fala, o quê], na ordem. A chave são os dois nomes em ordem alfabética. */
 export const ENTRE = {
+  'ed+kevin': [
+    [['ed', 'Kevin, cadê o lençol do varal?'], ['kevin', 'Que lençol?'], ['ed', 'Esse que tá no seu rabicó.']],
+    [['kevin', 'Ed, olha atrás de você!'], ['ed', 'Não caio mais nessa.'], ['kevin', 'Então tá. A Luma que se vire com a abóbora.'], ['ed', 'LUMA!']],
+  ],
+  'hud+kevin': [
+    [['hud', 'Me ensina a dar susto?'], ['kevin', 'Regra um: não avisa antes.'], ['hud', 'Vou te assustar, tá?'], ['kevin', 'Hud.']],
+  ],
+  'kevin+milton': [
+    [['kevin', 'Dá pra dar susto do avião?'], ['milton', 'Negativo. Passageiro gritando é contra o manual.'], ['kevin', 'E piloto gritando?']],
+  ],
+  'beto+kevin': [
+    [['beto', 'Maninho, quanto quer pra não assustar a freguesia?'], ['kevin', 'Dois bombons.'], ['beto', 'Um e meio.'], ['kevin', 'BU!'], ['beto', 'Dois! Dois!']],
+  ],
+  'kevin+pelucio': [
+    [['kevin', 'Um café bem forte!'], ['pelucio', 'Pra você, irmão, só camomila.'], ['kevin', 'Buuu...']],
+  ],
+  'kevin+patrinho': [
+    [['patrinho', 'Quem deu um susto na minha panqueca?'], ['kevin', 'Como você sabe?'], ['patrinho', 'Ela pulou e não voltou.']],
+  ],
+  'kevin+maurinho': [
+    [['maurinho', 'Kevin, o seu esconderijo tá fora do projeto.'], ['kevin', 'É esconderijo! Não era pra você achar!'], ['maurinho', 'Tava torto. Eu senti.']],
+  ],
+  'kevin+picoca': [
+    [['picoca', 'Kevin, você pediu desculpa pro Hud?'], ['kevin', 'Pedi, mana! Bem alto.'], ['picoca', 'BU não é desculpa.']],
+  ],
+  'dani+kevin': [
+    [['kevin', 'BU!'], ['dani', 'Oi, Kevin.'], ['kevin', 'Nem um pulinho?'], ['dani', 'Da última vez eu pulei e rachou o chão.']],
+  ],
+  'kevin+luma': [
+    [['kevin', 'BU!'], ['luma', 'AU!'], ['kevin', 'AAAH! Tá, um a um.']],
+  ],
   'dani+ed': [
     [['ed', 'Dani, cuidado com a cabeça!'], ['dani', 'Com o quê? (poc)'], ['ed', 'Com isso.']],
     [['dani', 'Ed, sobrou almoço?'], ['ed', 'Você acabou de almoçar, grandão!'], ['dani', 'Aquilo era o almoço?']],

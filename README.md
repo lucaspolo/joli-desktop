@@ -12,7 +12,7 @@ npm start -- ed patrinho      # só esses dois se revezam
 
 Cada um fica de 2 a 5 minutos, e o próximo chega um minuto e meio antes de ele ir: é nesse encontro que os dois brincam. Para ter mais gente junta, use **Quantos por vez** no ícone da bandeja.
 
-Os nomes são `ed`, `hud`, `milton`, `beto`, `pelucio`, `patrinho`, `maurinho`, `picoca`, `dani` e `luma`. Para sair, use o ícone da bandeja (**Sair**) ou Ctrl+C no terminal.
+Os nomes são `ed`, `hud`, `milton`, `beto`, `pelucio`, `patrinho`, `maurinho`, `picoca`, `dani`, `kevin` e `luma`. Para sair, use o ícone da bandeja (**Sair**) ou Ctrl+C no terminal.
 
 ## Mexer com eles
 
@@ -46,6 +46,7 @@ Todos passeiam, pulam, dormem (mais de noite), rolam na lama (e respingam nos ir
 | Maurinho | Medir a tela com a trena e endireitar janelinha torta |
 | Picoça | Perguntar se você comeu, dar conselho, trazer cappuccino e andar aos pulinhos |
 | Dani | Buscar uma melancia do tamanho dele, comer inteira e levar os irmãos nas costas |
+| Kevin | Espreitar e dar susto (em você também), e assombrar a tela de lençol, mais de noite |
 | Luma | Brincar de bolinha com você, cavar, morder rabicó e fugir com um papel na boca |
 
 Quando há dois na tela, eles conversam (cada dupla tem a própria conversa), cochicham, se abraçam, dançam, jogam jokenpô e bola, brincam de pega-pega, apostam corrida, dão susto, dividem o lanche, pegam carona nas costas e posam para o Hud, que vem de fora só para a foto se for preciso.
@@ -72,4 +73,4 @@ Para ver um comportamento sem esperar o sorteio, abra com `npm start -- --remote
 npm run check    # lint e testes
 ```
 
-`src/joli-farm/` é cópia sem mudança de arquivos da Joli Farm (os modelos, a luz e a classe `Porco`). Mudou um desenho lá, copie de novo em vez de editar aqui. O que a Joli Farm ainda não tem é daqui: o modelo da Picoça, com o dobro da resolução (`src/tela/modelo-picoca.js`), o traje de fotógrafo do Hud (`src/tela/traje-fotografo.js`) e o Dani, com as cores e o tamanho da primeira fazenda (`PORCOS`, em `src/tela/atores.js`).
+`src/joli-farm/` é cópia sem mudança de arquivos da Joli Farm (os modelos, a luz e a classe `Porco`). Mudou um desenho lá, copie de novo em vez de editar aqui. O que a Joli Farm ainda não tem é daqui: o modelo da Picoça, com o dobro da resolução (`src/tela/modelo-picoca.js`), o traje de fotógrafo do Hud (`src/tela/traje-fotografo.js`) o Dani, com as cores e o tamanho da primeira fazenda (`PORCOS`, em `src/tela/atores.js`), e o Kevin (`src/tela/modelo-kevin.js`).

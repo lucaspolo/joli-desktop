@@ -59,6 +59,11 @@ export const RECADOS = {
     { tipo: 'aviso', titulo: 'Barriga quase vazia', texto: 'Restam 2% de almoço.\nO Dani pode parar a qualquer momento.', botoes: [['Dar um lanche', 'lanche'], ['Trazer a melancia', 'melancia']] },
     { tipo: 'desenho', titulo: 'eu.desenho', tracos: [...porquinho(105, 78, 46, '#a98ad6'), ...porquinho(226, 104, 17, '#e0b020')], legenda: 'eu e o hud. eu não coube na folha' },
   ],
+  kevin: [
+    { tipo: 'notas', titulo: 'nao leia.txt', texto: 'EU DISSE PRA NÃO LER\n\nJá que leu:\nolha devagar\npra trás da cadeira.\n\n...\n\nBU!\n\nKevin' },
+    { tipo: 'planilha', titulo: 'placar dos sustos.porco', linhas: [['Quem', 'Pulou', 'Gritou'], ['Ed', '14', '14'], ['Hud', '9', 'de alegria'], ['Dani', '1', 'rachou o chão']] },
+    { tipo: 'aviso', titulo: 'Assombração encontrada', texto: 'Um fantasma muito rosa\nfoi visto nesta tela.', botoes: [['Que medo!', 'assombrar'], ['Kevin, é você?', 'assustar']] },
+  ],
   luma: [
     { tipo: 'notas', titulo: 'auauau.txt', texto: 'au au au au\nauauauau aaaaaaaaaaaaa\nbolinha bolinha bolinnnnnnn\n\nau.' },
     { tipo: 'desenho', titulo: 'patinhas.desenho', tracos: [...patinha(40, 120), ...patinha(90, 90), ...patinha(140, 112), ...patinha(190, 74), ...patinha(232, 100)], legenda: 'au! (fui eu)' },

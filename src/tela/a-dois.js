@@ -267,25 +267,29 @@ export function criarADois(M, { calado, andar, posar, arremessar, chegarEm, LANC
   }),
 
   susto: cena('susto', function* (p, q) {
+    // o Kevin é profissional: espreita abaixado, empina para assustar e rola de rir
+    const K = p.quem === 'kevin' ? E.SUSTO_DO_KEVIN : E.SUSTO;
     q.olharFrente();
+    if (p.quem === 'kevin') p.pose = 'espreita';
     papel.falar(p, texto(p, q, E.SUSTO.vai), 4);
     const lado = Math.sign(p.pos.x - q.pos.x) || 1;
     p.ritmo = 0.32;
-    p.ir([palco.dentro(q.pos.x + lado * 0.75, q.pos.y - 0.3)]);
+    p.ir([palco.dentro(q.pos.x + lado * (p.quem === 'kevin' ? 1.05 : 0.75), q.pos.y - 0.3)]);
     yield* ate(() => p.estado !== 'andando', 25);
     papel.calar(p); p.virarPara(q);
     yield* esperar(0.7);
-    p.pulo = 0.45; p.pose = 'girando';
-    papel.falar(p, texto(p, q, E.SUSTO.grita, ['AU!!!']), 1.6);
+    p.pulo = 0.45; p.pose = p.quem === 'kevin' ? 'buu' : 'girando';
+    papel.falar(p, texto(p, q, K.grita, ['AU!!!']), 1.6);
     yield* esperar(0.15);
     // pula de verdade: sai do chão e cai
     q.alt = 0.01; q.queda = -3.4;
-    papel.falar(q, texto(q, p, E.SUSTO.leva, ['AUUUU!']));
+    papel.falar(q, texto(q, p, K.leva, ['AUUUU!']));
     yield* esperar(0.5);
     p.pose = 'cocegas';
     yield* esperar(1.2);
     q.virarPara(p);
-    yield* dizer(p, q, E.SUSTO.ri, ['Au au au! (rindo de cachorro)']);
+    yield* calado(q);
+    yield* dizer(p, q, K.ri, ['Au au au! (rindo de cachorro)']);
     p.pose = null;
     yield* dizer(q, p, E.SUSTO.reclama, ['Rrrr... au!']);
   }, { longe: true }),

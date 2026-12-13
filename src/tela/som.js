@@ -11,6 +11,7 @@ function tom(f, dur, vol, f2, atraso = 0) {
 export function voz(quem) {
   if (quem === 'luma') { tom(620, 0.09, 0.05, 380); tom(680, 0.1, 0.05, 400, 0.16); return; }
   if (quem === 'picoca') { tom(300, 0.22, 0.04, 390); tom(390, 0.26, 0.04, 320, 0.22); return; }
+  if (quem === 'kevin') { tom(230, 0.16, 0.05, 120); tom(170, 0.24, 0.05, 90, 0.17); return; }
   const k = quem === 'hud' || quem === 'milton' ? 1.35 : quem === 'dani' ? 0.72 : 1;
   tom(330 * k, 0.12, 0.05, 180 * k); tom(300 * k, 0.14, 0.05, 160 * k, 0.15);
 }

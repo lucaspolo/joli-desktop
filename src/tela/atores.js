@@ -6,6 +6,7 @@ import { COR } from '../joli-farm/render/modelos.js';
 import { LUMA, vLumaTronco, vLumaPerna, vLumaCabeca, vLumaRabo } from '../joli-farm/render/bonecos.js';
 import { Porco, MODELOS, modeloDeMacacao } from '../joli-farm/jogo/personagens.js';
 import { materialDeLama } from './lama.js';
+import { KEVIN, POSES_KEVIN, vKevin, vLencolFantasma } from './modelo-kevin.js';
 import { PICOCA, pecasDaPicoca } from './modelo-picoca.js';
 import { criarTraje } from './traje-fotografo.js';
 
@@ -51,6 +52,8 @@ const Ator = Base => class extends Base {
   sair() { this.palco.cena.remove(this.raiz, this.sombra); this.matLama?.dispose(); }
   mostrar(sim) { this.raiz.visible = this.sombra.visible = sim; }
   olharFrente() { this.angAlvo = 0; }
+  /** a posição em que a rolada aparece melhor */
+  deLado() { this.olharFrente(); }
   virarPara(outro) { this.olhar(outro.pos.x, outro.pos.y); }
   /** vira para o outro só até o rosto ainda aparecer para quem olha a tela */
   conversarCom(outro) { this.virarPara(outro); this.angAlvo = Math.max(-0.8, Math.min(0.8, this.angAlvo)); }
@@ -354,10 +357,66 @@ class Alpaca extends Quadrupede {
   }
 }
 
+// as poses dos outros que no Kevin são uma das dele
+const COMO_O_KEVIN = { mostrando: 'sentado', abraco: 'sentado', cocegas: 'rindo', barriga: 'rindo', agachado: 'espreita', bomba: 'buu' };
+
+class PorcoDeQuatro extends Quadrupede {
+  constructor() {
+    const s = KEVIN.escala, op = { ...OP, origin: [0.5, 0, 0.5] };
+    super(KEVIN.quadril * s, 0.6);
+    this.cubo = s; this.altura = KEVIN.altura; this.vel = 2.5;
+    const peca = (k, vox, o = op) => malha(geo('kevin' + k, () => vox().build(s, o)));
+    const parte = (pai, [x, y, z], ...pecas) => { const p = new THREE.Group(); for (const q of pecas) p.add(q); p.position.set(x * s, y * s, z * s); pai.add(p); return p; };
+    this.olhos = peca('Cabeca', () => vKevin('cabeca')); this.sono = peca('Sono', () => vKevin('sono'));
+    this.lencol = peca('Lencol', vLencolFantasma); this.lencol.visible = false; this.lencol.scale.set(1.06, 1.02, 1.04);
+    this.corpo.add(peca('Tronco', () => vKevin('tronco')), this.lencol);
+    this.cabeca = parte(this.corpo, KEVIN.pivoCabeca, this.olhos, this.sono);
+    this.rabo = parte(this.corpo, KEVIN.pivoRabo, peca('Rabo', () => vKevin('rabo')));
+    this.pernas = KEVIN.pernas.map(([x, z]) => parte(this.corpo, [x, KEVIN.quadril, z], peca('Pata', () => vKevin('pata'), { ...op, origin: [0, 0, 0] })));
+    this.mao = parte(this.cabeca, [0, -4, 17]);
+    // a pose de agora, que vai chegando aos poucos na pose pedida
+    this.agora = structuredClone(POSES_KEVIN.parado); this.antes = 0;
+  }
+  /** veste (ou tira) o lençol de fantasma */
+  fantasiar(sim) { this.lencol.visible = sim; }
+  acenar(seg = 2) { this.aceno = seg; }
+  animar(modo, t) {
+    const s = KEVIN.escala, anda = modo === 'andando', { agora: P, corpo } = this, pose = COMO_O_KEVIN[this.pose] ?? this.pose;
+    const A = POSES_KEVIN[anda && pose !== 'espreita' ? 'parado' : pose] ?? POSES_KEVIN.parado, k = Math.min(1, (t - this.antes) * 9);
+    this.antes = t;
+    for (const c of ['rx', 'rz', 'dy', 'cab']) P[c] += (A[c] - P[c]) * k;
+    for (const c of ['piv', 'pernas']) P[c] = P[c].map((v, i) => v + (A[c][i] - v) * k);
+    this.sono.visible = modo === 'dormindo'; this.olhos.visible = !this.sono.visible;
+    const rindo = pose === 'rindo' && !anda, rola = pose === 'rolando' && !anda, balanco = rola ? Math.sin(t * 3.3) * 1.7 : 0;
+    // gira em volta do pivô, e não do chão entre as patas
+    corpo.rotation.set(P.rx + (pose === 'buu' ? Math.sin(t * 20) * 0.03 : 0), 0, P.rz + balanco + (rindo ? Math.sin(t * 9) * 0.28 : 0), 'ZXY');
+    const [px, py, pz] = P.piv, v = new THREE.Vector3(px, py, pz).applyEuler(corpo.rotation);
+    corpo.position.set(px - v.x - balanco * 6, py - v.y + P.dy, pz - v.z).multiplyScalar(s);
+    const passo = anda ? Math.sin(this.fase) * (pose === 'espreita' ? 0.35 : this.giro) : 0;
+    this.pernas.forEach((p, i) => {
+      const solta = rindo || rola ? Math.sin(t * 14 + i * 1.7) * 0.55 : modo === 'puxado' ? Math.sin(t * 18 + i * 1.7) * 0.7 : pose === 'buu' && i < 2 ? Math.sin(t * 16 + i * 2) * 0.35 : 0;
+      p.rotation.x = P.pernas[i] + (i === 0 || i === 3 ? passo : -passo) + solta;
+    });
+    if (anda) corpo.position.y += Math.abs(Math.sin(this.fase)) * 0.012;
+    const cabeceio = (anda ? Math.sin(this.fase * 2) * 0.04 : 0) + (this.aceno > 0 ? Math.sin(t * 10) * 0.12 : 0) + (rindo ? Math.sin(t * 18) * 0.1 : 0) + (pose === 'farejando' ? Math.sin(t * 13) * 0.06 : 0);
+    this.cabeca.rotation.set(P.cab + Math.sin(t * 1.4) * 0.02 + cabeceio, rindo || modo === 'dormindo' ? 0 : Math.sin(t * 0.6) * 0.12, 0);
+    this.rabo.rotation.y = Math.sin(t * (rindo || anda || pose === 'espreita' ? 16 : 4)) * (rindo || pose === 'espreita' ? 0.55 : 0.25);
+  }
+}
+
+export class Arteiro extends Ator(PorcoDeQuatro) {
+  constructor(palco) { super(); this.preparar(palco, 'kevin', 0.36); this.assento = [0.12, 0.46]; }
+  // de frente o corpo comprido some atrás da cabeça: ele se mostra em três quartos, para o lado em que já estava
+  olharFrente() { this.angAlvo = Math.sin(this.ang) < 0 ? -0.55 : 0.55; }
+  deLado() { this.angAlvo = Math.sin(this.ang) < 0 ? -1.2 : 1.2; }
+  // empinado ele fica mais alto
+  get alto() { return super.alto + (this.pose === 'buu' ? 0.25 : 0); }
+}
 export class Cachorrinha extends Ator(Chihuahua) { constructor(palco) { super(); this.preparar(palco, 'luma', 0.34); this.assento = [0.1, 0.35]; } }
 export class Mana extends Ator(Alpaca) { constructor(palco) { super(); this.preparar(palco, 'picoca', 0.38); this.assento = [8 * U, 24 * U]; } }
 
-export const criarAtor = (palco, quem) => (quem in PORCOS ? new Porquinho(palco, quem) : quem === 'picoca' ? new Mana(palco) : new Cachorrinha(palco));
+const DE_QUATRO = { picoca: Mana, luma: Cachorrinha, kevin: Arteiro };
+export const criarAtor = (palco, quem) => (quem in PORCOS ? new Porquinho(palco, quem) : new DE_QUATRO[quem](palco));
 
 /** uma malha de cubinhos guardada pela chave; `lado` é quantos cubinhos dão um ladrilho */
 export const coisa = (chave, vox, lado, origem = [0.5, 0, 0.5]) => malha(geo('coisa' + chave, () => vox().build(1 / lado, { origin: origem })));

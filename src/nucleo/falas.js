@@ -1,6 +1,7 @@
 // As falas. As de bordão ("Milton na área!", "Cansei! Vou tirar uma soneca.") vêm da Joli Farm (src/jogo/falas.js); as
 // que falam da tela, do mouse e das janelas são daqui.
 export const OI = {
+  kevin: ['RÓÓÓNC! Assustei?', 'Hehehe, sou eu, o Kevin!', 'Cheguei! Escondam os rabicós!', 'Tô só passeando... hehe.'],
   dani: ['Dani na área! Por onde eu começo?', 'Cheguei! Pode deixar o pesado comigo.', 'Cheguei! Com essas pernas eu alcanço tudo.', 'Ajudante grandão a postos!'],
   picoca: ['Oi, meu bem! Vim ver se você está se alimentando direito.', 'Cheguei! O Pelúcio ficou cuidando da cafeteria.', 'Cheguei! Vim pulando de alegria, literalmente.'],
   ed: ['Oinc!', 'Aoooa! Que tela bonita!', 'Oi! Aqui dá uma horta boa.', 'Oinc oinc! Bora trabalhar!'],
@@ -13,6 +14,7 @@ export const OI = {
   luma: ['Au! Au! (abana o rabinho)', 'Au au! (corre em volta)', 'Au! (pede carinho)'],
 };
 export const TCHAU = {
+  kevin: ['Fui! Amanhã tem mais susto.', 'Tchau! Olha atrás de você... brincadeira!'],
   dani: ['Tchau! Vou tirar um cochilo. Até o grandão cansa.', 'Fui! Me chama quando precisar.'],
   picoca: ['Tchau! Come direitinho, viu?', 'Até mais! Não esquece de dormir cedo.', 'Beijo! Qualquer coisa, me liga.'],
   ed: ['A horta me chama. Tchau!', 'Vou regar as plantinhas. Já volto!', 'Oinc! Até mais!'],
@@ -25,6 +27,7 @@ export const TCHAU = {
   luma: ['Au! (tchau, tchau!)', 'Au au! (vai buscar a bolinha em casa)'],
 };
 export const TELA = {
+  kevin: ['Hehe, que tela boa pra dar susto!', 'Atrás de qual janela eu me escondo?', 'Não tô aprontando nada, juro!', 'Shhh! Tô numa missão.', 'Tem um lençol sobrando aí?'],
   dani: ['Ai! Bati a cabeça na barra de cima.', 'Essa janela encolheu ou eu cresci?', 'Cabe um grandão aqui no cantinho?', 'Esse ícone de pasta tem lanche dentro?'],
   picoca: ['Nossa... quanta janela! Você tá descansando?', 'Senta direito, meu bem. Olha a coluna.', 'Isso tudo merecia um museu.'],
   ed: ['Quanta janela aberta! Vai entrar mosquito.', 'Já salvou esse arquivo?', 'Bebeu água hoje? As plantinhas já.', 'Que tanto você digita aí?'],
@@ -37,6 +40,7 @@ export const TELA = {
   luma: ['Au? (inclina a cabeça)', 'Snif snif... (cheira a janela)', 'Au! (abana o rabinho pra tela)'],
 };
 export const CARINHO = {
+  kevin: ['Oinc! Me pegou!', 'Hehe... atrás da orelha, atrás da orelha!', 'Assim eu esqueço o susto que eu ia dar.'],
   dani: ['Grandão também gosta de carinho!', 'Hehe! Mais pra cima... mais... aí!', 'Ownn! Eu sou o caçula, sabia?'],
   picoca: ['Ai, que carinho bom! Cuidado com os pompons.', 'Tá com a mão gelada! Põe um casaco.', 'Que amor! Puxou à mana.'],
   ed: ['Oinc! Faz cócegas!', 'Aoooa! Que carinho bom!', 'Hihi! No rabicó não!'],
@@ -49,6 +53,7 @@ export const CARINHO = {
   luma: ['Au! Au! (lambe a sua mão)', 'Auuu... (vira a barriguinha)', 'Au au! (mais!)'],
 };
 export const PEGO = {
+  kevin: ['Ei! Eu não fiz nada! Ainda.', 'Foi o Hud! Foi o Hud!', 'RÓÓÓNC! Me põe no chão!'],
   dani: ['Você conseguiu me levantar?!', 'Cuidado com a coluna!', 'Uaaau! É assim que o Hud se sente?'],
   picoca: ['Ei! Eu sou a mais velha!', 'Me põe no chão, mocidade!', 'Minhas quatro patinhas!'],
   todos: ['AOOOA! Tô subindo!', 'Ei! Me solta!', 'Oinc?! Meus pés saíram do chão!', 'Socorro! Alguém segura meu rabicó!'],
@@ -57,6 +62,7 @@ export const PEGO = {
   luma: ['Au?! (esperneia)', 'Auuu! (me põe no chão!)'],
 };
 export const SOLTO = {
+  kevin: ['Hehe, escapei!', 'Anotado: vou assustar você primeiro.'],
   dani: ['Opa! Tremeu tudo aí?', 'Foi mal, o chão é que é fininho.'],
   picoca: ['Ufa! Conta pra ninguém, tá?', 'Com a mana não se brinca de avião!'],
   todos: ['Ufa! Terra firme.', 'Mais avisado da próxima, hein?', 'Oinc! De novo não!', 'Aoooa! Que friozinho na barriga!'],
@@ -77,6 +83,7 @@ export const SONO = {
 };
 export const LAMA = { acha: ['Lama! LAMA!', 'Olha que poça linda!', 'Aoooa! Spa de porquinho!'], rola: ['Oinc oinc oinc!', 'Que delícia de lama!', 'Melhor que banho!'], sai: ['Prontinho. Tô limpo!', 'Ops... sujei a sua tela.', 'Eu limpo depois. Juro.'] };
 export const RESPINGO = {
+  kevin: ['Hehe! Agora eu sou o monstro da lama!', 'RÓNC! Guerra de lama!'],
   todos: ['Ei! Respingou em mim!', 'Eca! Hihihi!', 'Avisa antes, né?', 'Agora eu também tô de lama!'],
   luma: ['Au! (espirrou tudo no focinho)'], picoca: ['O meu pelo! Eu acabei de escovar!'], maurinho: ['Nos óculos! NOS ÓCULOS!'], patrinho: ['Cuidado com o meu suéter, irmãozinho!'],
   hud: ['Eba! Joga mais!'], dani: ['Pegou em mim inteiro. É muito Dani.'],
@@ -93,6 +100,13 @@ export const CAFE = { oferece: ['Cafezinho da Joli Coffee! Coado na hora.', 'Tom
 export const CUIDA = {
   pergunta: ['Tá comendo direito?', 'Tá dormindo cedo?', 'Já bebeu água hoje?', 'Há quanto tempo você não levanta dessa cadeira?'], conselho: ['Alguém tem que cuidar de você!', 'Primeiro o almoço, depois os negócios.', 'Cinco minutinhos de pausa. A mana deixa.', 'Estou orgulhosa de você, viu?'],
   resposta: ['Ai, Picoça... tô sim!', 'Tô, mana! Juro!', 'Mais ou menos, mana...'],
+};
+export const KEVIN = {
+  trama: ['Hehehe... já volto.', 'Deixa eu ver uma coisa ali fora. Juro que é só isso.', 'Fica aí trabalhando, tá? Nem olha pra cá.'],
+  buu: ['BUUU!', 'BU! Olha o lobisomem!', 'RÓÓÓNC! Te peguei!', 'Ataque do porco-fantasma!'],
+  ri: ['Você tinha que ver a sua cara!', 'Placar: Kevin 1, você 0!', 'Hahaha! Ai, minha barriga!', 'Hihihi, essa foi boa!'],
+  fantasma: ['Uuuuuuh...', 'Uuuh, eu sou o fantasma da lixeira!', 'Uuuh, cadê os seus arquivos?', 'Ninguém salva nada hoje! Uuuh!', 'Uuuh, o lençol tá meio curto...'],
+  flagra: ['Kevin, eu tô vendo as suas patinhas.', 'Que fantasma mais rosado...', 'Kevin, devolve o lençol do varal!'], revela: ['Hehehe! Era eu!', 'Assustei? Nem um pouquinho?', 'Sou o fantasma mais rosa do mundo!'],
 };
 export const MELANCIA = { sai: ['Deu uma fominha. Já volto!', 'Vou ali buscar um lanchinho.'], chega: ['Olha! Essa é do meu tamanho!', 'Sonhei com ela a noite inteira!'], come: ['Nhoc nhoc nhoc!', 'Nhoc! Até a semente!'], fim: ['Ufa! Foi a entrada.', 'Que delícia! O que tem de almoço?', 'Guardei um pedaço pra você. Ops... guardei na barriga.'] };
 export const PULINHOS = ['Pula, pula, pula!', 'Alpaca feliz anda assim!', 'Vim pulando de alegria!'];
@@ -113,6 +127,7 @@ export const CONVERSAS = [
 ];
 export const BILHETE = { traz: ['Chegou carta!', 'Uff... que papel pesado!', 'Olha o que eu achei lá fora!'], entrega: ['Prontinho! É pra você.', 'Li tudinho no caminho. Foi mal.', 'Pode ficar, eu trago outro.'] };
 export const BILHETES = {
+  kevin: ['BU!\n\n(olha atrás de você)\n\nKevin', 'Lençol sumido do varal?\nNão sei de nada.\n\nKevin'],
   dani: ['Procura-se:\numa cama do meu tamanho.\n\nDani', 'Quem precisar alcançar\no que tá no alto, me chama.\n\nDani, o caçula'],
   picoca: ['Leva um casaquinho.\nVai esfriar.\n\nPicoça', 'Vale 1 cappuccino\ncom coraçãozinho na espuma.'],
   ed: ['Lista do Ed:\n1. Regar a horta\n2. Regar de novo\n3. Beber água também', 'Vale uma abóbora.\n(não aceitamos troco)', 'Plantei uma cenoura atrás da sua janela. Não conta pra ninguém.'],
@@ -133,6 +148,7 @@ export const RECADO = {
 };
 /** quando o mouse passa por cima e fica */
 export const REPAROU = {
+  kevin: ['Psiu! Finge que não me viu!', 'Fala baixo, que o Ed tá perto!'],
   dani: ['Oi, pequenininha!', 'Essa setinha é de comer?'],
   picoca: ['Oi, meu bem! Já almoçou?', 'Tá me chamando? A mana tá aqui.'],
   ed: ['Oinc? Tá me olhando?', 'Oi, setinha!'], hud: ['Eu vi você aí!', 'Vai me fazer carinho?'], milton: ['Contato visual confirmado!', 'Setinha na área!'],
@@ -140,12 +156,14 @@ export const REPAROU = {
   maurinho: ['Essa setinha tá torta.', 'Cuidado com a obra!'], luma: ['Au? (orelhinha em pé)', 'Au! (carinho?)'],
 };
 export const COCEGAS = {
+  kevin: ['RÓNC RÓNC! Hahaha!', 'Hihihi! Na barriga não vale!'],
   dani: ['HAHAHA! Cuidado que eu caio em cima de você!', 'Hahaha! Eu sou grande, demora mais!'],
   picoca: ['Hahaha! Para, que eu cuspo!', 'Hihihi! No pescoço não!'],
   todos: ['HAHAHA! Cócegas não!', 'Hihihi! Para! Para!', 'Oinc oinc oinc! No sovaco não!', 'AOOOA! Hahaha!'],
   luma: ['Au hihi au! (rola de rir)', 'Auauau! (balança a patinha)'],
 };
 export const TRUQUE = {
+  kevin: ['Tchanram! Fantasma nenhum faz isso!'],
   dani: ['Girei! Segura os ícones!'],
   picoca: ['Na minha idade! Viu só?'],
   ed: ['Aoooa! Aprendi com a Luma!'], hud: ['Viu? VIU? Olha eu!'], milton: ['Looping completo! Milton na área!'], beto: ['Esse truque é brinde, maninho.'],
@@ -153,12 +171,14 @@ export const TRUQUE = {
 };
 /** depois de cliques demais */
 export const BRAVO = {
+  kevin: ['Cuidado, hein? Eu sei onde você clica.', 'GRRRUNF! Chega!'],
   dani: ['Ei! Eu sou grande, mas sou sensível!'],
   picoca: ['Olha que alpaca cospe, hein?', 'Mais respeito com a mana!'],
   todos: ['Ei! Eu não sou botão!', 'Chega de cutucar! Oinc!', 'Vou cutucar você também, hein?'],
   hud: ['Vou contar pro Ed!'], beto: ['Cada cutucão é R$ 2, maninho!'], maurinho: ['Isso não é campainha!'], luma: ['Rrrr... AU!'],
 };
 export const LANCHE = {
+  kevin: { ve: ['RÓNC! Cheiro de comida!', 'Ninguém viu nada, hein?'], come: ['Nhoc! Roubado era mais gostoso.', 'Rapidinho que nem um raio!'] },
   dani: { ve: ['Oba! É só uma?', 'Comida! O dia melhorou.'], come: ['Nhoc! Foi a entrada, né?', 'Delícia! E agora, o almoço?'] },
   picoca: { ve: ['Pra mim? E você, já comeu?'], come: ['Nhom... tá uma delícia! Estou orgulhosa.', 'Se estivesse ruim, eu cuspia. Tá ótimo!'] },
   ve: ['Isso é pra mim?!', 'Opa! Comida!', 'Meu focinho sentiu!'],
@@ -167,12 +187,14 @@ export const LANCHE = {
   luma: { ve: ['Au! Au! (abana tudo)'], come: ['Nhac nhac! (lambe o focinho)'] },
 };
 export const TONTO = {
+  kevin: ['Uuuh... agora eu que levei um susto.', 'RÓÓNC! De novo! De novo!'],
   dani: ['Uaaau... o grandão voou!', 'Aterrissei. Alguém confere o chão?'],
   picoca: ['Ai, minha pressão!', 'Vi estrelinhas. E o Milton.'],
   todos: ['Uaaau... tá tudo girando.', 'De novo! Não, pera. Não.', 'Quem apagou o chão?'],
   milton: ['Pouso forçado! Mas pousei.', 'Voei sem avião!'], hud: ['DE NOVO! DE NOVO!'], luma: ['Auuu... (tonta)'],
 };
 export const DISCO = {
+  kevin: { ve: ['Aquilo ali é assombração?!'], sobe: ['AAAH! Agora é sério!'], volta: ['Dei um BU no ETzinho. Ele gritou em outra língua.'] },
   dani: { ve: ['ETzinho, eu não caibo aí.'], sobe: ['Cuidado, que eu sou pesado!'], volta: ['Bati a cabeça no teto do disco.', 'Ele pediu pra eu descer. Faltou força.'] },
   picoca: { ve: ['ETzinho, isso são horas?'], sobe: ['Me solta, menino! Olha o colar!'], volta: ['Dei uma bronca nele. E um cappuccino.'] },
   ve: ['Aquilo ali é um avião?', 'Que luz é essa?', 'O ETzinho voltou!'], sobe: ['AOOOOA! Tô subindo!', 'De novo não, ETzinho!', 'Socorro! Alguém avisa o Ed!'],
