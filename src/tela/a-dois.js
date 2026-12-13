@@ -33,11 +33,14 @@ export function criarADois(M, { calado, texto: falaDe, andar, posar, arremessar,
   const cara = (p, q) => { p.virarPara(q); q.virarPara(p); };
   /** anda a cena enquanto q estiver nela */
   function* comEle(q, cena) {
-    for (let r = cena.next(); !r.done;) {
-      const dt = yield;
-      if (!M.junto(q)) { cena.return(); return; }
-      r = cena.next(dt);
-    }
+    // quem larga p no meio para este gerador, e não a cena: sem o `return` dela, o que ela pôs na tela ficava para sempre
+    try {
+      for (let r = cena.next(); !r.done;) {
+        const dt = yield;
+        if (!M.junto(q)) return;
+        r = cena.next(dt);
+      }
+    } finally { cena.return(); }
   }
   /** monta o comportamento: acha o par, chega do lado dele e roda a cena. `longe` é para quem começa de onde está. */
   const cena = (nome, corpo, { longe = false } = {}) => function* (p, com) {
