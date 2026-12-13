@@ -1,9 +1,10 @@
 // O laço: quem está na tela, o que cada um faz agora, o mouse e o recorte da janela.
 import * as THREE from 'three';
 import { cenasDe } from '../nucleo/entre-eles.js';
-import { FAMILIA, gostosDe } from '../nucleo/familia.js';
+import { FAMILIA, gostosDe, maisNovo } from '../nucleo/familia.js';
 import { Mente, rnd, sorteia, sorteiaPeso } from '../nucleo/roteiro.js';
 import { TURNO, Turnos } from '../nucleo/turnos.js';
+import { Boca } from '../nucleo/voce.js';
 import { PEGADA, criarAtor } from './atores.js';
 import { criarComportamentos } from './comportamentos.js';
 import { criarPalco } from './palco.js';
@@ -16,6 +17,7 @@ import { voz } from './som.js';
 const { ponte } = window;
 const MOUSE_VELHO = 3000;
 // um porquinho só entra na conversa ou leva mordida se estiver à toa
+const NAO_SOCORRE = new Set(['pego', 'solto', 'chegar', 'partir', 'acudir']);
 const A_TOA = new Set([null, 'passear', 'reparar', 'pular', 'cumprimentar']);
 
 const palco = criarPalco(document.getElementById('tela')), papel = criarPapel(palco), folhas = criarFolhas(palco), lama = criarLama(palco);
@@ -28,7 +30,7 @@ const atores = new Map(), turnos = new Turnos();
 const PAUSA = [2, 6];
 
 const M = {
-  palco, papel, folhas, lama,
+  palco, papel, folhas, lama, boca: new Boca(),
   mouse: { x: 0, y: 0, quando: -Infinity, fresco: () => performance.now() - M.mouse.quando < MOUSE_VELHO },
   fazer(p, nome, gerador) { largar(p); p.mente.fazer(nome, gerador); },
   /** alguém à toa que não seja p */
@@ -55,6 +57,12 @@ const M = {
   /** a foto precisa do Hud: um dos dois, ou lá fora e podendo vir */
   temFotografo: (...dupla) => dupla.some(p => p.quem === 'hud') || (turnos.podem.includes('hud') && !atores.has('hud')),
   chamar: (q, p) => M.fazer(q, 'acompanhar', faz.acompanhar(q, p)),
+  /** p se esborrachou: se for um dos pequenos, a Picolla larga o que estiver fazendo e vem */
+  socorro(p) {
+    const mana = atores.get('picolla');
+    if (!mana || !maisNovo(p.quem, 'picolla') || mana.alt > 0 || NAO_SOCORRE.has(mana.mente.fazendo)) return;
+    papel.calar(mana); mandar(mana, 'acudir', p);
+  },
   segurar: q => M.fazer(q, 'emCena', faz.emCena()),
   junto: q => q.mente.fazendo === 'acompanhar' || q.mente.fazendo === 'emCena',
   dispensar: q => { if (M.junto(q)) largar(q); },
@@ -69,6 +77,7 @@ const M = {
 const faz = criarComportamentos(M);
 const pode = {
   perseguirMouse: () => M.mouse.fresco(),
+  manha: () => M.boca.pais,
   morder: p => M.companhia(p, q => q.quem !== 'luma'),
   recado: () => folhas.quantas() < 2,
   alinhar: () => M.torta(), baguncar: () => M.folha(), roubar: () => M.folha(),
@@ -82,6 +91,7 @@ const mandar = (p, nome, ...resto) => M.fazer(p, nome, faz[nome](p, ...resto));
 
 function decidir(p) {
   if (turnos.podeIr(p.quem)) { mandar(p, 'partir'); return; }
+  if (batizar) { batizar = false; mandar(p, 'batizado'); return; }
   const q = M.companhia(p), cenas = q && cenasDe(p.quem, q.quem);
   if (cenas && !M.temFotografo(p, q)) delete cenas.foto;
   const gostos = gostosDe(p.quem, new Date().getHours(), cenas);
@@ -101,6 +111,14 @@ function trazer(quem) {
 ponte.receber('familia', familia => {
   turnos.configurar(familia);
   for (const p of atores.values()) if (!familia.podem.includes(p.quem) && p.mente.fazendo !== 'partir') mandar(p, 'partir');
+});
+// quem está na tela comenta o nome novo; se estão todos chegando ou indo, o primeiro que ficar livre
+let batizar = false;
+ponte.receber('voce', voce => {
+  M.boca.definir(voce);
+  batizar = M.boca.voce.tipo !== 'nenhum' && atores.size > 0;
+  const p = batizar && M.qualquer();
+  if (p) { batizar = false; mandar(p, 'batizado'); }
 });
 ponte.receber('mouse', ({ x, y }) => Object.assign(M.mouse, { x, y, quando: performance.now() }));
 ponte.receber('nanar', () => { for (const p of atores.values()) mandar(p, 'nanar'); });

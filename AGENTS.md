@@ -17,9 +17,10 @@ Glossário: **ator** é quem anda pela tela; **comportamento** é o que um ator 
 
 ```
 src/principal/   o processo principal: a janela, a bandeja e a área do clique (entrada-x11.js fala com o servidor X)
-src/nucleo/      puro, sem DOM nem three.js, com teste: quem existe, o que diz, quando vem, o motor dos comportamentos
+src/nucleo/      puro, sem DOM nem three.js, com teste: quem existe, o que diz, quando vem, o motor dos comportamentos;
+                 voce.js escolhe cada fala (a língua de quem fala e como ele chama a pessoa)
 src/tela/        a página: tela.js (o laço e o mouse), palco.js, atores.js, comportamentos.js, a-dois.js, folhas.js, apps.js,
-                 lama.js (poça, gotas e sujeira), modelo-picoca.js, modelo-kevin.js
+                 lama.js (poça, gotas e sujeira), modelo-picoca.js, modelo-kevin.js; nome.html é a janelinha do nome
 src/joli-farm/   cópias da Joli Farm, sem mudança
 tests/           node --test
 ```
@@ -30,8 +31,18 @@ tests/           node --test
 
 - ⚠️ O que o comportamento põe na tela ou na mão de alguém sai num `finally`. Sem isso, a abóbora (ou o balde, ou a pose) fica para sempre quando ele é interrompido.
 - ⚠️ Fala só com `diz` ou `dizer`, que esperam a anterior sair. Com `papel.falar` direto uma apaga a outra no meio da leitura; use só quando a cena precisa cortar.
-- Nas cenas (`a-dois.js`), `p` conduz e `q` fica por conta dele. `cena()` já larga o `q` no fim e para tudo se a pessoa o pegar. Cena nova precisa de uma linha em `A_DOIS`, que diz se a Luma pode: ela não tem mãos nem fala.
-- Personagem novo entra em `FAMILIA` e precisa das listas de fala, dos recados e de uma conversa com cada um dos outros. Os testes dizem o que falta.
+- Nas cenas (`a-dois.js`), `p` conduz e `q` fica por conta dele. `cena()` já larga o `q` no fim e para tudo se a pessoa o pegar. Cena nova precisa de uma linha em `A_DOIS`, que diz se a Luma pode: ela não tem mãos.
+- Personagem novo entra em `FAMILIA` e em `IDADES` e precisa das listas de fala, dos recados e de uma conversa com cada um dos outros. Os testes dizem o que falta.
+
+## Como uma fala é escolhida
+
+`diz` e `dizer` recebem a **lista**, e não o texto: `Boca.escolher` (`voce.js`) troca a lista pela versão na língua de quem fala (`linguas.js`: portunhol da Luma e da Picoça, sotaque italiano da Picolla) e mistura as falas de mamãe, papai ou nome (`mamae-papai.js`).
+
+- ⚠️ As trocas acham a lista pela identidade do array. Uma cópia (`[...F.OI.ed]`, `filter`) sai sempre em português puro e sem mamãe nem papai.
+- `{v}` é como ele chama a pessoa, e `{n}` é o irmão com quem ele fala; em maiúscula no começo da frase. Sem nome escolhido, só os de `JEITO` têm como chamar a pessoa: `{v}` na fala de outro sairia vazio.
+- Lista que qualquer um usa precisa da versão em `portunhol.js` e em `italiano.js`. O que é só de uma delas já se escreve na língua dela, no lugar. Entre parênteses fala o narrador, em português.
+- A Picolla diz `non`, `un`, `una` e `con` no lugar de não, um, uma e com. É o que o teste procura para saber se a fala tem o sotaque.
+- A família da pessoa pode ter só mãe, só pai ou dois de um: fala de mamãe não cita o papai, nem o contrário.
 
 ## Comandos
 
@@ -49,7 +60,8 @@ O `npm run check` não abre a tela. Mudou desenho, mouse ou cena, abra o app e v
 - ⚠️ A janelinha de 1 ponto em `entrada-x11.js` parece sobra e não é. Sem ela o GNOME não percebe que a área mudou e o porquinho fica surdo ao mouse (acontecia em metade das vezes que o app abria).
 - ⚠️ No Wayland, só se sabe onde o mouse está quando ele passa por cima de uma área nossa ou de uma janela X11. Interação nova tem de começar em cima de um porquinho, de uma folha ou do menu.
 - ⚠️ O que aparece e deve pegar clique precisa entrar nas `areas()` de `recortar` (Linux) e no `pega` logo acima (Windows). Esquecer um deles funciona num sistema e não no outro.
-- ⚠️ A janela não recebe foco (`focusable: false`), para nunca roubar o teclado. Por isso não há atalho nem campo de texto.
+- ⚠️ A janela não recebe foco (`focusable: false`), para nunca roubar o teclado. Por isso não há atalho nem campo de texto nela; o nome da pessoa se escreve numa janela à parte (`nome.html`).
+- ⚠️ No Linux, a marca de um item da bandeja só muda quando o menu é refeito. Escolha nova no menu guarda o estado em `main.js` e chama `montarMenu`.
 - ⚠️ O canvas cobre só o pedaço da tela em que há alguém (`enquadrar` em `palco.js`). Quem desenha fora da `caixa` do ator aparece cortado.
 - ⚠️ Animação de CSS que roda o tempo todo redesenha a janela inteira a cada quadro. A do radar anda em degraus por isso.
 - ⚠️ A forma da beirada da poça está escrita duas vezes em `lama.js`, em JavaScript (`beirada`, `longe`) e no shader. Mudou uma, mude a outra: senão o porquinho suja o pé fora da poça ou passa limpo por dentro dela.
@@ -60,6 +72,8 @@ O `npm run check` não abre a tela. Mudou desenho, mouse ou cena, abra o app e v
 ## Pontos que não devem ser simplificados sem entender o porquê
 
 - **A Picoça tem 1,25 vez a altura do Ed** (`ALTURA` em `modelo-picoca.js`). A da fazenda fica 69% maior, porque o Ed de lá encolheu e ela não; o Lucas pediu os 25%.
+- **Quem cuida dos pequenos é a Picolla, e não a Picoça** (`gosta` em `familia.js`). As duas são das mais velhas, mas o Lucas pediu a Picoça menos maternal: ela é a vaidosa, do cappuccino e dos pulinhos.
+- **A Luma é a última em `IDADES`**, abaixo do Dani, mesmo que tenha mais anos: é a cachorrinha, e todos a tratam como a neném.
 - **Um de cada vez, com uma sobra de 90 segundos** (`turnos.js`). Todos juntos foi a primeira versão, e era gente demais. Sem a sobra, as cenas de dois nunca aconteceriam.
 - **A fala fica de 4,5 a 11 segundos no balão** (`tempoDeLeitura`). Parece muito, mas quem lê está olhando para outra coisa.
 - **Só há som quando a pessoa mexe com eles.** Um porquinho que guincha sozinho no meio de uma reunião não dura um dia instalado.

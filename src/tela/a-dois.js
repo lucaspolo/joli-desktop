@@ -3,7 +3,6 @@
 import { VI, vTrufa } from '../joli-farm/render/modelos.js';
 import { vBiscoito, vBolinha } from '../joli-farm/render/bonecos.js';
 import * as E from '../nucleo/entre-eles.js';
-import { CONVERSAS } from '../nucleo/falas.js';
 import { ate, esperar, rnd, sorteia } from '../nucleo/roteiro.js';
 import { RITMO, coisa } from './atores.js';
 
@@ -23,13 +22,13 @@ function desenharSetinha() {
   return c;
 }
 
-export function criarADois(M, { calado, andar, posar, arremessar, chegarEm, LANCHES }) {
+export function criarADois(M, { calado, texto: falaDe, andar, posar, arremessar, chegarEm, LANCHES }) {
   const { palco, papel, folhas } = M;
   const sinal = v => (Math.random() < 0.5 ? -v : v);
-  /** a fala de p para q, com o apelido; a Luma late a dela */
-  const texto = (p, q, lista, luma) => E.comNome(sorteia(p.quem === 'luma' && luma ? luma : lista), p.quem, q.quem);
-  function* diz(p, q, lista, luma) { yield* calado(p); return papel.falar(p, texto(p, q, lista, luma)); }
-  function* dizer(p, q, lista, luma) { yield* esperar((yield* diz(p, q, lista, luma)) + 0.3); }
+  /** a fala de p para q, com o apelido */
+  const texto = (p, q, lista) => falaDe(p, lista, q);
+  function* diz(p, q, lista) { yield* calado(p); return papel.falar(p, texto(p, q, lista)); }
+  function* dizer(p, q, lista) { yield* esperar((yield* diz(p, q, lista)) + 0.3); }
   const deFrente = (...quem) => quem.forEach(p => p.olharFrente());
   const cara = (p, q) => { p.virarPara(q); q.virarPara(p); };
   /** anda a cena enquanto q estiver nela */
@@ -75,7 +74,7 @@ export function criarADois(M, { calado, andar, posar, arremessar, chegarEm, LANC
       yield* dizer(hud, modelos[0], modelos.length > 1 ? E.FOTO.pedeDois : E.FOTO.pede);
       modelos.forEach((m, i) => { m.pose = sorteia(i ? ['mostrando', 'dancando'] : ['mostrando', 'sentado', 'dancando']); });
       hud.pose = 'fotografando';
-      papel.falar(modelos[0], texto(modelos[0], hud, E.FOTO.xis, E.FOTO.luma));
+      papel.falar(modelos[0], texto(modelos[0], hud, E.FOTO.xis));
       papel.falar(hud, E.FOTO.conta, 2.4);
       yield* esperar(2.5);
       let retrato = null;
@@ -119,11 +118,8 @@ export function criarADois(M, { calado, andar, posar, arremessar, chegarEm, LANC
   },
   conversar: cena('conversar', function* (p, q) {
     const deles = E.ENTRE[E.parDe(p.quem, q.quem)];
-    if (!deles || Math.random() < 0.25) {
-      const [pergunta, resposta] = sorteia(CONVERSAS);
-      yield* esperar(papel.falar(p, pergunta) + 0.3);
-      yield* esperar(papel.falar(q, resposta) + 0.3);
-    } else for (const [quem, fala] of sorteia(deles)) {
+    const sobre = M.boca.pais && Math.random() < 0.35;
+    for (const [quem, fala] of sobre || !deles || Math.random() < 0.25 ? M.boca.conversa(p.quem, q.quem, sobre) : sorteia(deles)) {
       const fala1 = quem === p.quem ? p : q;
       p.conversarCom(q); q.conversarCom(p);
       fala1.acenar(1.2);
@@ -196,20 +192,20 @@ export function criarADois(M, { calado, andar, posar, arremessar, chegarEm, LANC
   }),
 
   abraco: cena('abraco', function* (p, q) {
-    yield* dizer(p, q, E.ABRACO.pede, E.ABRACO.luma);
+    yield* dizer(p, q, E.ABRACO.pede);
     p.colado = q.colado = true;
     const lado = Math.sign(q.pos.x - p.pos.x) || 1;
     yield* andar(p, [q.pos.x - lado * (p.raio + q.raio) * 0.62, q.pos.y]);
     cara(p, q);
     p.pose = q.pose = 'abraco';
     for (let i = 0; i < 3; i++) { papel.coracao(i % 2 ? p : q); yield* esperar(0.7); }
-    yield* dizer(q, p, E.ABRACO.recebe, E.ABRACO.luma);
+    yield* dizer(q, p, E.ABRACO.recebe);
     p.pose = q.pose = null;
     deFrente(p, q);
   }),
 
   pegaPega: cena('pegaPega', function* (p, q) {
-    yield* dizer(p, q, E.PEGA.comeca, E.PEGA.luma);
+    yield* dizer(p, q, E.PEGA.comeca);
     let pega = q, foge = p;
     for (let rodada = 0; rodada < 3; rodada++, [pega, foge] = [foge, pega]) {
       foge.ritmo = RITMO.corre; pega.ritmo = 0;
@@ -225,16 +221,16 @@ export function criarADois(M, { calado, andar, posar, arremessar, chegarEm, LANC
       }
       pega.parar(); foge.parar(); cara(pega, foge);
       foge.pulo = 0.45;
-      yield* dizer(pega, foge, E.PEGA.pegou, E.PEGA.luma);
+      yield* dizer(pega, foge, E.PEGA.pegou);
     }
     deFrente(p, q);
-    yield* dizer(p, q, E.PEGA.fim, E.PEGA.luma);
+    yield* dizer(p, q, E.PEGA.fim);
   }),
 
   corrida: cena('corrida', function* (p, q) {
     const lado = palco.paraTela(p.pos.x, 0).x < palco.tam.w / 2 ? -1 : 1, z = p.pos.y;
     const linha = (l, dz) => palco.dentro(...palco.fora(l, z + dz));
-    yield* dizer(p, q, E.CORRIDA.chama, E.CORRIDA.luma);
+    yield* dizer(p, q, E.CORRIDA.chama);
     yield* correr(p, linha(lado, 0), q, linha(lado, 0.9), true);
     p.angAlvo = q.angAlvo = -lado * Math.PI / 2;
     papel.falar(p, '3... 2... 1...', 1.8);
@@ -246,12 +242,12 @@ export function criarADois(M, { calado, andar, posar, arremessar, chegarEm, LANC
     papel.coracao(ganhou, '★'); ganhou.pulo = 0.45;
     yield* ate(() => perdeu.estado !== 'andando', 8);
     deFrente(p, q);
-    yield* dizer(ganhou, perdeu, E.CORRIDA.ganha, E.CORRIDA.luma);
+    yield* dizer(ganhou, perdeu, E.CORRIDA.ganha);
     yield* dizer(perdeu, ganhou, E.CORRIDA.perde);
   }),
 
   danca: cena('danca', function* (p, q) {
-    yield* dizer(p, q, E.DANCA.chama, E.ABRACO.luma);
+    yield* dizer(p, q, E.DANCA.chama);
     deFrente(p, q);
     p.pose = q.pose = 'dancando';
     // no mesmo passo: é a hora do relógio de cada um que move a pose
@@ -263,7 +259,7 @@ export function criarADois(M, { calado, andar, posar, arremessar, chegarEm, LANC
       yield* esperar(0.8);
     }
     p.pose = q.pose = 'mostrando'; p.pulo = q.pulo = 0.45;
-    yield* dizer(q, p, E.DANCA.fim, E.ENCONTRO_LUMA);
+    yield* dizer(q, p, E.DANCA.fim);
   }),
 
   susto: cena('susto', function* (p, q) {
@@ -279,23 +275,23 @@ export function criarADois(M, { calado, andar, posar, arremessar, chegarEm, LANC
     papel.calar(p); p.virarPara(q);
     yield* esperar(0.7);
     p.pulo = 0.45; p.pose = p.quem === 'kevin' ? 'buu' : 'girando';
-    papel.falar(p, texto(p, q, K.grita, ['AU!!!']), 1.6);
+    papel.falar(p, texto(p, q, K.grita), 1.6);
     yield* esperar(0.15);
     // pula de verdade: sai do chão e cai
     q.alt = 0.01; q.queda = -3.4;
-    papel.falar(q, texto(q, p, K.leva, ['AUUUU!']));
+    papel.falar(q, texto(q, p, K.leva));
     yield* esperar(0.5);
     p.pose = 'cocegas';
     yield* esperar(1.2);
     q.virarPara(p);
     yield* calado(q);
-    yield* dizer(p, q, K.ri, ['Au au au! (rindo de cachorro)']);
+    yield* dizer(p, q, K.ri);
     p.pose = null;
-    yield* dizer(q, p, E.SUSTO.reclama, ['Rrrr... au!']);
+    yield* dizer(q, p, E.SUSTO.reclama);
   }, { longe: true }),
 
   dividir: cena('dividir', function* (p, q) {
-    yield* dizer(p, q, E.DIVIDIR.chama, E.DIVIDIR.luma);
+    yield* dizer(p, q, E.DIVIDIR.chama);
     const nome = LANCHES[p.quem], modelo = { trufa: vTrufa, biscoito: vBiscoito }[nome] ?? VI[nome];
     const prato = quem => palco.por(coisa('lanche' + nome, modelo, 40), { x: quem.pos.x, z: quem.pos.y + 0.5, raio: 0.25, alto: 0.4 });
     const pratos = [prato(p), prato(q)];
@@ -308,13 +304,13 @@ export function criarADois(M, { calado, andar, posar, arremessar, chegarEm, LANC
       p.pose = q.pose = null;
     } finally { for (const c of pratos) c.tirar(); }
     papel.coracao(p); papel.coracao(q);
-    yield* dizer(q, p, E.DIVIDIR.come, E.DIVIDIR.luma);
+    yield* dizer(q, p, E.DIVIDIR.come);
   }),
 
   foto: cena('foto', function* (p, q) {
     const hud = [p, q].find(a => a.quem === 'hud');
     if (hud) { yield* fotografar(hud, [hud === p ? q : p]); return; }
-    yield* dizer(p, q, E.FOTO.chama, E.ENCONTRO_LUMA);
+    yield* dizer(p, q, E.FOTO.chama);
     const vem = M.visita('hud');
     if (!vem) return;
     try {
@@ -329,10 +325,10 @@ export function criarADois(M, { calado, andar, posar, arremessar, chegarEm, LANC
 
   carona: cena('carona', function* (p, q) {
     const { leve } = E.carona(p.quem, q.quem), [em, de] = leve === p.quem ? [p, q] : [q, p];
-    yield* dizer(em, de, E.CARONA.pede, E.CARONA.luma);
-    yield* dizer(de, em, E.CARONA.leva, E.CARONA.luma);
+    yield* dizer(em, de, E.CARONA.pede);
+    yield* dizer(de, em, E.CARONA.leva);
     em.pegarCarona(de);
-    yield* diz(em, de, E.CARONA.anda, E.CARONA.passeia);
+    yield* diz(em, de, E.CARONA.anda);
     for (let i = 0; i < 3; i++) yield* andar(de, palco.lugar(), i === 1);
     de.olharFrente();
     yield* esperar(0.4);
@@ -340,7 +336,7 @@ export function criarADois(M, { calado, andar, posar, arremessar, chegarEm, LANC
     em.pulo = 0.45;
     yield* ate(() => em.alt <= 0, 2);
     yield* posar(de, 'tonto', 1.4);
-    yield* dizer(de, em, E.CARONA.desce, E.CARONA.luma);
+    yield* dizer(de, em, E.CARONA.desce);
   }),
   };
 }

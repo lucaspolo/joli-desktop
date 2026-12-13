@@ -1,6 +1,8 @@
 import { app, BrowserWindow, Menu, Tray, ipcMain, nativeImage, screen } from 'electron';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FAMILIA } from '../nucleo/familia.js';
+import { NOME_MAX, arrumarVoce } from '../nucleo/voce.js';
 import { abrirEntrada } from './entrada-x11.js';
 
 const LINUX = process.platform === 'linux';
@@ -8,8 +10,8 @@ const aqui = arquivo => join(import.meta.dirname, arquivo);
 
 const pedidos = process.argv.slice(1).filter(a => a in FAMILIA);
 const podem = new Set(pedidos.length ? pedidos : Object.keys(FAMILIA));
-let quantos = 1;
-let janela, bandeja;
+let quantos = 1, escondido = false, voce = arrumarVoce();
+let janela, bandeja, janelinha;
 
 if (!app.requestSingleInstanceLock()) {
   console.log('Os porquinhos já estão na tela.');
@@ -20,6 +22,7 @@ if (!app.requestSingleInstanceLock()) {
 }
 
 function abrir() {
+  voce = lerVoce();
   janela = new BrowserWindow({
     ...area(),
     show: false, frame: false, transparent: true, hasShadow: false, resizable: false, skipTaskbar: true, alwaysOnTop: true,
@@ -35,8 +38,9 @@ function abrir() {
   janela.loadFile(aqui('../tela/index.html'));
 
   for (const mudou of ['display-metrics-changed', 'display-added', 'display-removed']) screen.on(mudou, () => janela.setBounds(area()));
-  ipcMain.on('pronta', () => { avisarFamilia(); janela.showInactive(); seguirMouse(); });
+  ipcMain.on('pronta', () => { avisarVoce(); avisarFamilia(); janela.showInactive(); seguirMouse(); });
   ipcMain.on('pegar-mouse', (_, sim) => { if (!LINUX) janela.setIgnoreMouseEvents(!sim); });
+  ipcMain.on('nome', (_, nome) => { janelinha?.close(); chamarDe({ tipo: 'nome', nome }); });
 
   bandeja = new Tray(nativeImage.createFromPath(aqui('icone.png')).resize({ width: LINUX ? 22 : 16 }));
   bandeja.setToolTip('Joli Desktop');
@@ -48,6 +52,31 @@ function abrir() {
 const area = () => screen.getPrimaryDisplay().workArea;
 
 const avisarFamilia = () => janela.webContents.send('familia', { podem: [...podem], quantos });
+function mudarFamilia() { avisarFamilia(); montarMenu(); }
+
+// ----- como eles chamam a pessoa (nucleo/voce.js), guardado de uma vez para a outra
+const avisarVoce = () => janela.webContents.send('voce', voce);
+const arquivoVoce = () => join(app.getPath('userData'), 'voce.json');
+function lerVoce() {
+  // na primeira vez o arquivo não existe; estragado, vale o mesmo
+  try { return arrumarVoce(JSON.parse(readFileSync(arquivoVoce(), 'utf8'))); } catch { return arrumarVoce(); }
+}
+function chamarDe(nova) {
+  voce = arrumarVoce(nova);
+  try { writeFileSync(arquivoVoce(), JSON.stringify(voce)); } catch (e) { console.error('Na próxima vez eles vão esquecer o seu nome.', e.message); }
+  avisarVoce(); montarMenu();
+}
+function perguntarNome() {
+  if (janelinha) { janelinha.focus(); return; }
+  janelinha = new BrowserWindow({
+    width: 360, height: 220, useContentSize: true, resizable: false, minimizable: false, maximizable: false, alwaysOnTop: true, autoHideMenuBar: true, show: false,
+    icon: aqui('icone.png'), webPreferences: { preload: aqui('ponte.cjs') },
+  });
+  janelinha.removeMenu();
+  janelinha.once('ready-to-show', () => janelinha.show());
+  janelinha.on('closed', () => { janelinha = null; montarMenu(); });
+  janelinha.loadFile(aqui('../tela/nome.html'), { query: { nome: voce.nome, max: String(NOME_MAX) } });
+}
 
 // No Windows é por aqui que a página sabe que o mouse chegou num porquinho e pede para pegar o clique.
 // ⚠️ Pelo XWayland o sistema só conta onde está o mouse enquanto ele passa por janelas X11 (e pelos porquinhos). Por isso
@@ -80,23 +109,33 @@ async function ouvirClique() {
 
 // a página não sabe que foi escondida (backgroundThrottling desligado): sem o aviso, continuaria desenhando para ninguém
 function esconder(sim) {
+  escondido = sim;
   if (sim) janela.hide(); else janela.showInactive();
   janela.webContents.send('escondida', sim);
+  montarMenu();
 }
 
+// refeito a cada escolha: no Linux, a marca de um item não muda no menu que já está na bandeja
 function montarMenu() {
+  // ao sair com a janelinha do nome aberta, ela fecha depois da bandeja
+  if (bandeja.isDestroyed()) return;
   bandeja.setContextMenu(Menu.buildFromTemplate([
     ...Object.entries(FAMILIA).map(([quem, { nome }]) => ({
       label: nome, type: 'checkbox', checked: podem.has(quem),
-      click: ({ checked }) => { if (checked) podem.add(quem); else podem.delete(quem); avisarFamilia(); },
+      click: ({ checked }) => { if (checked) podem.add(quem); else podem.delete(quem); mudarFamilia(); },
     })),
     { type: 'separator' },
     { label: 'Quantos por vez', submenu: [1, 2, 3, Object.keys(FAMILIA).length].map(n => ({
-      label: n > 3 ? 'Todos' : String(n), type: 'radio', checked: n === quantos, click: () => { quantos = n; avisarFamilia(); },
+      label: n > 3 ? 'Todos' : String(n), type: 'radio', checked: n === quantos, click: () => { quantos = n; mudarFamilia(); },
     })) },
+    { label: 'Como eles me chamam', submenu: [
+      ...[['mamae', 'Mamãe'], ['papai', 'Papai'], ['nenhum', 'Cada um do seu jeito']].map(([tipo, label]) => ({ label, type: 'radio', checked: voce.tipo === tipo, click: () => chamarDe({ tipo }) })),
+      // no menu, um & sozinho vira atalho de teclado
+      { label: voce.nome ? `${voce.nome.replaceAll('&', '&&')} (trocar…)` : 'Pelo nome…', type: 'radio', checked: voce.tipo === 'nome', click: perguntarNome },
+    ] },
     { label: 'Chamar todo mundo', click: () => janela.webContents.send('chamar') },
     { label: 'Hora de nanar', click: () => janela.webContents.send('nanar') },
-    { label: 'Esconder', type: 'checkbox', click: ({ checked }) => esconder(checked) },
+    { label: 'Esconder', type: 'checkbox', checked: escondido, click: ({ checked }) => esconder(checked) },
     { type: 'separator' },
     { label: 'Sair', click: () => app.quit() },
   ]));

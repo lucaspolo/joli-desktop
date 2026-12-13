@@ -5,9 +5,11 @@ import { VI, vSolo, vAboboraEd, vRamaAbobora, vTrufa, vTecoTeco, vHelice } from 
 import { vBiscoito, vOsso, vCaneca, vCanecaJoli } from '../joli-farm/render/bonecos.js';
 import { ate, esperar, rnd, sorteia, sorteiaPeso } from '../nucleo/roteiro.js';
 import * as E from '../nucleo/entre-eles.js';
+import { maisNovo } from '../nucleo/familia.js';
 import * as F from '../nucleo/falas.js';
 import { FAIXAS, RECADOS } from '../nucleo/recados.js';
-import { RITMO, coisa, vCaixote, vFumaca, vMelanciona, vTerrinha } from './atores.js';
+import { BATISMO } from '../nucleo/voce.js';
+import { RITMO, coisa, vCaixote, vFumaca, vMacarrao, vMelanciona, vPrato, vTerrinha } from './atores.js';
 import { criarADois } from './a-dois.js';
 import { criarBola } from './bola.js';
 import { criarDisco } from './disco.js';
@@ -19,16 +21,18 @@ const ESPERA_JOGADA = 14;
 // de onde ele corre para pular na poça, e até onde a lama espirra, em ladrilhos
 const DISTANCIA = 1.45, RESPINGO = 1.7;
 const porquinho = q => q.quem !== 'luma';
-const LANCHES = { ed: 'abobora', hud: 'morango', milton: 'milho', beto: 'tomate', pelucio: 'cenoura', patrinho: 'trufa', maurinho: 'ovo', picoca: 'alface', dani: 'melancia', kevin: 'milho', luma: 'biscoito' };
+const LANCHES = { ed: 'abobora', hud: 'morango', milton: 'milho', beto: 'tomate', pelucio: 'cenoura', patrinho: 'trufa', maurinho: 'ovo', picoca: 'alface', picolla: 'tomate', dani: 'melancia', kevin: 'milho', luma: 'biscoito' };
 
 export function criarComportamentos(M) {
   const { palco, papel, folhas } = M;
   /** espera a fala de antes sair do balão, para uma não apagar a outra no meio da leitura */
   function* calado(p) { yield* ate(() => !papel.falando(p)); }
+  /** uma fala da lista, do jeito de p (nucleo/voce.js); `q` é o irmão com quem ele fala, se for com um */
+  const texto = (p, lista, q) => { const fala = M.boca.escolher(p.quem, lista); return q ? E.comNome(fala, p.quem, q.quem) : fala; };
   /** começa a falar e segue a vida; devolve quantos segundos a fala dura */
-  function* diz(p, lista) { yield* calado(p); return papel.falar(p, sorteia(lista)); }
+  function* diz(p, lista, q) { yield* calado(p); return papel.falar(p, texto(p, lista, q)); }
   /** fala e só segue depois de dar tempo de ler */
-  function* dizer(p, lista) { yield* esperar((yield* diz(p, lista)) + 0.4); }
+  function* dizer(p, lista, q) { yield* esperar((yield* diz(p, lista, q)) + 0.4); }
   function* andar(p, [x, z], corre = false) {
     p.ritmo = corre ? RITMO.corre : RITMO.anda;
     p.ir([[x, z]]);
@@ -99,6 +103,18 @@ export function criarComportamentos(M) {
     yield* andar(p, palco.dentro(...palco.paraChao(perto(l), f.y + f.h * 0.8)), corre);
     p.angAlvo = -l * 0.8;
     return f.aberta;
+  }
+  /** alguém à toa que p trate como pequeno */
+  const umMenor = p => M.companhia(p, q => maisNovo(q.quem, p.quem));
+  /** o que está quente no chão solta fumaça por `seg` segundos */
+  function* fumegar(x, z, seg) {
+    const fumacas = [0, 1, 2].map(i => ({ f: palco.por(coisa('fumaca', vFumaca, 60), { x, z, raio: 0.1, alto: 0.6 }), fase: i / 3 }));
+    try {
+      for (let t = 0; t < seg; t += yield) for (const { f, fase } of fumacas) {
+        const k = (t * 0.5 + fase) % 1;
+        f.objeto.position.set(x + Math.sin((k + fase) * 7) * 0.03, 0.18 + k * 0.4, z); f.objeto.scale.setScalar(1 - k * 0.8);
+      }
+    } finally { for (const { f } of fumacas) f.tirar(); }
   }
   // ----- a lama
   const cairNaLama = (p, n, forca) => { M.lama.coroa(p.pos.x, p.pos.y, { n, forca, raio: p.raio * 0.8 }); M.lama.em(p.pos.x, p.pos.y)?.onda(p.pos.x, p.pos.y, forca); };
@@ -221,14 +237,14 @@ export function criarComportamentos(M) {
     yield* andar(p, palco.lugar());
   },
   *bilhete(p) {
-    yield* puxar(p, F.BILHETE.traz, () => folhas.criarBilhete(sorteia(F.BILHETES[p.quem])));
+    yield* puxar(p, F.BILHETE.traz, () => folhas.criarBilhete(texto(p, F.BILHETES[p.quem])));
     p.olharFrente();
     yield* dizer(p, F.BILHETE.entrega);
   },
   /** traz um aplicativo de mentira e escreve nele na frente da pessoa */
   *recado(p) {
     const falas = F.RECADO[p.quem] || F.RECADO, { quem } = p;
-    const { f, lado } = yield* puxar(p, falas.traz, () => folhas.criarApp(sorteia(RECADOS[quem]), quem, rotina => M.pedir(quem, rotina)));
+    const { f, lado } = yield* puxar(p, falas.traz, () => folhas.criarApp(M.boca.escolher(quem, RECADOS[quem]), quem, rotina => M.pedir(quem, rotina)));
     f.aoFechar = () => M.fechou(quem);
     f.girar(rnd(1.5, 4) * (Math.random() < 0.5 ? -1 : 1));
     f.app.comecar();
@@ -336,7 +352,7 @@ export function criarComportamentos(M) {
         voo.rotation.y = lado < 0 ? 0 : Math.PI;
         let t = 0, falou = false;
         // na segunda passada, em vez de falar, puxa uma faixa; o voo só acaba quando ela também saiu da tela
-        const faixa = volta ? papel.criarFaixa(sorteia(FAIXAS)) : null, fim = -de - lado * (faixa ? palco.impulso(faixa.w, 0)[0] : 0);
+        const faixa = volta ? papel.criarFaixa(texto(p, FAIXAS)) : null, fim = -de - lado * (faixa ? palco.impulso(faixa.w, 0)[0] : 0);
         try { for (let x = de; (x - fim) * lado > 0;) {
           const dt = yield;
           t += dt; x -= lado * 1.9 * dt;
@@ -345,7 +361,7 @@ export function criarComportamentos(M) {
           helice.rotation.x += dt * 40;
           piloto.pos.set(x, z);
           if (faixa) { const c = palco.paraTela(x + lado * 0.75, z, teco.position.y + 0.15); faixa.por(c.x, c.y, lado, t); }
-          else if (!falou && Math.abs(x) < Math.abs(de) * 0.8) { falou = true; papel.falar(piloto, sorteia(F.AVIAO.voa)); }
+          else if (!falou && Math.abs(x) < Math.abs(de) * 0.8) { falou = true; papel.falar(piloto, texto(p, F.AVIAO.voa)); }
         } } finally { faixa?.tirar(); }
         papel.calar(piloto);
         yield* esperar(1.5);
@@ -386,23 +402,18 @@ export function criarComportamentos(M) {
   // o Pelúcio e a Picoça: um café para um irmão, ou para quem está do outro lado da tela
   *cafe(p) {
     const caneca = p.quem === 'picoca' ? coisa('canecaJoli', vCanecaJoli, 26) : coisa('caneca', vCaneca, 30), q = M.companhia(p, porquinho);
-    const fumacas = [];
     caneca.position.y = -0.05;
     p.mao.add(caneca);
     try {
       if (q) { if (!(yield* chegarEm(p, q))) return; } else { yield* andar(p, palco.lugar()); p.olharFrente(); }
-      yield* dizer(p, q ? F.CAFE.oferece : F.CAFE.sozinho);
+      yield* dizer(p, q ? F.CAFE.oferece : F.CAFE.sozinho, q);
       const x = q ? (p.pos.x + q.pos.x) / 2 : p.pos.x, z = p.pos.y + 0.35;
       const posta = palco.por(caneca, { x, z, raio: 0.15, alto: 0.6 });
       caneca.position.y = 0;
       posta.sumir(20);
-      if (q && M.junto(q)) { q.pulo = 0.45; yield* diz(q, F.CAFE.agradece); }
-      for (let i = 0; i < 3; i++) { const f = palco.por(coisa('fumaca', vFumaca, 60), { x, z, raio: 0.1, alto: 0.6 }); f.fase = i / 3; fumacas.push(f); }
-      for (let t = 0; t < 8; t += yield) for (const f of fumacas) {
-        const k = (t * 0.5 + f.fase) % 1;
-        f.objeto.position.set(x + Math.sin((k + f.fase) * 7) * 0.03, 0.18 + k * 0.4, z); f.objeto.scale.setScalar(1 - k * 0.8);
-      }
-    } finally { p.mao.remove(caneca); for (const f of fumacas) f.tirar(); if (q) M.dispensar(q); }
+      if (q && M.junto(q)) { q.pulo = 0.45; yield* diz(q, F.CAFE.agradece, p); }
+      yield* fumegar(x, z, 8);
+    } finally { p.mao.remove(caneca); if (q) M.dispensar(q); }
   },
 
   // o Patrinho: fareja, cava e acha uma trufa
@@ -444,7 +455,6 @@ export function criarComportamentos(M) {
     } finally { trena.tirar(); p.ritmo = RITMO.anda; }
   },
 
-  // a Picoça: cuida dos irmãos, e de quem está do outro lado da tela
   // o Kevin: um susto em quem estiver por perto; sozinho, em quem está do outro lado da tela
   *assustar(p) {
     const q = M.companhia(p);
@@ -505,17 +515,62 @@ export function criarComportamentos(M) {
     p.pulo = 0.45; papel.coracao(p);
     yield* dizer(p, F.MELANCIA.fim);
   },
+  // a Picolla, e de vez em quando a Picoça: cuida de um mais novo, ou de quem está do outro lado da tela
   *cuidar(p) {
-    const q = M.companhia(p, porquinho);
+    const q = umMenor(p);
     try {
       if (q) { if (!(yield* chegarEm(p, q))) return; } else { yield* andar(p, palco.lugar()); p.olharFrente(); }
       p.acenar(2);
-      yield* dizer(p, F.CUIDA.pergunta);
-      if (q) { if (!M.junto(q)) return; yield* dizer(q, F.CUIDA.resposta); }
+      yield* dizer(p, F.deQuem(F.CUIDA.pergunta, p.quem));
+      if (q) { if (!M.junto(q)) return; yield* dizer(q, F.CUIDA.resposta, p); }
       p.acenar(2);
-      yield* dizer(p, F.CUIDA.conselho);
+      yield* dizer(p, F.deQuem(F.CUIDA.conselho, p.quem));
       papel.coracao(p);
     } finally { if (q) M.dispensar(q); }
+  },
+  // a Picolla: um prato de macarronada para um mais novo, ou para quem está do outro lado da tela
+  *macarronada(p) {
+    const jantar = new THREE.Group(), macarrao = coisa('macarrao', vMacarrao, 40);
+    jantar.add(coisa('prato', vPrato, 40), macarrao);
+    let q, mesa;
+    try {
+      p.olharFrente();
+      yield* dizer(p, F.MACARRONADA.sai);
+      jantar.position.set(0, -0.08, 0.12);
+      yield* irLaFora(p, beirada(p), 1.5, () => p.mao.add(jantar));
+      q = umMenor(p);
+      if (q) { if (!(yield* chegarEm(p, q))) return; } else { yield* andar(p, palco.lugar()); p.olharFrente(); }
+      const x = q ? (p.pos.x + q.pos.x) / 2 : p.pos.x, z = p.pos.y + 0.45;
+      mesa = palco.por(jantar, { x, z, raio: 0.32, alto: 0.7 });
+      jantar.position.y = 0;
+      yield* dizer(p, q ? F.MACARRONADA.traz : F.MACARRONADA.sozinha, q);
+      if (!q) { yield* fumegar(x, z, 8); return; }
+      if (!M.junto(q)) return;
+      M.segurar(q);
+      q.olhar(x, z); q.pose = 'farejando';
+      for (const resto of [0.85, 0.7, 0.5, 0.3, 0]) { yield* esperar(0.8); if (!M.junto(q)) return; if (resto) macarrao.scale.setScalar(resto); else jantar.remove(macarrao); }
+      q.pose = null; q.conversarCom(p); q.pulo = 0.45;
+      yield* dizer(q, F.MACARRONADA.come, p);
+      papel.coracao(p);
+      yield* dizer(p, F.MACARRONADA.fim, q);
+    } finally { p.mao.remove(jantar); mesa?.sumir(q ? 1 : 25); if (q) { if (M.junto(q)) q.pose = null; M.dispensar(q); } }
+  },
+  /** a pessoa arremessou um mais novo (M.socorro): a Picolla corre para ver se machucou e dá a bronca */
+  *acudir(p, q) {
+    p.pulo = 0.45;
+    papel.falar(p, texto(p, F.ACODE.corre, q));
+    p.ritmo = RITMO.corre;
+    try {
+      for (let t = 0; t < 8 && p.perto(q) > 1; t += yield) p.ir([palco.dentro(q.pos.x + Math.sign(p.pos.x - q.pos.x || 1) * LADO_A_LADO, q.pos.y)]);
+      p.parar(); p.conversarCom(q);
+      yield* ate(() => M.livre(q), 6);
+      if (M.livre(q)) M.chamar(q, p);
+      papel.coracao(p);
+      yield* dizer(p, F.ACODE.ve, q);
+      if (M.junto(q)) yield* dizer(q, F.ACODE.resposta, p);
+      p.olharFrente();
+      yield* dizer(p, F.ACODE.bronca);
+    } finally { p.ritmo = RITMO.anda; M.dispensar(q); }
   },
   *pulinhos(p) {
     yield* diz(p, F.PULINHOS);
@@ -685,7 +740,7 @@ export function criarComportamentos(M) {
   /** ri enquanto a pessoa esfrega o mouse nele (`p.cocega`, em segundos, que o mouse renova) */
   *cocegas(p) {
     p.olharFrente(); p.pose = 'cocegas';
-    papel.falar(p, sorteia(F.deQuem(F.COCEGAS, p.quem)));
+    papel.falar(p, texto(p, F.deQuem(F.COCEGAS, p.quem)));
     try {
       for (let t = 0, proximo = 0; p.cocega > 0 || t < 1.2;) {
         if (t >= proximo) { papel.coracao(p); proximo += 0.6; }
@@ -738,7 +793,7 @@ export function criarComportamentos(M) {
     try {
       if (!(yield* chegarEm(p, q, true))) return;
       p.pulo = q.pulo = 0.45;
-      yield* esperar(papel.falar(p, E.comNome(sorteia(p.quem === 'luma' ? E.ENCONTRO_LUMA : E.ENCONTRO), p.quem, q.quem)) + 0.3);
+      yield* esperar(papel.falar(p, texto(p, E.ENCONTRO, q)) + 0.3);
     } finally { M.dispensar(q); }
     yield* comportamentos.brincar(p, q);
   },
@@ -753,13 +808,13 @@ export function criarComportamentos(M) {
   *chamarIrmao(p) {
     const vem = M.visita();
     p.olharFrente();
-    if (vem) yield* dizer(p, p.quem === 'luma' ? F.LUMA.late : [E.comNome(sorteia(E.CHAMA_IRMAO), p.quem, vem.quem)]);
+    if (vem) yield* dizer(p, E.CHAMA_IRMAO, vem);
   },
   *partir(p) {
     p.olharFrente(); p.acenar(2.5);
     yield* dizer(p, F.TCHAU[p.quem]);
     const q = M.companhia(p);
-    if (q) { q.conversarCom(p); q.acenar(2.5); papel.falar(q, q.quem === 'luma' ? sorteia(F.TCHAU.luma) : E.comNome(sorteia(E.ATE_LOGO), q.quem, p.quem)); }
+    if (q) { q.conversarCom(p); q.acenar(2.5); papel.falar(q, texto(q, E.ATE_LOGO, p)); }
     yield* andar(p, palco.fora(beirada(p), p.pos.y));
     M.tirar(p);
   },
@@ -792,15 +847,33 @@ export function criarComportamentos(M) {
     const lugar = palco.dentro(p.pos.x, p.pos.y);
     if (Math.hypot(lugar[0] - p.pos.x, lugar[1] - p.pos.y) > 0.05) yield* andar(p, lugar, true);
     p.olharFrente();
-    if (voou) { yield* posar(p, 'tonto', (yield* diz(p, F.deQuem(F.TONTO, p.quem)))); return; }
+    if (voou) { M.socorro(p); yield* posar(p, 'tonto', (yield* diz(p, F.deQuem(F.TONTO, p.quem)))); return; }
     yield* dizer(p, F.deQuem(F.SOLTO, p.quem));
+  },
+  /** chama a mamãe ou o papai para nada, ou quase: uma fala atrás da outra, cada uma com o seu gesto */
+  *manha(p) {
+    p.olharFrente();
+    try {
+      for (const [fala, gesto] of M.boca.manha(p.quem)) {
+        yield* calado(p);
+        p.pose = null;
+        if (gesto === 'pulo') p.pulo = 0.45; else if (gesto) p.pose = gesto;
+        yield* esperar(papel.falar(p, fala) + 0.3);
+      }
+    } finally { p.pose = null; }
+    papel.coracao(p);
+  },
+  /** a pessoa acabou de escolher como quer ser chamada */
+  *batizado(p) {
+    p.olharFrente(); p.pulo = 0.45; papel.coracao(p);
+    yield* dizer(p, BATISMO);
   },
   /** um ao lado do outro; só um em cada três fala, para os balões vizinhos não se taparem */
   *reunir(p, lugar, vez) {
     yield* andar(p, lugar, true);
     p.olharFrente(); p.acenar(2.5); p.pulo = 0.45;
-    if (vez % 3 === 0) yield* dizer(p, p.quem === 'luma' ? F.OI.luma : F.CHAMADO); else yield* esperar(5);
+    if (vez % 3 === 0) yield* dizer(p, F.CHAMADO); else yield* esperar(5);
   },
   };
-  return Object.assign(comportamentos, criarADois(M, { calado, andar, posar, arremessar, chegarEm, LANCHES }));
+  return Object.assign(comportamentos, criarADois(M, { calado, texto, andar, posar, arremessar, chegarEm, LANCHES }));
 }

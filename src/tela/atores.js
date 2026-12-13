@@ -1,4 +1,4 @@
-// Quem anda pela tela: os porquinhos (o Porco da Joli Farm, com as poses que a fazenda não tem) a Luma e a Picoça.
+// Quem anda pela tela: os porquinhos (o Porco da Joli Farm, com as poses que a fazenda não tem), a Luma, a Picoça e a Picolla.
 // Todos têm o mesmo jeito de usar: `pos`, `ir`, `olhar`, `pulo`, `pose`, `naMao`, `caixa`.
 import * as THREE from 'three';
 import { Vox, MAT, geo, malha, AO_SUAVE } from '../joli-farm/render/voxels.js';
@@ -7,7 +7,7 @@ import { LUMA, vLumaTronco, vLumaPerna, vLumaCabeca, vLumaRabo } from '../joli-f
 import { Porco, MODELOS, modeloDeMacacao } from '../joli-farm/jogo/personagens.js';
 import { materialDeLama } from './lama.js';
 import { KEVIN, POSES_KEVIN, vKevin, vLencolFantasma } from './modelo-kevin.js';
-import { PICOCA, pecasDaPicoca } from './modelo-picoca.js';
+import { PICOCA, pecasDaAlpaca } from './modelo-picoca.js';
 import { criarTraje } from './traje-fotografo.js';
 
 const S = 1 / 57, OP = { origin: [0.5, 0, 0.5], jitter: 0.015, ao: AO_SUAVE };
@@ -37,7 +37,7 @@ function corpoDormindo(M) {
   return v;
 }
 
-// O que o Porco, a Luma e a Picoça têm em comum. `raiz` é quem vai para a cena: leva o boneco e a sombra, e é ela que deita.
+// O que o Porco, a Luma e as alpacas têm em comum. `raiz` é quem vai para a cena: leva o boneco e a sombra, e é ela que deita.
 const Ator = Base => class extends Base {
   preparar(palco, quem, raio) {
     this.palco = palco; this.quem = quem; this.raio = raio;
@@ -323,11 +323,11 @@ class Chihuahua extends Quadrupede {
 const U = PICOCA.u;
 
 class Alpaca extends Quadrupede {
-  constructor() {
+  constructor(quem) {
     super(PICOCA.pernas[0][1] * U, 0.5);
     this.altura = PICOCA.altura + 0.06; this.vel = 2.2; this.estica = 0; this.cubo = PICOCA.cubinho;
-    const P = pecasDaPicoca(), [px, py, pz] = PICOCA.pescoco, [bx, by, bz] = PICOCA.boca;
-    const peca = (k, vox) => malha(geo('picoca' + k, () => vox.build(PICOCA.cubinho, OP)));
+    const P = pecasDaAlpaca(quem), [px, py, pz] = PICOCA.pescoco, [bx, by, bz] = PICOCA.boca;
+    const peca = (k, vox) => malha(geo(quem + k, () => vox.build(PICOCA.cubinho, OP)));
     const parte = (k, vox, [x, y, z]) => { const p = new THREE.Group(); p.add(peca(k, vox)); p.position.set(x * U, y * U, z * U); this.corpo.add(p); return p; };
     parte('Tronco', P.tronco, [0, 0, 0]);
     this.pescoco = parte('Pescoco', P.pescoco, PICOCA.pescoco);
@@ -413,10 +413,10 @@ export class Arteiro extends Ator(PorcoDeQuatro) {
   get alto() { return super.alto + (this.pose === 'buu' ? 0.25 : 0); }
 }
 export class Cachorrinha extends Ator(Chihuahua) { constructor(palco) { super(); this.preparar(palco, 'luma', 0.34); this.assento = [0.1, 0.35]; } }
-export class Mana extends Ator(Alpaca) { constructor(palco) { super(); this.preparar(palco, 'picoca', 0.38); this.assento = [8 * U, 24 * U]; } }
+export class Mana extends Ator(Alpaca) { constructor(palco, quem) { super(quem); this.preparar(palco, quem, 0.38); this.assento = [8 * U, 24 * U]; } }
 
-const DE_QUATRO = { picoca: Mana, luma: Cachorrinha, kevin: Arteiro };
-export const criarAtor = (palco, quem) => (quem in PORCOS ? new Porquinho(palco, quem) : new DE_QUATRO[quem](palco));
+const DE_QUATRO = { picoca: Mana, picolla: Mana, luma: Cachorrinha, kevin: Arteiro };
+export const criarAtor = (palco, quem) => (quem in PORCOS ? new Porquinho(palco, quem) : new DE_QUATRO[quem](palco, quem));
 
 /** uma malha de cubinhos guardada pela chave; `lado` é quantos cubinhos dão um ladrilho */
 export const coisa = (chave, vox, lado, origem = [0.5, 0, 0.5]) => malha(geo('coisa' + chave, () => vox().build(1 / lado, { origin: origem })));
@@ -436,6 +436,24 @@ export const vTerrinha = () => { const v = new Vox(); v.ell(0, 0, 0, 6, 3.5, 5, 
 export const vCaixote = () => {
   const v = new Vox();
   v.box(-7, 0, -5, 7, 8, 5, (x, y, z) => (Math.abs(x) === 7 || Math.abs(z) === 5 || y === 0 ? (y % 3 === 2 ? 0x8a5a36 : 0xc99a66) : null));
+  return v;
+};
+/** o prato da Picolla, e o macarrão separado dele, para ir sumindo a cada garfada */
+export const vPrato = () => {
+  const v = new Vox();
+  for (let x = -11; x <= 11; x++) for (let z = -11; z <= 11; z++) {
+    const r = Math.hypot(x, z);
+    if (r <= 11.3) v.set(x, r > 8.5 ? 1 : 0, z, r > 10 ? 0xd8323a : 0xfdfdfb);
+  }
+  return v;
+};
+export const vMacarrao = () => {
+  const v = new Vox(), fio = [0xf2cf6a, 0xe8bd4e, 0xf8dd8a], molho = [0xc8301f, 0xdc4630];
+  // os fios dão voltas no monte: a cor muda com o ângulo e a altura, como num ninho
+  v.ell(0, 1, 0, 8, 5, 8, (x, y, z) => (y < 1 ? null : fio[(Math.round(Math.atan2(z, x) * 5 + y * 1.6 + Math.hypot(x, z) * 0.9) % 3 + 3) % 3]));
+  v.ell(0, 5, 0, 5.4, 1.9, 5.4, (x, y, z) => (Math.hypot(x, z) < 4.2 + Math.sin(Math.atan2(z, x) * 5) ? molho[(x + y + z) & 1] : null));
+  for (const [x, z] of [[-2.5, 1.5], [2.5, 2], [0, -2.5]]) v.ell(x, 7, z, 1.9, 1.7, 1.9, 0xb57650);
+  v.ell(0, 8, 0.5, 1.6, 0.7, 1, 0x62bb58);
   return v;
 };
 export const vFumaca = () => { const v = new Vox(); v.ell(0, 1, 0, 1.4, 1.4, 1.4, 0xffffff); return v; };

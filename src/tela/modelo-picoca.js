@@ -1,5 +1,6 @@
 // A Picoça com o dobro da resolução da que veio da Joli Farm (`vPicoca`, em bonecos.js): as medidas são as de lá, mas a
 // forma é calculada em vez de empilhada em elipses, para o pelo sair em cachinhos.
+// A Picolla é a mesma alpaca, com o pelo marrom bem clarinho.
 // Tudo aqui está na medida de lá ("u", um cubinho da v1); só `encher` e `pintar` falam em cubinhos de verdade.
 import { Vox, hash } from '../joli-farm/render/voxels.js';
 
@@ -15,6 +16,8 @@ export const PICOCA = {
 };
 
 const PELO = [0xe2d2b0, 0xefe4cb, 0xf7efde, 0xfdf9f0], COSTURA = 0xd0bd98;
+// as cores do pelo da Picolla, na ordem de PELO, e a da costura
+const PELO_PICOLLA = [0xcab190, 0xd9c3a3, 0xe5d3b7, 0xf0e3ce], COSTURA_PICOLLA = 0xae9270;
 const FOCINHO = [0xfdfdfb, 0xf3f2ee], LINHA = 0x1a1414;
 const OLHO = 0x161c2a, OLHO_BORDA = 0x2c3a5c, BRILHO = 0xeef4ff, BRILHO_AZUL = 0x8fa6d0;
 const CASCO = [0x3b2a22, 0x45322a], SOLA = 0x2a1d17, PESPONTO = 0x7a5c48;
@@ -213,13 +216,23 @@ function olhos(rosto, fechados) {
   return v;
 }
 
+const DE_OUTRA_COR = new Map([...PELO.map((c, i) => [c, PELO_PICOLLA[i]]), [COSTURA, COSTURA_PICOLLA]]);
+function tingir(v) {
+  const r = new Vox();
+  for (const { x, y, z, c } of v.m.values()) r.set(x, y, z, DE_OUTRA_COR.get(c) ?? c);
+  return r;
+}
+
 let pecas = null;
-/** as peças, cada uma em volta do próprio pivô */
-export function pecasDaPicoca() {
-  if (pecas) return pecas;
+/** as peças da Picoça ou da Picolla, cada uma em volta do próprio pivô */
+export function pecasDaAlpaca(quem) {
+  pecas ??= montar();
+  return quem === 'picolla' ? { ...Object.fromEntries(['tronco', 'pescoco'].map(k => [k, tingir(pecas[k])])), olhos: pecas.olhos, sono: pecas.sono, pernas: pecas.pernas.map(tingir) } : pecas;
+}
+function montar() {
   const rosto = cabeca(), noPescoco = v => noPivo(v, PICOCA.pescoco);
-  return (pecas = {
+  return {
     tronco: tronco(), pescoco: noPescoco(rosto), olhos: noPescoco(olhos(rosto, false)), sono: noPescoco(olhos(rosto, true)),
     pernas: PICOCA.pernas.map(p => noPivo(perna(p), p)),
-  });
+  };
 }

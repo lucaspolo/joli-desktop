@@ -1,11 +1,11 @@
 // O que eles fazem e dizem quando há dois na tela: que cena serve para cada dupla, como um chama o outro e as conversas
 // que só aquela dupla tem. As cenas em si estão em src/tela/a-dois.js.
-import { FAMILIA } from './familia.js';
+import { FAMILIA, maisNovo } from './familia.js';
 
-/** `peso` como em FAMILIA; `luma: false` é o que precisa de mão ou de conversa dos dois lados */
+/** `peso` como em FAMILIA; `luma: false` é o que precisa de mão */
 export const A_DOIS = {
-  conversar: { peso: 5, luma: false },
-  cochicho: { peso: 2, luma: false },
+  conversar: { peso: 5, luma: true },
+  cochicho: { peso: 2, luma: true },
   jokenpo: { peso: 2, luma: false },
   bola: { peso: 2, luma: false },
   abraco: { peso: 3, luma: true },
@@ -19,7 +19,7 @@ export const A_DOIS = {
   carona: { peso: 4, luma: true },
 };
 
-const LEVES = ['hud', 'luma'], FORTES = ['picoca', 'dani'];
+const LEVES = ['hud', 'luma'], FORTES = ['picoca', 'picolla', 'dani'];
 /** quem vai nas costas de quem, ou null se nessa dupla ninguém aguenta ninguém */
 export function carona(a, b) {
   const leve = LEVES.find(q => q === a || q === b);
@@ -32,10 +32,13 @@ export const serve = (cena, a, b) => (A_DOIS[cena].luma || (a !== 'luma' && b !=
 /** os pesos das cenas que servem para a dupla */
 export const cenasDe = (a, b) => Object.fromEntries(Object.entries(A_DOIS).filter(([k]) => serve(k, a, b)).map(([k, { peso }]) => [k, peso]));
 
+const BAMBINI = { dani: 'bambinone', hud: 'piccolino', luma: 'bambina', picoca: 'sorella', maurinho: 'fratello', patrinho: 'fratello' };
 /** como `quem` chama o outro */
 export function apelido(quem, outro) {
-  if (quem === 'picoca' && outro === 'ed') return 'Edinho';
-  if (outro === 'picoca' && quem !== 'luma') return 'mana';
+  if (outro === 'ed' && (quem === 'picoca' || quem === 'picolla')) return 'Edinho';
+  if (quem === 'picolla') return BAMBINI[outro] ?? (maisNovo(outro, quem) ? 'bambino' : FAMILIA[outro].nome);
+  if (outro === 'picoca' || outro === 'picolla') return quem === 'luma' || quem === 'picoca' ? 'hermana' : 'mana';
+  if (outro === 'luma') return quem === 'picoca' ? 'bebé' : 'neném';
   if (quem === 'beto') return 'maninho';
   if (quem === 'patrinho') return 'irmãozinho';
   return FAMILIA[outro].nome;
@@ -46,32 +49,31 @@ export const comNome = (fala, quem, outro) => {
 };
 
 export const ENCONTRO = ['{N}! Você por aqui!', 'Olha quem tá na tela: {n}!', '{N}! Que saudade!', 'Oi, {n}! Cheguei na hora certa?'];
-export const ENCONTRO_LUMA = ['Au! Au! Au! (reconheceu!)', 'Auuu! (pula na perna)'];
 export const ATE_LOGO = ['Tchau, {n}!', 'Até mais, {n}! Volta logo!', 'Vai com cuidado, {n}!'];
 export const CHAMA_IRMAO = ['Ô {n}! Vem cá!', '{N}! Corre aqui!', 'Cadê você, {n}?'];
 
-export const ABRACO = { pede: ['Vem cá, {n}!', 'Abraço de irmão!', '{N}, me dá um abraço?'], recebe: ['Ownn!', 'Aperta, mas não esmaga!', 'Que abraço bom!'], luma: ['Au! (lambe a orelha inteira)'] };
-export const PEGA = { comeca: ['Tá com você, {n}!', 'Pega-pega! Conto até três!', 'Duvido você me pegar, {n}!'], pegou: ['Peguei!', 'Agora tá com você!', 'Te peguei, {n}!'], fim: ['Ufa! Empate?', 'Cansei... ganhei, né?'], luma: ['Au! Au! (me pega!)'] };
+export const ABRACO = { pede: ['Vem cá, {n}!', 'Abraço de irmão!', '{N}, me dá um abraço?'], recebe: ['Ownn!', 'Aperta, mas não esmaga!', 'Que abraço bom!'] };
+export const PEGA = { comeca: ['Tá com você, {n}!', 'Pega-pega! Conto até três!', 'Duvido você me pegar, {n}!'], pegou: ['Peguei!', 'Agora tá com você!', 'Te peguei, {n}!'], fim: ['Ufa! Empate?', 'Cansei... ganhei, né?'] };
 export const DANCA = { chama: ['Essa é a nossa música, {n}!', 'Bora dançar, {n}?', 'Olha o passinho!'], fim: ['Arrasamos!', 'Que par! Oinc!', 'De novo! De novo!'] };
 export const JOKENPO = { chama: ['Jokenpô, {n}? Quem perder rega a horta!', 'Melhor de uma, {n}!'], ganha: ['Ganhei! Aoooa!', 'Eu li o seu pensamento!'], perde: ['Revanche!', 'Você demorou pra mostrar!'], empata: ['Empate! De novo!'] };
-export const SUSTO = { vai: ['Shhh...', 'Shhh... não conta nada.'], grita: ['BU!', 'BUUU!'], leva: ['AOOOOA!', 'SOCORRO!', 'QUE ISSO?!'], ri: ['Hahaha! A sua cara!', 'Caiu direitinho, {n}!'], reclama: ['Vou contar pra Picoça!', 'Meu coraçãozinho, {n}!'] };
+export const SUSTO = { vai: ['Shhh...', 'Shhh... não conta nada.'], grita: ['BU!', 'BUUU!'], leva: ['AOOOOA!', 'SOCORRO!', 'QUE ISSO?!'], ri: ['Hahaha! A sua cara!', 'Caiu direitinho, {n}!'], reclama: ['Vou contar pra mana!', 'Meu coraçãozinho, {n}!'] };
 export const SUSTO_DO_KEVIN = {
   grita: ['BUUU!', 'RÓÓÓNC! Te peguei!', 'BU-BU-BU!', 'Olha o lobisomem!'], leva: ['AAAH! Kevin!', 'Uiii! Kevin, seu arteiro!', 'Ai! Meu coração saiu pela boca!', 'De novo, Kevin?!'],
   ri: ['Você tinha que ver a sua cara!', 'Caiu de novo, {n}!', 'Hahaha! Melhor susto do dia!', 'Placar: Kevin 1, {n} 0!'],
 };
 export const BOLA = { chama: ['Pensa rápido, {n}!', 'Bola, {n}?'], erra: ['Ai! Na testa não!', 'Opa... tava olhando a tela.'], ri: ['Hahaha! Desculpa!', 'Era pra usar a mão, {n}!'] };
-export const CARONA = { pede: ['{N}, me leva nas costas?', 'Cavalinho, {n}! Cavalinho!'], luma: ['Au! (quer colo)'], leva: ['Segura firme!', 'Sobe aí! Próxima parada: a lixeira.'], anda: ['Upa, upa!', 'Mais rápido!', 'Daqui eu vejo a tela toda!'], passeia: ['Au au! (orelhas no vento)'], desce: ['Ufa... você tá comendo bem, hein?', 'Fim da linha!'] };
+export const CARONA = { pede: ['{N}, me leva nas costas?', 'Cavalinho, {n}! Cavalinho!'], leva: ['Segura firme!', 'Sobe aí! Próxima parada: a lixeira.'], anda: ['Upa, upa!', 'Mais rápido!', 'Daqui eu vejo a tela toda!'], desce: ['Ufa... você tá comendo bem, hein?', 'Fim da linha!'] };
 // o fotógrafo é o Hud: as falas dele sobre as fotos vêm da v1 (FALAS_HUD_FOTO, 055-recanto-fundo-mata.js)
 export const FOTO = {
   chama: ['Hud! Vem tirar uma foto da gente!', 'Cadê o fotógrafo da família? Huuud!'], chega: ['Hud fotógrafo na área!', 'Deixa comigo, eu sei o que é um bom enquadramento!', 'Câmera no peito, chapéu na cabeça!'],
   pede: ['Faz uma pose, {n}!', 'Paradinho aí, {n}! Essa luz tá linda.', 'Olha o passarinho, {n}!'], pedeDois: ['Junta mais! Mais! Aí!', 'Todo mundo olhando pro passarinho!'],
-  conta: '3... 2... 1...', xis: ['Xiiis!', 'Digo xis ou digo abóbora?', 'Pega o meu lado bom!'], luma: ['Au! (pose de modelo)'],
+  conta: '3... 2... 1...', xis: ['Xiiis!', 'Digo xis ou digo abóbora?', 'Pega o meu lado bom!'],
   gostou: ['Que pose! Parece que sabia da câmera.', 'Pegou certinho!', 'Essa vai pra parede do quarto!', 'Essa ficou um pouco tremida, mas vale!', 'Que orgulho dessa foto!', 'Essa vai pra capa da revista!'],
   vocePede: ['E você aí? Faz uma pose!', 'Mexe a setinha pra eu fotografar!'], setinha: ['Uau, que flagra de setinha!', 'A setinha nem percebeu a câmera!'],
 };
 export const COCHICHO = { fala: ['Psst... psst psst psst.', 'Psst! Olha lá quem tá na frente da tela...'], ouve: ['Não acredito!', 'E a pessoa sabe disso?!', 'Hihihi! Jura?'], fim: ['Nada não! Pode trabalhar.', 'A gente? Falando? Imagina!'] };
-export const CORRIDA = { chama: ['Quem chegar por último é ovo podre, {n}!', 'Até a outra beirada, {n}! Valendo!'], ganha: ['Ganhei! Ganhei!', 'Comi poeira? Não, foi você!'], perde: ['Eu deixei, tá?', 'Escorreguei num pixel!'], luma: ['Au au au! (ganhou a orelhada)'] };
-export const DIVIDIR = { chama: ['Metade pra mim, metade pra você, {n}!', 'Sobrou lanche. Quer, {n}?'], come: ['Nhoc nhoc...', 'Dividido é mais gostoso!'], luma: ['Nhac! (comeu a dela e a sua)'] };
+export const CORRIDA = { chama: ['Quem chegar por último é ovo podre, {n}!', 'Até a outra beirada, {n}! Valendo!'], ganha: ['Ganhei! Ganhei!', 'Comi poeira? Não, foi você!'], perde: ['Eu deixei, tá?', 'Escorreguei num pixel!'] };
+export const DIVIDIR = { chama: ['Metade pra mim, metade pra você, {n}!', 'Sobrou lanche. Quer, {n}?'], come: ['Nhoc nhoc...', 'Dividido é mais gostoso!'] };
 
 /** as conversas de cada dupla: [quem fala, o quê], na ordem. A chave são os dois nomes em ordem alfabética. */
 export const ENTRE = {
@@ -98,13 +100,13 @@ export const ENTRE = {
     [['maurinho', 'Kevin, o seu esconderijo tá fora do projeto.'], ['kevin', 'É esconderijo! Não era pra você achar!'], ['maurinho', 'Tava torto. Eu senti.']],
   ],
   'kevin+picoca': [
-    [['picoca', 'Kevin, você pediu desculpa pro Hud?'], ['kevin', 'Pedi, mana! Bem alto.'], ['picoca', 'BU não é desculpa.']],
+    [['kevin', 'BU!'], ['picoca', 'Kevin, alpaca asustada escupe.'], ['kevin', '...Bom dia, mana.']],
   ],
   'dani+kevin': [
     [['kevin', 'BU!'], ['dani', 'Oi, Kevin.'], ['kevin', 'Nem um pulinho?'], ['dani', 'Da última vez eu pulei e rachou o chão.']],
   ],
   'kevin+luma': [
-    [['kevin', 'BU!'], ['luma', 'AU!'], ['kevin', 'AAAH! Tá, um a um.']],
+    [['kevin', 'BU!'], ['luma', '¡GUAU!'], ['kevin', 'AAAH! Tá, um a um.']],
   ],
   'dani+ed': [
     [['ed', 'Dani, cuidado com a cabeça!'], ['dani', 'Com o quê? (poc)'], ['ed', 'Com isso.']],
@@ -130,14 +132,14 @@ export const ENTRE = {
     [['maurinho', 'Dani, fiz uma porta do seu tamanho.'], ['dani', 'Que emoção! Cadê?'], ['maurinho', 'Não passou pela porta.']],
   ],
   'dani+picoca': [
-    [['dani', 'Mana, a gente tá do mesmo tamanho!'], ['picoca', 'Sem contar o topete, meu bem.'], ['dani', 'Conta as orelhas?'], ['picoca', 'Conta se você comeu a salada.']],
+    [['dani', 'Mana, a gente tá do mesmo tamanho!'], ['picoca', 'Sin contar el topete, corazón.'], ['dani', 'E com o topete?'], ['picoca', 'Con el topete, gano yo.']],
   ],
   'dani+luma': [
-    [['dani', 'Cadê a Luma? Tava aqui agora!'], ['luma', 'Au! (embaixo da barriga dele)'], ['dani', 'Opa! Olha o meu pé, hein?']],
+    [['dani', 'Cadê a Luma? Tava aqui agora!'], ['luma', '¡Acá abajo, grandote!'], ['dani', 'Opa! Olha o meu pé, hein?']],
   ],
   'ed+picoca': [
-    [['picoca', 'Edinho, você almoçou hoje?'], ['ed', 'Almocei, mana! Duas cenouras.'], ['picoca', 'Isso é petisco. Senta que eu esquento.']],
-    [['ed', 'Mana, olha a minha horta nova!'], ['picoca', 'Que orgulho! Passou protetor?'], ['ed', 'Na abóbora ou em mim?']],
+    [['picoca', 'Edinho, ¿guardó la primera abóbora de la huerta?'], ['ed', 'Guardei, mana! Na barriga.'], ['picoca', '¡Era para el museo!']],
+    [['ed', 'Mana, olha a minha horta nova!'], ['picoca', '¡Qué orgullo! ¿Puedo pasar saltando?'], ['ed', 'Por cima não, mana!']],
   ],
   'ed+hud': [
     [['hud', 'Ed, já reguei tudo!'], ['ed', 'Hud... você regou o teclado.'], ['hud', 'Ele tava com sede!']],
@@ -159,11 +161,11 @@ export const ENTRE = {
     [['maurinho', 'Ed, a sua horta tá dois graus torta.'], ['ed', 'A cenoura cresce do mesmo jeito!'], ['maurinho', 'Cresce torta, Ed. Torta!']],
   ],
   'ed+luma': [
-    [['ed', 'Luma, cadê o meu chinelo?'], ['luma', 'Au... (olha pro outro lado)'], ['ed', 'Luma. O chinelo.']],
-    [['ed', 'Quem é a menina mais bonita da fazenda?'], ['luma', 'Au! Au! (EU! EU!)']],
+    [['ed', 'Luma, cadê o meu chinelo?'], ['luma', '¿Chinelo? No conozco a ese señor.'], ['ed', 'Luma. O chinelo.']],
+    [['ed', 'Quem é a menina mais bonita da fazenda?'], ['luma', '¡Yo! ¡Yo! ¡YOOO!']],
   ],
   'hud+picoca': [
-    [['picoca', 'Hud, sorvete não é almoço.'], ['hud', 'E dois sorvetes?'], ['picoca', 'Hud.'], ['hud', 'Tá bom, mana...']],
+    [['hud', 'Mana, me ensina a pular?'], ['picoca', '¡Salte como si el piso fuera cappuccino!'], ['hud', 'Quente?!']],
   ],
   'hud+milton': [
     [['hud', 'Milton, deixa eu pilotar?'], ['milton', 'Quando o seu pé alcançar o pedal.'], ['hud', 'E se eu levar uma caixa?'], ['milton', 'Aí a gente conversa.']],
@@ -181,10 +183,10 @@ export const ENTRE = {
     [['hud', 'Fiz uma casinha na árvore!'], ['maurinho', 'Cadê o projeto?'], ['hud', 'Cadê a árvore?']],
   ],
   'hud+luma': [
-    [['hud', 'Senta, Luma!'], ['luma', 'Au? (continua em pé)'], ['hud', 'Então eu sento.']],
+    [['hud', 'Senta, Luma!'], ['luma', '¿Por qué? Estoy bien de pie.'], ['hud', 'Então eu sento.']],
   ],
   'milton+picoca': [
-    [['picoca', 'Milton, você avisou a torre?'], ['milton', 'Avisei, mana!'], ['picoca', 'E levou casaco? Lá em cima venta.'], ['milton', 'Torre... pede pra ela parar.']],
+    [['milton', 'Mana, quer voar comigo?'], ['picoca', 'Yo ya salto. Volar es exagero.'], ['milton', 'É o mesmo pulo, só que mais comprido.']],
   ],
   'beto+milton': [
     [['beto', 'Maninho, leva uma encomenda por cima?'], ['milton', 'Frete aéreo é dois lanches.'], ['beto', 'Um lanche e meio.'], ['milton', 'Decolando!']],
@@ -199,10 +201,10 @@ export const ENTRE = {
     [['maurinho', 'Essa pista tá curta, Milton.'], ['milton', 'Eu freio com fé.'], ['maurinho', 'Vou projetar uma parede macia.']],
   ],
   'luma+milton': [
-    [['milton', 'Copiloto Luma, pronta?'], ['luma', 'Au! (cinto de segurança na boca)']],
+    [['milton', 'Copiloto Luma, pronta?'], ['luma', '¡Listísima! ¿Dónde está el volante?'], ['milton', 'Em avião é manche, copiloto.']],
   ],
   'beto+picoca': [
-    [['picoca', 'Beto, esse preço tá justo?'], ['beto', 'Pra você tem desconto, mana!'], ['picoca', 'Eu perguntei pra freguesia.']],
+    [['picoca', 'Beto, ¿ese precio es justo?'], ['beto', 'Pra você tem desconto, mana!'], ['picoca', 'Yo pregunté para la freguesía.']],
   ],
   'beto+pelucio': [
     [['beto', 'Maninho, vendo o seu café por R$ 20!'], ['pelucio', 'E eu ganho quanto?'], ['beto', 'A minha gratidão.']],
@@ -214,11 +216,11 @@ export const ENTRE = {
     [['maurinho', 'A sua placa tá torta, Beto.'], ['beto', 'É que o preço tá caindo, maninho!']],
   ],
   'beto+luma': [
-    [['beto', 'Sumiu uma linguiça do balcão...'], ['luma', 'Au? (lambe o focinho)'], ['beto', 'Vou anotar na sua conta.']],
+    [['beto', 'Sumiu uma linguiça do balcão...'], ['luma', 'Qué misterio, ¿no? (lambe o focinho)'], ['beto', 'Vou anotar na sua conta.']],
   ],
   'pelucio+picoca': [
-    [['picoca', 'Pelúcio, abriu a cafeteria no horário?'], ['pelucio', 'Abri, mana! Quase no horário.'], ['picoca', 'Sócio, quase é atrasado.']],
-    [['pelucio', 'Mana, prova esse grão novo.'], ['picoca', 'Se estiver ruim, eu cuspo.'], ['pelucio', '...'], ['picoca', 'Tá uma delícia!']],
+    [['picoca', 'Pelúcio, ¿abrió la cafetería en el horario?'], ['pelucio', 'Abri, mana! Quase no horário.'], ['picoca', 'Socio, casi es atrasado.']],
+    [['pelucio', 'Mana, prova esse grão novo.'], ['picoca', 'Si es malo, yo escupo.'], ['pelucio', '...'], ['picoca', '¡Está una delicia!']],
   ],
   'patrinho+pelucio': [
     [['patrinho', 'Café combina com trufa?'], ['pelucio', 'Combina com tudo, irmão.'], ['patrinho', 'Então o Bistrô e a Joli Coffee são vizinhos!']],
@@ -227,25 +229,62 @@ export const ENTRE = {
     [['maurinho', 'A espuma passou três milímetros da borda.'], ['pelucio', 'Isso se chama carinho, Maurinho.']],
   ],
   'luma+pelucio': [
-    [['pelucio', 'Café não é pra cachorro, Luma.'], ['luma', 'Auuu... (olhão)'], ['pelucio', 'Tá. Só a espuminha.']],
+    [['pelucio', 'Café não é pra cachorro, Luma.'], ['luma', '¿Ni una espumita, por favorcito? (olhão)'], ['pelucio', 'Tá. Só a espuminha.']],
   ],
   'patrinho+picoca': [
-    [['patrinho', 'Mana, prova o risoto.'], ['picoca', 'Faltou um tiquinho de sal.'], ['patrinho', 'Faltou?!'], ['picoca', 'E sobrou amor. Repete o meu prato.']],
+    [['patrinho', 'Mana, prova o risoto.'], ['picoca', 'Faltó un poquitito de sal.'], ['patrinho', 'Faltou?!'], ['picoca', 'Y sobró amor. Repítame el plato.']],
   ],
   'maurinho+patrinho': [
     [['maurinho', 'Essa torre de panqueca precisa de viga.'], ['patrinho', 'Precisa é de calda, irmãozinho.']],
   ],
   'luma+patrinho': [
-    [['patrinho', 'Luma, quem cheirou a minha trufa?'], ['luma', 'Snif... (nem chegou perto, jura)']],
+    [['patrinho', 'Luma, quem cheirou a minha trufa?'], ['luma', 'Yo no fui. Y estaba riquísima.'], ['patrinho', 'LUMA!']],
   ],
   'maurinho+picoca': [
-    [['maurinho', 'Mana, projetei o seu museu!'], ['picoca', 'Que lindo! E o banheiro?'], ['maurinho', '...Volto já.']],
+    [['maurinho', 'Mana, projetei o seu museu!'], ['picoca', '¡Qué lindo! ¿Y el baño?'], ['maurinho', '...Volto já.']],
   ],
   'luma+maurinho': [
-    [['maurinho', 'Luma, solta a trena.'], ['luma', 'Rrr... (puxa a trena)'], ['maurinho', 'Deu nove metros de cachorro.']],
+    [['maurinho', 'Luma, solta a trena.'], ['luma', 'Rrr... ¡es mi serpiente!'], ['maurinho', 'Deu nove metros de cachorro.']],
   ],
   'luma+picoca': [
-    [['picoca', 'Luma, você tomou banho?'], ['luma', 'Au... (some devagarinho)'], ['picoca', 'Eu vi, hein?']],
+    [['picoca', 'Luma, ¿usted tomó baño?'], ['luma', '¿Baño? No hablo español.'], ['picoca', 'Yo tampoco. ¡Al baño!']],
+  ],
+  'beto+picolla': [
+    [['picolla', 'Beto, cadê o seu casaco?'], ['beto', 'Vendi, mana. Foi um bom negócio.'], ['picolla', 'Ma come, vendeu?! Fui io que tricotei!']],
+  ],
+  'dani+picolla': [
+    [['picolla', 'Mangia, bambinone, mangia!'], ['dani', 'Já comi três pratos, mana.'], ['picolla', 'Ma isso é a entrada!']],
+    [['dani', 'Mana, eu já sou grande.'], ['picolla', 'Grande é a geladeira. Você é o meu bambino.'], ['dani', 'Então... me dá colo?'], ['picolla', 'Madonna. Melhor io sentar no seu.']],
+  ],
+  'ed+picolla': [
+    [['picolla', 'Edinho, almoçou hoje?'], ['ed', 'Almocei, mana! Duas cenouras.'], ['picolla', 'Cenoura é enfeite! Senta que io fiz lasanha.']],
+    [['ed', 'Mana, olha a minha horta nova!'], ['picolla', 'Ma che bella! Passou protetor?'], ['ed', 'Na abóbora ou em mim?']],
+  ],
+  'hud+picolla': [
+    [['picolla', 'Hud, sorvete non é almoço.'], ['hud', 'E dois sorvetes?'], ['picolla', 'Hud.'], ['hud', 'Tá bom, mana...']],
+    [['picolla', 'Bota o casaco, piccolino.'], ['hud', 'Mas eu tô correndo, mana!'], ['picolla', 'Então corre de casaco!']],
+  ],
+  'kevin+picolla': [
+    [['picolla', 'Kevin, você assustou o Hud de novo?'], ['kevin', 'Só um pouquinho.'], ['picolla', 'Pede desculpa. E baixinho!'], ['kevin', 'bu... digo, desculpa.']],
+  ],
+  'luma+picolla': [
+    [['picolla', 'Quem é a bambina da casa?'], ['luma', '¡Yo! ¡Guau! ¡La bebé soy yo!'], ['picolla', 'Então vem, che bambina toma banho.'], ['luma', 'Pensándolo mejor, ya soy adulta.']],
+  ],
+  'maurinho+picolla': [
+    [['maurinho', 'Mana, a sua cozinha precisa de mais luz.'], ['picolla', 'Precisa é de mais panela, fratello!'], ['maurinho', 'Anotei: panela com vista.']],
+  ],
+  'milton+picolla': [
+    [['picolla', 'Milton, avisou a torre?'], ['milton', 'Avisei, mana!'], ['picolla', 'E levou casaco? Lá em cima venta!'], ['milton', 'Torre... pede pra ela parar.']],
+  ],
+  'patrinho+picolla': [
+    [['patrinho', 'A minha polenta ou a sua, mana?'], ['picolla', 'A sua é bonita. A minha é boa.'], ['patrinho', 'Empate, então?'], ['picolla', 'Non.']],
+  ],
+  'pelucio+picolla': [
+    [['picolla', 'Pelúcio, quantos cafés hoje?'], ['pelucio', 'Um, mana.'], ['picolla', 'Un bule non é un café!']],
+  ],
+  'picoca+picolla': [
+    [['picoca', '¿Quién es la mayor de nosotras?'], ['picolla', 'A gente tem a mesma idade, sorella!'], ['picoca', 'Pero yo soy la más bonita.'], ['picolla', 'Ma se a gente é igual!']],
+    [['picolla', 'Você comeu, sorella?'], ['picoca', 'Un cappuccino.'], ['picolla', 'Isso é bebida, Madonna!'], ['picoca', 'Tenía espuma.']],
   ],
 };
 export const parDe = (a, b) => [a, b].sort().join('+');

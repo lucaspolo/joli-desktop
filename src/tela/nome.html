@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'">
+<title>Joli Desktop</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+  body { background: var(--papel); }
+  form { height: 100vh; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+  label { font-size: 17px; font-weight: 700; }
+  input { width: 100%; padding: 9px 12px; border: 2.5px solid var(--borda); border-radius: 10px; background: #fff; color: inherit; font: 500 17px Rubik, sans-serif; outline: none; }
+  input:focus { border-color: var(--rosa); }
+  p { margin: 0; font-size: 13px; }
+  div { margin-top: auto; display: flex; justify-content: flex-end; gap: 8px; }
+  button { padding: 7px 16px; border: 2.5px solid var(--borda); border-radius: 10px; background: #fff; color: inherit; font: 700 14px Rubik, sans-serif; cursor: pointer; }
+  button[type=submit] { background: var(--amarelo); }
+  button:focus-visible { outline: 3px solid var(--rosa); outline-offset: 1px; }
+</style>
+</head>
+<body>
+<form>
+  <label for="nome">Como eles te chamam?</label>
+  <input id="nome" required autocomplete="off" spellcheck="false" autofocus>
+  <p>Pode ser um nome ou um apelido.</p>
+  <div><button type="button" id="cancelar">Cancelar</button><button type="submit">Pronto</button></div>
+</form>
+<script type="module" src="nome.js"></script>
+</body>
+</html>

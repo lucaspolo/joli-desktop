@@ -32,12 +32,12 @@ export const RECADOS = {
   beto: [
     { tipo: 'planilha', titulo: 'joli market.porco', linhas: [['Produto', 'Preço', 'Pra você'], ['Tomate', 'R$ 12', 'R$ 12'], ['Ovo', 'R$ 15', 'R$ 15'], ['Conselho', 'grátis', 'R$ 2']] },
     { tipo: 'conversa', titulo: 'Beto e Jaca', falas: [['Jaca', 'Beto, o caminhão não pega.'], ['Beto', 'Já tentou virar a chave?'], ['Jaca', 'Que chave?'], ['Beto', 'Tô indo aí.']] },
-    { tipo: 'aviso', titulo: 'Promoção do Joli Market', texto: 'Parabéns, maninho!\nVocê é o visitante número 3 de hoje.', botoes: [['Quero a entrega', 'entrega'], ['Fica com o troco', 'carinho']] },
+    { tipo: 'aviso', titulo: 'Promoção do Joli Market', texto: 'Parabéns, {v}!\nVocê é o visitante número 3 de hoje.', botoes: [['Quero a entrega', 'entrega'], ['Fica com o troco', 'carinho']] },
   ],
   pelucio: [
-    { tipo: 'aviso', titulo: 'Nível de café baixo', texto: 'Restam 4% de café.\nConecte uma caneca, irmão.', botoes: [['Aceitar um café', 'cafe'], ['Tirar uma soneca', 'nanar']] },
-    { tipo: 'conversa', titulo: 'Joli Coffee', falas: [['Picoça', 'Pelúcio, tá dormindo direito?'], ['Pelúcio', 'Tô, mana!'], ['Picoça', 'São 3 da manhã.'], ['Pelúcio', 'Descafeinado, mana. Juro.']] },
-    { tipo: 'terminal', titulo: 'cafeteira', comandos: [['café --coado --forte', 'moendo os grãos...\nesquentando a água...\npronto: 1 xícara'], ['café --de-novo', 'irmão, é a quinta.']] },
+    { tipo: 'aviso', titulo: 'Nível de café baixo', texto: 'Restam 4% de café.\nConecte uma caneca.', botoes: [['Aceitar um café', 'cafe'], ['Tirar uma soneca', 'nanar']] },
+    { tipo: 'conversa', titulo: 'Joli Coffee', falas: [['Picoça', 'Pelúcio, ¿está durmiendo direito?'], ['Pelúcio', 'Tô, mana!'], ['Picoça', 'Son las 3 de la mañana.'], ['Pelúcio', 'Descafeinado, mana. Juro.']] },
+    { tipo: 'terminal', titulo: 'cafeteira', comandos: [['café --coado --forte', 'moendo os grãos...\nesquentando a água...\npronto: 1 xícara'], ['café --de-novo', '{v}... é a quinta.']] },
   ],
   patrinho: [
     { tipo: 'site', titulo: 'Joli Bistrô', endereco: 'joli://bistro/receita-do-dia', chamada: 'Pausa ao forno', texto: 'Rendimento: 1 pessoa\n\n1. Levante da cadeira.\n2. Estique os braços até dourar.\n3. Regue com um copo d\'água.\n4. Sirva-se de 5 minutos.\n\nDica do chef: não pule a etapa 1.' },
@@ -50,9 +50,15 @@ export const RECADOS = {
     { tipo: 'notas', titulo: 'laudo.txt', texto: 'LAUDO TÉCNICO\n\nJanelas: muitas.\nPortas: nenhuma.\nComo é que vocês saem daí?\n\nAss.: Maurinho, arquiteto' },
   ],
   picoca: [
-    { tipo: 'notas', titulo: 'pra geladeira.txt', texto: 'Meu bem,\n\nTem comida pronta, é só esquentar.\nNão vai dormir tarde.\nEu vou saber.\n\nBeijo da mana,\nPicoça' },
-    { tipo: 'aviso', titulo: 'A mana quer saber', texto: 'Tá comendo direito?\nTá dormindo cedo?', botoes: [['Tô sim, mana!', 'carinho'], ['Mais ou menos...', 'cuidar']] },
-    { tipo: 'conversa', titulo: 'Irmãos', falas: [['Picoça', 'Todo mundo já almoçou?'], ['Patrinho', 'Duas vezes.'], ['Hud', 'já'], ['Picoça', 'Hud, sorvete não é almoço.'], ['Hud', 'como ela sabe']] },
+    { tipo: 'notas', titulo: 'mi museo.txt', texto: 'MUSEO DE LA FAMILIA\n\n1. El primer regador de Ed\n2. Una rueda del teco-teco\n3. El chinelo que Luma no comió\n\nEntrada: 1 cappuccino.' },
+    { tipo: 'aviso', titulo: 'Joli Coffee informa', texto: '¿Cappuccino con corazoncito\no con más corazoncito?', botoes: [['Com coraçãozinho', 'cafe'], ['Prefiro os pulinhos', 'pulinhos']] },
+    { tipo: 'conversa', titulo: 'Picoça e Picolla', falas: [['Picoça', '¿Quién agarró mi collar?'], ['Picolla', 'Esse é o meu, sorella. É igual.'], ['Picoça', 'El mío es más lindo.'], ['Picolla', 'É IGUAL!']] },
+  ],
+  picolla: [
+    { tipo: 'notas', titulo: 'receita secreta.txt', texto: 'MACARRONADA DA PICOLLA\n\n1 kg de macarrão\n1 panelão de molho\nqueijo até dizer basta\n\nServe 6 bambini.\nOu 1 Dani.' },
+    { tipo: 'planilha', titulo: 'bambini.porco', linhas: [['Bambino', 'Comeu', 'Casaco'], ['Hud', '2 vezes', 'fugiu'], ['Dani', '9 vezes', 'non serve'], ['Luma', '1 chinelo', 'tem pelo']] },
+    { tipo: 'conversa', titulo: 'Os pequenos', falas: [['Picolla', 'Quem deixou a verdura no prato?'], ['Hud', 'o dani'], ['Dani', 'Eu nunca deixei nada no prato.'], ['Picolla', 'Hud.']] },
+    { tipo: 'aviso', titulo: 'Barriga vazia encontrada', texto: 'Foi vista nesta cadeira.\nMangia?', botoes: [['Quero macarronada', 'macarronada'], ['Já comi, juro', 'cuidar']] },
   ],
   dani: [
     { tipo: 'notas', titulo: 'lista de compras.txt', texto: 'LISTA DE COMPRAS\n\n[x] melancia\n[x] outra melancia\n[ ] uma melancia pro Ed\n[x] a melancia do Ed\n\nDesculpa, Ed.' },
@@ -65,11 +71,21 @@ export const RECADOS = {
     { tipo: 'aviso', titulo: 'Assombração encontrada', texto: 'Um fantasma muito rosa\nfoi visto nesta tela.', botoes: [['Que medo!', 'assombrar'], ['Kevin, é você?', 'assustar']] },
   ],
   luma: [
-    { tipo: 'notas', titulo: 'auauau.txt', texto: 'au au au au\nauauauau aaaaaaaaaaaaa\nbolinha bolinha bolinnnnnnn\n\nau.' },
-    { tipo: 'desenho', titulo: 'patinhas.desenho', tracos: [...patinha(40, 120), ...patinha(90, 90), ...patinha(140, 112), ...patinha(190, 74), ...patinha(232, 100)], legenda: 'au! (fui eu)' },
-    { tipo: 'conversa', titulo: 'Luma e Ed', falas: [['Ed', 'Luma, cadê o meu chinelo?'], ['Luma', 'au'], ['Ed', 'Luma.'], ['Luma', 'au? (chinelo na boca)']] },
+    { tipo: 'notas', titulo: 'mi diario.txt', texto: 'Querido diario:\n\nhoy comí un chinelo.\nEd no sabe.\n\npelotita pelotita pelotitaaaaaaa\n\nguau.' },
+    { tipo: 'desenho', titulo: 'patinhas.desenho', tracos: [...patinha(40, 120), ...patinha(90, 90), ...patinha(140, 112), ...patinha(190, 74), ...patinha(232, 100)], legenda: 'mis patitas. soy una artista' },
+    { tipo: 'conversa', titulo: 'Luma e Ed', falas: [['Ed', 'Luma, cadê o meu chinelo?'], ['Luma', 'qué chinelo'], ['Ed', 'Luma.'], ['Luma', 'está en un lugar mejor']] },
   ],
 };
 
 /** o que se lê na faixa que o teco-teco do Milton puxa */
 export const FAIXAS = ['MILTON NA ÁREA!', 'BEBA ÁGUA. CÂMBIO!', 'JOLI MARKET: LEVE 3, PAGUE 3', 'OLHA PRA CIMA! OI!', 'PAUSA PRO CAFÉ?'];
+
+// Os de quem é chamado de mamãe ou de papai (mamae-papai.js). Os botões são a resposta da pessoa, em português.
+export const DO_FAVORITO = { tipo: 'aviso', titulo: 'Pesquisa rápida', texto: 'Mamãe, quem é\no seu filho favorito?', botoes: [['Você, claro!', 'carinho'], ['Amo todos igual', 'truque']] };
+export const DO_FAVORITO_PORTUNHOL = { tipo: 'aviso', titulo: 'Encuesta rapidita', texto: 'Mami, ¿quién es\nsu hija favorita?', botoes: [['Você, claro!', 'carinho'], ['Amo todos igual', 'truque']] };
+export const DO_FAVORITO_ITALIANO = { tipo: 'aviso', titulo: 'Só una perguntinha', texto: 'Mamma, quem é\na sua filha favorita?', botoes: [['Você, claro!', 'carinho'], ['Amo todos igual', 'truque']] };
+export const DA_MESADA = { tipo: 'aviso', titulo: 'Pedido de mesada', texto: 'Papai, quero um aumento.\nMotivo: motivos.', botoes: [['Aprovado!', 'carinho'], ['Vamos ver...', 'truque']] };
+export const DA_MESADA_PORTUNHOL = { tipo: 'aviso', titulo: 'Pedido de mesada', texto: 'Papi, quiero un aumento.\nEn biscoitos, por favor.', botoes: [['Aprovado!', 'carinho'], ['Vamos ver...', 'truque']] };
+export const DA_MESADA_ITALIANO = { tipo: 'aviso', titulo: 'Pedido de mesada', texto: 'Papà, os bambini precisam\nde casaco novo. E io, de panela.', botoes: [['Aprovado!', 'carinho'], ['Vamos ver...', 'truque']] };
+const coracao = (x, y) => ({ d: `M${x} ${y + 18} C${x - 30} ${y - 4} ${x - 12} ${y - 22} ${x} ${y - 6} C${x + 12} ${y - 22} ${x + 30} ${y - 4} ${x} ${y + 18}`, cor: '#e0408a', grosso: 4 });
+export const desenhoDoHud = (legenda, roupa) => ({ tipo: 'desenho', titulo: 'nos dois.desenho', tracos: [{ d: 'M8 148 q60 -14 130 -4 t134 -2', cor: '#5aa04a', grosso: 5 }, ...porquinho(84, 58, 32, roupa), ...porquinho(196, 94, 18, '#e0b020'), coracao(142, 52)], legenda });

@@ -12,7 +12,7 @@ npm start -- ed patrinho      # só esses dois se revezam
 
 Cada um fica de 2 a 5 minutos, e o próximo chega um minuto e meio antes de ele ir: é nesse encontro que os dois brincam. Para ter mais gente junta, use **Quantos por vez** no ícone da bandeja.
 
-Os nomes são `ed`, `hud`, `milton`, `beto`, `pelucio`, `patrinho`, `maurinho`, `picoca`, `dani`, `kevin` e `luma`. Para sair, use o ícone da bandeja (**Sair**) ou Ctrl+C no terminal.
+Os nomes são `ed`, `hud`, `milton`, `beto`, `pelucio`, `patrinho`, `maurinho`, `picoca`, `picolla`, `dani`, `kevin` e `luma`. Para sair, use o ícone da bandeja (**Sair**) ou Ctrl+C no terminal.
 
 ## Mexer com eles
 
@@ -22,7 +22,7 @@ Os nomes são `ed`, `hud`, `milton`, `beto`, `pelucio`, `patrinho`, `maurinho`, 
 | Esfrega o mouse nele | Cócegas |
 | Clica | Carinho; dois cliques rápidos, um truque; seis ou mais, ele fica bravo |
 | Arrasta | Ele vai no colo, esperneando |
-| Solta em movimento | Ele sai voando, quica nas beiradas e derruba quem estiver no caminho |
+| Solta em movimento | Ele sai voando, quica nas beiradas e derruba quem estiver no caminho. Se for um dos mais novos e a Picolla estiver na tela, ela larga tudo, corre para ver se machucou e dá uma bronca em você |
 | Solta em cima de outro | Os dois se abraçam |
 | Botão direito | Um menu: a mania dele, brincar com um irmão (ou chamar um), rolar na lama, escrever um recado, lanche, truque, nanar, tchau |
 | Arrasta a bolinha da Luma e solta | Ela vai buscar |
@@ -30,6 +30,18 @@ Os nomes são `ed`, `hud`, `milton`, `beto`, `pelucio`, `patrinho`, `maurinho`, 
 | Abre o ícone da bandeja | Escolhe quem pode vir e quantos por vez, chama todo mundo, manda nanar, esconde |
 
 O clique fora deles passa para a janela de baixo.
+
+## Como eles te chamam
+
+No ícone da bandeja, em **Como eles me chamam**:
+
+| Opção | O que muda |
+|---|---|
+| Mamãe ou Papai | Cada um tem falas, bilhetes e recados só para você. Eles também te chamam para nada, pedem colo, contam tudo um do outro e conversam sobre você |
+| Pelo nome… | Abre uma janelinha para escrever um nome ou apelido, de até 24 letras |
+| Cada um do seu jeito | Como vem: o Beto chama de maninho, a Picoça de corazón, a Picolla de amore, e a maioria não chama de nada |
+
+A escolha fica guardada em `voce.json`, na pasta de dados do app (`~/.config/joli-desktop` no Linux, `%APPDATA%\joli-desktop` no Windows), e não sai do seu computador.
 
 ## O que cada um faz
 
@@ -44,14 +56,19 @@ Todos passeiam, pulam, dormem (mais de noite), rolam na lama (e respingam nos ir
 | Pelúcio | Servir café para um irmão |
 | Patrinho | Farejar e cavar trufas |
 | Maurinho | Medir a tela com a trena e endireitar janelinha torta |
-| Picoça | Perguntar se você comeu, dar conselho, trazer cappuccino e andar aos pulinhos |
+| Picoça | Andar aos pulinhos, trazer cappuccino e exibir o colar e o topete |
+| Picolla | Cuidar dos mais novos e de você: pergunta se comeu, dá conselho e traz um prato de macarronada |
 | Dani | Buscar uma melancia do tamanho dele, comer inteira e levar os irmãos nas costas |
 | Kevin | Espreitar e dar susto (em você também), e assombrar a tela de lençol, mais de noite |
 | Luma | Brincar de bolinha com você, cavar, morder rabicó e fugir com um papel na boca |
 
 Quando há dois na tela, eles conversam (cada dupla tem a própria conversa), cochicham, se abraçam, dançam, jogam jokenpô e bola, brincam de pega-pega, apostam corrida, dão susto, dividem o lanche, pegam carona nas costas e posam para o Hud, que vem de fora só para a foto se for preciso.
 
-Os pesos estão em `src/nucleo/familia.js`, as falas e o tempo de cada uma em `src/nucleo/falas.js`, a duração das visitas em `src/nucleo/turnos.js` os aplicativos de mentira em `src/nucleo/recados.js` e os comportamentos em `src/tela/comportamentos.js`. Para um comportamento novo, escreva o gerador em `comportamentos.js` e dê um peso a ele em `familia.js`. As cenas de dois têm as falas e os pesos em `src/nucleo/entre-eles.js` e a encenação em `src/tela/a-dois.js`.
+A Luma e a Picoça falam portunhol, e a Picolla, português com sotaque italiano.
+
+Do mais velho ao mais novo: Maurinho e Patrinho; Kevin, Picolla e Picoça; Pelúcio; Milton; Ed; Beto; Hud; Dani. A Luma pode até ter mais anos que isso, mas é a cachorrinha, e todos a tratam como a neném da casa.
+
+Os pesos e a ordem de idade estão em `src/nucleo/familia.js`, as falas e o tempo de cada uma em `src/nucleo/falas.js`, a duração das visitas em `src/nucleo/turnos.js`, os aplicativos de mentira em `src/nucleo/recados.js`, o que é só para a mamãe e o papai em `src/nucleo/mamae-papai.js` e os comportamentos em `src/tela/comportamentos.js`. Para um comportamento novo, escreva o gerador em `comportamentos.js` e dê um peso a ele em `familia.js`. As cenas de dois têm as falas e os pesos em `src/nucleo/entre-eles.js` e a encenação em `src/tela/a-dois.js`.
 
 Para ver um comportamento sem esperar o sorteio, abra com `npm start -- --remote-debugging-port=9333`, entre em `chrome://inspect` no Chrome (com `localhost:9333` em *Configure*) e use o console: `joli.mandar('ed', 'horta')`.
 
@@ -73,4 +90,4 @@ Para ver um comportamento sem esperar o sorteio, abra com `npm start -- --remote
 npm run check    # lint e testes
 ```
 
-`src/joli-farm/` é cópia sem mudança de arquivos da Joli Farm (os modelos, a luz e a classe `Porco`). Mudou um desenho lá, copie de novo em vez de editar aqui. O que a Joli Farm ainda não tem é daqui: o modelo da Picoça, com o dobro da resolução (`src/tela/modelo-picoca.js`), o traje de fotógrafo do Hud (`src/tela/traje-fotografo.js`) o Dani, com as cores e o tamanho da primeira fazenda (`PORCOS`, em `src/tela/atores.js`), e o Kevin (`src/tela/modelo-kevin.js`).
+`src/joli-farm/` é cópia sem mudança de arquivos da Joli Farm (os modelos, a luz e a classe `Porco`). Mudou um desenho lá, copie de novo em vez de editar aqui. O que a Joli Farm ainda não tem é daqui: o modelo da Picoça, com o dobro da resolução, e o da Picolla, que é o mesmo com outra cor de pelo (`src/tela/modelo-picoca.js`), o traje de fotógrafo do Hud (`src/tela/traje-fotografo.js`), o Dani, com as cores e o tamanho da primeira fazenda (`PORCOS`, em `src/tela/atores.js`), e o Kevin (`src/tela/modelo-kevin.js`).
