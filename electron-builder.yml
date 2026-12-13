@@ -8,6 +8,7 @@ icon: instalador/icone.png
 # das dependências, só o que a página carrega: o three inteiro tem 24 MB, e a fonte, dezenas de arquivos
 files:
   - src/**/*
+  - LICENSE
   - "!node_modules/three/{src,examples}/**"
   - "!node_modules/three/build/!(three.module.js|three.core.js)"
   - "!node_modules/@fontsource/rubik/*.css"

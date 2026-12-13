@@ -5,6 +5,7 @@
   "description": "Os porquinhos da Joli Farm soltos na área de trabalho, no estilo do Desktop Goose.",
   "homepage": "https://github.com/lucaspolo/joli-desktop",
   "author": "Lucas Polo",
+  "license": "MIT",
   "type": "module",
   "main": "src/principal/main.js",
   "engines": {
