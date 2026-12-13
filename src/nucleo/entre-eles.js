@@ -422,7 +422,7 @@ export const ENTRE = {
     [['lucia', 'Picoça, me empresta um pompom?'], ['picoca', '¿Para qué, chiquitita?'], ['lucia', 'Pra fazer um sofá.']],
   ],
   'lucia+picolla': [
-    [['picolla', 'Piccolina, cadê o seu casaco?'], ['lucia', 'Eu sou uma nano muito responsável!'], ['picolla', 'Responsável e sem casaco. Tó una meia.'], ['lucia', 'Uma meia?! Dá pra morar aqui dentro!']],
+    [['picolla', 'Piccolina, descalça nesse chão frio?'], ['lucia', 'Eu sou uma nano muito responsável!'], ['picolla', 'Responsável e descalça. Tó una meia.'], ['lucia', 'Uma meia?! Dá pra morar aqui dentro!']],
   ],
   'dani+lucia': [
     [['lucia', 'Dani, daí de cima dá pra ver o hostel?'], ['dani', 'Dá! Um pontinho com bandeirinha.'], ['lucia', 'Então não pisa no pontinho!']],

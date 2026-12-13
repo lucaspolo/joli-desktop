@@ -441,6 +441,8 @@ export class Mana extends Ator(Alpaca) { constructor(palco, quem) { super(quem);
 
 // a pose de cada perna da Lúcia quando é uma só o tempo todo, e quanto o corpo se inclina para a frente
 const DA_LUCIA = { sentado: [-1.4, 0], farejando: [0, 0.34], puxando: [0.25, 0.2], abraco: [0, 0.16], agachado: [-0.5, 0.2], mostrando: [0, -0.1] };
+// quando ela perde a pose de comandante, os óculos saem e aparecem os olhos arregalados
+const SEM_OCULOS = new Set(['puxado', 'cocegas', 'abraco', 'tonto', 'girando']);
 
 class Nano extends Boneco {
   constructor() {
@@ -450,12 +452,12 @@ class Nano extends Boneco {
     const peca = (k, vox, [x, y, z]) => malha(geo('lucia' + k, () => vox().build(s, { ...op, origin: [x + 0.5, y, z + 0.5] })));
     const parte = ([x, y, z], ...pecas) => { const p = new THREE.Group(); if (pecas.length) p.add(...pecas); p.position.set(x * s, y * s, z * s); this.corpo.add(p); return p; };
     this.corpo.add(peca('Corpo', vLuciaCorpo, [0, 0, 0]));
-    this.olhos = peca('Cabeca', vLuciaCabeca, pescoco); this.sono = peca('Sono', vLuciaSono, pescoco);
-    this.cabeca = parte(pescoco, this.olhos, this.sono);
+    this.oculos = peca('Oculos', () => vLuciaCabeca(true), pescoco); this.olhos = peca('Olhos', () => vLuciaCabeca(false), pescoco); this.sono = peca('Sono', vLuciaSono, pescoco);
+    this.cabeca = parte(pescoco, this.oculos, this.olhos, this.sono);
     this.pernas = [-1, 1].map(l => { const q = [l * quadril[0], quadril[1], quadril[2]]; return parte(q, peca('Perna' + l, () => vLuciaPerna(l), q)); });
     this.fone = parte(megafone.map((v, i) => v - pescoco[i]), malha(geo('megafone', () => vMegafone().build(s * 1.5, OP))));
     this.cabeca.add(this.fone); this.fone.visible = false; this.fone.rotation.set(-0.12, 0.95, 0);
-    // o que ela traz vai em cima da cabeça, que as mãos estão sempre juntas embaixo do queixo
+    // o que ela traz vai em cima da cabeça, que os braços dela estão sempre cruzados
     this.mao = parte([0, topo, 0]);
     this.deita = 0;
   }
@@ -464,7 +466,8 @@ class Nano extends Boneco {
   acenar(seg = 2) { this.aceno = seg; }
   animar(modo, t) {
     const { corpo, cabeca, pernas, cubo: s } = this, [perna, tomba] = DA_LUCIA[modo] ?? [0, 0];
-    this.sono.visible = modo === 'dormindo'; this.olhos.visible = !this.sono.visible;
+    const dorme = modo === 'dormindo', solta = SEM_OCULOS.has(modo);
+    this.sono.visible = dorme; this.olhos.visible = solta; this.oculos.visible = !dorme && !solta;
     corpo.position.set(0, 0, 0); corpo.rotation.set(tomba, 0, 0); corpo.scale.setScalar(1);
     cabeca.rotation.set(Math.sin(t * 1.6) * 0.02, Math.sin(t * 0.6) * 0.1, Math.sin(t * 0.8) * 0.05);
     for (const p of pernas) p.rotation.set(perna, 0, 0);
@@ -473,7 +476,7 @@ class Nano extends Boneco {
       const sobe = Math.abs(Math.sin(this.fase)), passo = Math.cos(this.fase);
       corpo.position.y = sobe * 0.065; corpo.scale.set(1.04 - sobe * 0.06, 0.94 + sobe * 0.09, 1.04 - sobe * 0.06); corpo.rotation.x = 0.08;
       pernas[0].rotation.x = -passo * 0.5; pernas[1].rotation.x = passo * 0.5; cabeca.rotation.x = 0.06 - sobe * 0.1;
-    } else if (modo === 'sentado') corpo.position.y = -10 * s;
+    } else if (modo === 'sentado') corpo.position.y = -11 * s;
     else if (modo === 'agachado') corpo.scale.set(1.1, 0.82, 1.1);
     else if (modo === 'farejando') cabeca.rotation.x = 0.16 + Math.sin(t * 13) * 0.08;
     else if (modo === 'mostrando') { corpo.position.y = 0.02 + Math.abs(Math.sin(t * 5)) * 0.03; cabeca.rotation.x = -0.14; }
@@ -490,8 +493,11 @@ class Nano extends Boneco {
 }
 export class Comandante extends Ator(Nano) {
   constructor(palco) { super(); this.preparar(palco, 'lucia', 0.17); }
-  // a lama não passa do moletom: no rosto dela, pequeno assim, cobriria os olhos e o sorriso
-  sujar(quanto) { super.sujar(Math.min(quanto, 0.42)); }
+  // a lama não passa da jardineira: no rosto dela, pequeno assim, cobriria os óculos e o sorriso
+  sujar(quanto) {
+    super.sujar(Math.min(quanto, 0.6));
+    this.cabeca.traverse(o => { if (o.material === this.matLama) o.material = MAT; });
+  }
 }
 
 const OUTROS = { picoca: Mana, picolla: Mana, luma: Cachorrinha, kevin: Arteiro, lucia: Comandante };

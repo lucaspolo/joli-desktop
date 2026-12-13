@@ -24,10 +24,16 @@ src/nucleo/      puro, sem DOM nem three.js, com teste: quem existe, o que diz, 
 src/tela/        a página: tela.js (o laço e o mouse), palco.js, atores.js, comportamentos.js, a-dois.js, popo-popi-lucia.js
                  (as manias dos três), folhas.js, apps.js, lama.js (poça, gotas e sujeira), objetos.js (o que eles trazem,
                  usam e comem), trajes.js, modelo-*.js; nome.html é a janelinha do nome
-src/joli-farm/   cópias da Joli Farm, sem mudança
+src/joli-farm/   cópias da Joli Farm, sem mudança (de que versão, em "As cópias da Joli Farm")
 tests/           node --test
 instalador/      o ícone dos instaladores; o resto da receita está em electron-builder.yml
 ```
+
+## As cópias da Joli Farm
+
+- Os arquivos são do commit `d78a605` da Joli Farm (2 de dezembro de 2026), menos `render/lucia.js`, que é do `1fb394b` (dia 9). Copiou de novo, troque o commit aqui.
+- ⚠️ A Joli Farm é um repositório privado, e este é público: copie só o desenho que for usar. Os arquivos de lá cresceram, e copiados inteiros publicariam a fazenda toda, além de puxar outros (`modelos.js` importa as quadras; `personagens.js`, o som).
+- ⚠️ Antes de copiar ou de trazer alguém novo, atualize o clone com `git pull`. A Lúcia foi redesenhada lá em 4 de dezembro e entrou aqui com o desenho velho, porque o clone estava atrasado.
 
 ## Como um comportamento funciona
 
@@ -101,8 +107,9 @@ O CI (`.github/workflows/ci.yml`) roda `npm run check` no Ubuntu e no Windows em
 - **A Picoça tem 1,25 vez a altura do Ed** (`ALTURA` em `modelo-picoca.js`). A da fazenda fica 69% maior, porque o Ed de lá encolheu e ela não; o Lucas pediu os 25%.
 - **Quem cuida dos pequenos é a Picolla, e não a Picoça** (`gosta` em `familia.js`). As duas são das mais velhas, mas o Lucas pediu a Picoça menos maternal: ela é a vaidosa, do cappuccino e dos pulinhos.
 - **A Luma é a última em `IDADES`**, abaixo do Dani, mesmo que tenha mais anos: é a cachorrinha, e todos a tratam como a neném.
-- **A Lúcia tem 1/158 por cubinho, e não os 1/224 da fazenda** (`LUCIA` em `modelo-lucia.js`). No tamanho de lá não se vê o rosto dela; aqui ela ainda é a menor de todos.
-- **A lama não passa do moletom da Lúcia** (`sujar` em `Comandante`). No rosto dela, pequeno assim, cobriria os olhos e o sorriso.
+- **A Lúcia tem 1/146 por cubinho, e não os 1/224 da fazenda** (`LUCIA` em `modelo-lucia.js`). No tamanho de lá não se vê o rosto dela; aqui ela ainda é a menor de todos.
+- **A lama não passa da jardineira da Lúcia** (`sujar` em `Comandante`). No rosto dela, pequeno assim, cobriria os óculos e o sorriso.
+- **A Lúcia tira os óculos quando perde a pose** (`SEM_OCULOS` em `atores.js`): no colo, na cócega, no abraço e tonta. As falas contam com isso ("Cadê os meus óculos?", em `PEGO`).
 - **O Popo e a Popi saem juntos da fila** (`proximo` em `turnos.js`). Na sorte, com quinze na família, quase nunca se encontrariam.
 - **Um de cada vez, com uma sobra de 90 segundos** (`turnos.js`). Todos juntos foi a primeira versão, e era gente demais. Sem a sobra, as cenas de dois nunca aconteceriam.
 - **A fala fica de 4,5 a 11 segundos no balão** (`tempoDeLeitura`). Parece muito, mas quem lê está olhando para outra coisa.

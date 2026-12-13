@@ -66,7 +66,7 @@ export const CARINHO = {
   maurinho: ['Ei! Vai entortar os óculos!', 'Carinho com simetria, por favor.'],
   popo: ['Ô mão boa! Assim o motor esquenta!', 'Oinc! Irmão mais velho também gosta.', 'Cuidado, que eu tô de graxa!'],
   popi: ['Que carinho fofinho! Cresceu no ponto.', 'Oinc! Assim eu derreto que nem manteiga.', 'Ai, que amor! Ganhou um biscoito.'],
-  lucia: ['Cuidado com o laço!', 'Um dedo só já basta, viu? Você é enorme!', 'Hihi! Carinho tamanho gigante!'],
+  lucia: ['Cuidado com as chuquinhas!', 'Um dedo só já basta, viu? Você é enorme!', 'Hihi! Carinho tamanho gigante!'],
   luma: ['¡Ay, sí, sí! ¡En la barriguita!', '¡Guau guau! ¡Más, más, más!', 'Te quiero muchito, {v}. (lambe a sua mão)'],
 };
 export const PEGO = {
@@ -79,7 +79,7 @@ export const PEGO = {
   maurinho: ['Meus óculos!', 'Isso não estava na planta!'],
   popo: ['Opa! Isso é guincho?', 'Sem capacete?! Me põe no chão!'],
   popi: ['Ai! Assim o bolo vai solar!', 'Cuidado! Frágil! Este lado pra cima!'],
-  lucia: ['Ei! Nano não é peteca!', 'Uhuuu! Que vista!', 'As minhas pantufas! Vou perder as pantufas!'],
+  lucia: ['Ei! Nano não é peteca!', 'Uhuuu! Que vista!', 'Os meus óculos! Cadê os meus óculos?'],
   luma: ['¡Ay, ay, ay! ¡Qué alto!', '¡Socorro! ¡Soy muy chiquita para volar!'],
 };
 export const SOLTO = {
@@ -91,7 +91,7 @@ export const SOLTO = {
   milton: ['Pouso perfeito!', 'Já pousei pior.'],
   popo: ['Ufa! Suspensão aprovada.', 'Pouso nas quatro rodas. Digo, nos dois pés.'],
   popi: ['Ufa! Não desandei.', 'Tudo no lugar? Avental, orelhas, dignidade?'],
-  lucia: ['Ufa! Inteirinha. Confere as duas pantufas.', 'De novo! Mas mais devagar!'],
+  lucia: ['Ufa! Inteirinha. Confere as duas chuquinhas.', 'De novo! Mas mais devagar!'],
   luma: ['¡Ufa! ¡Tierra firme, te amo!', 'Rrr... la próxima yo muerdo, ¿eh? Despacito.'],
 };
 export const ACORDA = {
@@ -120,7 +120,7 @@ export const RESPINGO = {
   todos: ['Ei! Respingou em mim!', 'Eca! Hihihi!', 'Avisa antes, né?', 'Agora eu também tô de lama!'],
   popo: ['Opa! Lama no escapamento!'],
   popi: ['No meu avental limpinho!'],
-  lucia: ['As minhas pantufas brancas!', 'Pra você é um respingo. Pra mim é uma piscina!'],
+  lucia: ['A minha jardineira amarela!', 'Pra você é um respingo. Pra mim é uma piscina!'],
   luma: ['¡Guau! ¡En mi naricita, no!'], picoca: ['¡Ay, mi pelo! ¡Recién escovado!'], picolla: ['Ma che sujeira! Todo mundo pro banho! Subito!'], maurinho: ['Nos óculos! NOS ÓCULOS!'], patrinho: ['Cuidado com o meu suéter, irmãozinho!'],
   hud: ['Eba! Joga mais!'], dani: ['Pegou em mim inteiro. É muito Dani.'],
 };
