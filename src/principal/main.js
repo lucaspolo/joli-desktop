@@ -166,6 +166,7 @@ function montarMenu() {
     { label: 'Hora de nanar', click: () => janela.webContents.send('nanar') },
     { label: 'Esconder', type: 'checkbox', checked: escondido, click: ({ checked }) => esconder(checked) },
     { type: 'separator' },
+    { label: app.isPackaged ? `Versão ${app.getVersion()}` : 'Versão do código', enabled: false },
     { label: 'Sair', click: () => app.quit() },
   ]));
 }
