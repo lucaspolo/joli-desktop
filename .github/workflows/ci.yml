@@ -1,0 +1,113 @@
+# Todo push e todo PR passam pelos testes. Na main, se passarem e houver novidade para quem usa, sai um release com os
+# instaladores. A versão vem dos commits (cliff.toml), e a tag é o único lugar em que ela fica escrita.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+# na main, um release espera o outro: dois ao mesmo tempo calculariam a mesma versão
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  testes:
+    strategy:
+      matrix:
+        sistema: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.sistema }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          install_args: node
+      - run: npm ci
+      - run: npm run check
+
+  versao:
+    needs: testes
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.versao.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          install_args: git-cliff
+      - id: versao
+        run: scripts/proxima-versao.sh >> "$GITHUB_OUTPUT"
+
+  instaladores:
+    needs: versao
+    if: needs.versao.outputs.tag
+    strategy:
+      matrix:
+        sistema: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.sistema }}
+    env:
+      TAG: ${{ needs.versao.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          install_args: node
+      - run: npm ci
+      - run: npm run instalador -- -c.extraMetadata.version="${TAG#v}"
+      # só publica o que instala e abre
+      - name: Instalar e abrir (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy xvfb ./dist/*.deb
+          xvfb-run -a -s '-screen 0 1280x800x24' node scripts/conferir-instalado.js joli-desktop
+      - name: Instalar e abrir (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          MSYS_NO_PATHCONV=1 ./dist/joli-desktop-"${TAG#v}"-instalador.exe /S
+          node scripts/conferir-instalado.js "$LOCALAPPDATA/Programs/joli-desktop/Joli Desktop.exe"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: tela-${{ runner.os }}
+          path: tela.png
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: instalador-${{ runner.os }}
+          path: |
+            dist/*.deb
+            dist/*.exe
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    needs: [versao, instaladores]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.versao.outputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          install_args: git-cliff
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: instalador-*
+          merge-multiple: true
+          path: instaladores
+      - run: git cliff --unreleased --tag "$TAG" --output notas.md
+      - run: gh release create "$TAG" instaladores/* --target "$GITHUB_SHA" --title "Joli Desktop ${TAG#v}" --notes-file notas.md

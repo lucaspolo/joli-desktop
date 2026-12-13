@@ -13,6 +13,7 @@ Glossário: **ator** é quem anda pela tela; **comportamento** é o que um ator 
 | 3D | three.js 0.187, com a luz da r128 copiada da Joli Farm |
 | Testes | `node --test`, só o que não precisa de tela |
 | Instaladores | electron-builder: `.deb` e NSIS |
+| CI | GitHub Actions, com o git-cliff para a versão e as notas |
 
 ## Estrutura
 
@@ -56,6 +57,20 @@ npm run instalador                         # em dist/, o instalador do sistema e
 ```
 
 O `npm run check` não abre a tela. Mudou desenho, mouse ou cena, abra o app e veja.
+
+## Versões e releases
+
+O CI (`.github/workflows/ci.yml`) roda `npm run check` no Ubuntu e no Windows em todo push e todo PR. Na `main`, se passar, ele calcula a versão pelos commits, gera o `.deb` e o `.exe`, instala e abre cada um no seu sistema (`scripts/conferir-instalado.js`) e só então cria a tag e o release.
+
+| Commits desde a última tag | Versão |
+|---|---|
+| `feat`, ou qualquer um com `!` | 0.**X**.0 |
+| `fix`, `perf`, `build` | 0.x.**Y** |
+| só `docs`, `test`, `ci`, `chore`, `refactor` | não sai release |
+
+- ⚠️ O assunto do commit vira a linha das notas do release. Fora do formato Conventional Commits, ele não conta para a versão nem aparece nelas.
+- ⚠️ A versão é a tag. O `0.0.0` do `package.json` é de propósito: mudá-lo não faz nada, porque o CI passa a versão por cima.
+- A regra está em `cliff.toml`. Para ver o que sairia: `mise exec -- scripts/proxima-versao.sh`.
 
 ## Armadilhas
 

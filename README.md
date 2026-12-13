@@ -100,4 +100,6 @@ npm run check         # lint e testes
 npm run instalador    # em dist/, o .deb no Linux ou o .exe no Windows
 ```
 
+Cada push na `main` que passa nos testes e traz novidade ou correção vira um release, com os dois instaladores. A versão sai das mensagens de commit; a tabela está no `AGENTS.md`.
+
 `src/joli-farm/` é cópia sem mudança de arquivos da Joli Farm (os modelos, a luz e a classe `Porco`). Mudou um desenho lá, copie de novo em vez de editar aqui. O que a Joli Farm ainda não tem é daqui: o modelo da Picoça, com o dobro da resolução, e o da Picolla, que é o mesmo com outra cor de pelo (`src/tela/modelo-picoca.js`), o traje de fotógrafo do Hud (`src/tela/traje-fotografo.js`), o Dani, com as cores e o tamanho da primeira fazenda (`PORCOS`, em `src/tela/atores.js`), e o Kevin (`src/tela/modelo-kevin.js`).
