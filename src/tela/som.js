@@ -13,6 +13,7 @@ export function voz(quem) {
   if (quem === 'picoca') { tom(300, 0.22, 0.04, 390); tom(390, 0.26, 0.04, 320, 0.22); return; }
   if (quem === 'picolla') { tom(340, 0.18, 0.04, 450); tom(450, 0.16, 0.04, 380, 0.18); tom(380, 0.24, 0.04, 500, 0.34); return; }
   if (quem === 'kevin') { tom(230, 0.16, 0.05, 120); tom(170, 0.24, 0.05, 90, 0.17); return; }
-  const k = quem === 'hud' || quem === 'milton' ? 1.35 : quem === 'dani' ? 0.72 : 1;
+  if (quem === 'lucia') { tom(720, 0.06, 0.03, 980); tom(980, 0.08, 0.03, 760, 0.08); return; }
+  const k = { hud: 1.35, milton: 1.35, popi: 1.2, popo: 0.85, dani: 0.72 }[quem] ?? 1;
   tom(330 * k, 0.12, 0.05, 180 * k); tom(300 * k, 0.14, 0.05, 160 * k, 0.15);
 }

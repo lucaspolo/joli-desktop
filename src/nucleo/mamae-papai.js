@@ -102,6 +102,18 @@ export const MAMAE = {
     'CUIDA.conselho': ['E quem cuida da mamma? A Picolla!'], 'MACARRONADA.sozinha': ['Fiz a sua receita, mamma! Ma faltou a sua mão.'], 'ACODE.bronca': ['Mamma! Piano con os pequenos, eh?'],
     BILHETES: ['Mamma,\n\nHud: banho tomado.\nDani: comeu. Duas vezes.\nLuma: fugiu do banho.\n\nPicolla'],
   },
+  popo: {
+    OI: ['Mamãe! Trouxe a motinha e a roupa suja de graxa.'], TELA: ['Mamãe, esse computador tá com um barulhinho. Posso abrir?'], CARINHO: ['A gente cresce, casa, e carinho de mamãe continua o melhor.'],
+    'MOTO.sozinho': ['Mamãe, vem no sidecar! Eu vou devagar, juro!'], BILHETES: ['Mamãe,\n\nlimpei a graxa da mão\nna toalha branca.\nNão tem mais toalha branca.\n\nPopo'],
+  },
+  popi: {
+    OI: ['Mamãe! Fiz o bolo igual ao seu. Quase igual.'], TELA: ['Mamãe, qual é o segredinho do seu bolo? Conta, vai!'], CARINHO: ['Filha mais velha também quer colo, mamãe.'],
+    'ASSAR.sozinha': ['O primeiro pedaço é da mamãe!'], BILHETES: ['Mamãe,\n\nlavei a louça.\nGuardei a louça.\nAgora senta.\n\nPopi'],
+  },
+  lucia: {
+    OI: ['Mamãe! As nanos votaram: você é a mamãe do hostel!'], TELA: ['Mamãe, você é a única gigante que olha onde pisa.'], CARINHO: ['Um dedinho de mamãe já me abraça inteira!'],
+    'ALUGUEL.entrega': ['Aluguel da mamãe: um beijo nano. Deu pra sentir?'], 'MEGAFONE.anuncio': ['A MAMÃE MAIS LINDA DA TELA TÁ SENTADA AÍ NA FRENTE!'], BILHETES: ['Mamãe,\n\no seu café na cama tá pronto.\nÉ uma gota.\nNão derrama.\n\nLúcia'],
+  },
   luma: {
     OI: ['¡Mami! ¡Mami! ¡Mamiii! ¡Guau!', '¡Mi mamita linda! ¿Trajo biscoito?'], TELA: ['Mami, ¿esa pantalla es más bonita que yo?'], CARINHO: ['Yo soy la hija favorita, ¿verdad, mami?'],
     'LUMA.joga': ['¡Mami, tira la pelotita! ¡Porfi, porfi!'], 'LUMA.achou': ['¡Mami, mira! ¡Un regalo para usted! Está un poco babado.'],
@@ -188,6 +200,18 @@ export const PAPAI = {
     OI: ['Papà! Bolacha non é almoço, eh!', 'Papà! Os bambini tão esperando o aviãozinho!'], TELA: ['Papà, a mesa tá posta. O computador espera.'], CARINHO: ['Ah, papà... assim o molho queima!'],
     'CUIDA.conselho': ['Papà também põe casaco!'], 'MACARRONADA.sozinha': ['Papà, fiz con bastante queijo, do jeito que você gosta!'], 'ACODE.bronca': ['Papà! Aviãozinho é con mais cuidado, eh?'],
     BILHETES: ['Papà,\n\nfiz o seu prato.\nO Dani comeu.\nFiz outro.\nNon demora.\n\nPicolla'],
+  },
+  popo: {
+    OI: ['Papai! Vim ver o óleo do seu carro.'], TELA: ['Papai, me empresta a chave de boca? A sua é melhor que a minha.'], CARINHO: ['Papai, cuidado! Tô de graxa até a orelha!'],
+    'MOTO.sozinho': ['Papai, sobe no sidecar! Agora quem dirige sou eu!'], BILHETES: ['Papai,\n\nconsertei a sua bicicleta.\nSobraram três peças.\nGuardei pra você.\n\nPopo'],
+  },
+  popi: {
+    OI: ['Papai! Trouxe o pedaço da beiradinha, o seu preferido.'], TELA: ['Papai, isso pode esperar. Bolo quente, não.'], CARINHO: ['Ai, papai! Agora você também tá de farinha!'],
+    'ASSAR.sozinha': ['Papai, esse é o seu. Esconde do Dani!'], BILHETES: ['Papai,\n\no bolo da geladeira é da festa.\nNão adianta virar\no lado comido pra parede.\n\nPopi'],
+  },
+  lucia: {
+    OI: ['Papai! Me põe no ombro? Eu peso menos que uma pena!'], TELA: ['Papai, esse teclado dá um campo de futebol!'], CARINHO: ['Papai, esse seu dedão é do tamanho do meu sofá!'],
+    'ALUGUEL.entrega': ['Papai, tá aqui o aluguel. Dá pra descontar da mesada?'], 'MEGAFONE.anuncio': ['O PAPAI PROMETEU SORVETE! TENHO TESTEMUNHAS!'], BILHETES: ['Papai,\n\npeguei a sua tampinha de garrafa.\nAgora é a piscina do hostel.\nPode nadar. Um dedo.\n\nLúcia'],
   },
   luma: {
     OI: ['¡Papi! ¡Papi! ¡Papiii! ¡Guau!', '¡Llegó la princesa de papi!'], TELA: ['Papi, ¿cuándo vamos a pasear?'], CARINHO: ['Papi decía que no quería perrito. ¡Y mírelo ahora!'],

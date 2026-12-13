@@ -1,10 +1,11 @@
 // As cenas de dois: `p` chama e conduz, e `q` fica por conta dele (M.segurar) até a cena acabar. Se a pessoa pegar `q` no
 // meio, a cena para ali. Que cena serve para cada dupla, e as falas, estão em src/nucleo/entre-eles.js.
+import * as THREE from 'three';
 import { vBolinha } from '../joli-farm/render/bonecos.js';
 import * as E from '../nucleo/entre-eles.js';
 import { ate, esperar, rnd, sorteia } from '../nucleo/roteiro.js';
 import { RITMO } from './atores.js';
-import { coisa, lancheDe } from './objetos.js';
+import { coisa, lancheDe, vBombom, vMorro, vSol } from './objetos.js';
 
 const MAOS = ['✊', '✋', '✌️'];
 
@@ -339,6 +340,42 @@ export function criarADois(M, { calado, texto: falaDe, andar, posar, arremessar,
     yield* ate(() => em.alt <= 0, 2);
     yield* posar(de, 'tonto', 1.4);
     yield* dizer(de, em, E.CARONA.desce);
+  }),
+
+  // o Popo e a Popi: sentam juntinhos, e o sol se põe atrás do morro enquanto eles conversam
+  namorar: cena('namorar', function* (um, outra) {
+    const [popo, popi] = um.quem === 'popo' ? [um, outra] : [outra, um];
+    yield* dizer(popo, popi, E.POR_DO_SOL.chama);
+    um.colado = outra.colado = true;
+    const lado = Math.sign(popi.pos.x - popo.pos.x) || 1, perto = (popo.raio + popi.raio) * 0.8;
+    yield* andar(popo, [popi.pos.x - lado * perto, popi.pos.y]);
+    const ceu = new THREE.Group(), meio = (popo.pos.x + popi.pos.x) / 2, sol = coisa('sol0', () => vSol(0), 34);
+    sol.position.z = -0.25; ceu.add(coisa('morro', vMorro, 30), sol);
+    const fundo = palco.por(ceu, { x: meio, z: popo.pos.y - 0.75, raio: 1, alto: 1.15 });
+    const bombom = palco.por(coisa('bombom', vBombom, 48), { x: meio, z: popo.pos.y + 0.5, raio: 0.15, alto: 0.3 });
+    bombom.objeto.visible = false;
+    // o sol anda por conta própria, um cubinho de cada vez, e some com o fim da conversa
+    let t = 0, desceu = 0;
+    fundo.passo = dt => {
+      t += dt;
+      const desce = Math.min(38, Math.floor(t));
+      if (desce !== desceu) { desceu = desce; sol.geometry = coisa('sol' + desce, () => vSol(desce), 34).geometry; }
+    };
+    try {
+      popo.pose = popi.pose = 'sentado';
+      popo.angAlvo = lado * 0.35; popi.angAlvo = -lado * 0.35;
+      yield* esperar(1.2);
+      bombom.objeto.visible = true;
+      yield* dizer(popo, popi, E.POR_DO_SOL.bombom);
+      for (const resto of [0.7, 0.4]) { yield* esperar(0.5); bombom.objeto.scale.setScalar(resto); }
+      bombom.tirar();
+      yield* dizer(popi, popo, E.POR_DO_SOL.prova);
+      papel.coracao(popi);
+      for (const [quem, fala] of sorteia(E.POR_DO_SOL.conversa)) { yield* esperar(papel.falar(quem === 'popo' ? popo : popi, fala) + 0.5); }
+      for (let i = 0; i < 4; i++) { papel.coracao(i % 2 ? popo : popi, i === 3 ? '★' : undefined); yield* esperar(0.7); }
+    } finally { bombom.tirar(); fundo.sumir(1.5); }
+    popo.pose = popi.pose = null;
+    deFrente(popo, popi);
   }),
   };
 }

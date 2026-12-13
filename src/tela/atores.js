@@ -1,4 +1,5 @@
-// Quem anda pela tela: os porquinhos (o Porco da Joli Farm, com as poses que a fazenda não tem), a Luma, a Picoça e a Picolla.
+// Quem anda pela tela: os porquinhos (o Porco da Joli Farm, com as poses que a fazenda não tem), a Luma, o Kevin, a
+// Picoça, a Picolla e a Lúcia.
 // Todos têm o mesmo jeito de usar: `pos`, `ir`, `olhar`, `pulo`, `pose`, `naMao`, `caixa`.
 import * as THREE from 'three';
 import { MAT, geo, malha, AO_SUAVE } from '../joli-farm/render/voxels.js';
@@ -8,7 +9,8 @@ import { Porco, MODELOS, modeloDeMacacao } from '../joli-farm/jogo/personagens.j
 import { materialDeLama } from './lama.js';
 import { KEVIN, POSES_KEVIN, vKevin, vLencolFantasma } from './modelo-kevin.js';
 import { PICOCA, pecasDaAlpaca } from './modelo-picoca.js';
-import { criarTraje } from './traje-fotografo.js';
+import { LUCIA, vLuciaCabeca, vLuciaCorpo, vLuciaPerna, vLuciaSono, vMegafone } from './modelo-lucia.js';
+import { TRAJES } from './trajes.js';
 
 const S = 1 / 57, OP = { origin: [0.5, 0, 0.5], jitter: 0.015, ao: AO_SUAVE };
 const GRAVIDADE = 9;
@@ -35,6 +37,13 @@ function corpoDormindo(M) {
     if (e.c === COR.olho || e.c === 0xffffff) e.c = e.y === 47 ? COR.olho : COR.pele;
   }
   return v;
+}
+
+/** onde fica quem vai montado em alguém, ou na moto: x, z e a altura. O `assento` é quanto para trás, a que altura e
+ *  quanto para o lado. */
+export function noAssento({ pos, ang, assento: [tras, alto, lado = 0] }) {
+  const s = Math.sin(ang), c = Math.cos(ang);
+  return [pos.x - s * tras + c * lado, pos.y - c * tras - s * lado, alto];
 }
 
 // O que o Porco, a Luma e as alpacas têm em comum. `raiz` é quem vai para a cena: leva o boneco e a sombra, e é ela que deita.
@@ -85,9 +94,9 @@ const Ator = Base => class extends Base {
     this.pose = null; this.queda = 0; this.sombra.visible = this.raiz.visible;
   }
   montar() {
-    const { pos, ang, alt, assento: [tras, alto] } = this.montado, balanco = Math.abs(Math.sin(this.montado.fase)) * 0.03;
-    this.pos.set(pos.x - Math.sin(ang) * tras, pos.y - Math.cos(ang) * tras);
-    this.alt = alto + alt + balanco; this.ang = this.angAlvo = ang;
+    const { ang, alt, fase } = this.montado, [x, z, alto] = noAssento(this.montado);
+    this.pos.set(x, z);
+    this.alt = alto + alt + Math.abs(Math.sin(fase)) * 0.03; this.ang = this.angAlvo = ang;
   }
   get deitado() { return this.pose === 'dormindo' || this.pose === 'rolando' || this.pose === 'barriga'; }
   /** tremendo ou rolando no lugar: a 30 quadros por segundo aparece */
@@ -134,10 +143,16 @@ const Ator = Base => class extends Base {
   porSombra() { this.sombra.position.set(this.pos.x, 0.004, this.pos.y); }
 };
 
-// o Dani ainda não chegou na Joli Farm: as cores e o tamanho (1,25 vez o Ed) são os da v1 (COR.dani e ESCALA_DANI,
-// fazenda-joli-pig, src/jogo/004-paleta.js e 124-ed-visitantes-joli-market-caminhao.js)
-const ESCALA_DANI = 0.75 * 1.25;
-const PORCOS = { ...MODELOS, dani: { ...modeloDeMacacao(0xc9b2ea, 0xddd0f4), altura: 1.32 / 2, escala: ESCALA_DANI } };
+// o Dani, o Popo e a Popi ainda não chegaram na Joli Farm: as cores e o tamanho (o Dani com 1,25 vez o Ed, o casal com a
+// metade do desenho) são os da v1 (COR, ESCALA_DANI e ESCALA_POPO, fazenda-joli-pig, src/jogo/004-paleta.js e
+// 124-ed-visitantes-joli-market-caminhao.js). O azul e o rosa vão mais claros, por causa da curva de cor.
+const ESCALA_DANI = 0.75 * 1.25, DO_CASAL = { altura: 0.7, escala: 0.5 };
+const PORCOS = {
+  ...MODELOS,
+  dani: { ...modeloDeMacacao(0xc9b2ea, 0xddd0f4), altura: 1.32 / 2, escala: ESCALA_DANI },
+  popo: { ...modeloDeMacacao(0x6aa2ea, 0xb4d4f8), ...DO_CASAL },
+  popi: { ...modeloDeMacacao(0xfab4d4, 0xfde6f0), ...DO_CASAL },
+};
 
 export class Porquinho extends Ator(Porco) {
   constructor(palco, quem) {
@@ -153,17 +168,18 @@ export class Porquinho extends Ator(Porco) {
     // o que ele leva no colo, na frente da barriga
     this.frente = new THREE.Group(); this.frente.position.set(0, 14 * S, 22 * S); this.corpo.add(this.frente);
   }
-  /** veste (ou tira) o traje de fotógrafo */
-  vestir(sim) { if (sim) this.traje ??= criarTraje(this.corpo, this.modelo.corpo); this.traje?.vestir(sim); }
+  /** veste (ou tira) o traje da mania dele (trajes.js) */
+  vestir(sim) { if (sim) this.traje ??= TRAJES[this.quem](this.corpo, this.modelo.corpo); this.traje?.vestir(sim); }
   atualizar(dt) {
     this.relogio += dt;
     this.cair(dt);
-    this.traje?.noOlho(this.pose === 'fotografando');
+    this.traje?.noOlho?.(this.pose === 'fotografando');
     // o Porco anda com a fase a 11 por segundo, seja qual for o tamanho: na fazenda, vista de longe, não se nota
     if (this.estado === 'andando') this.fase += dt * (cadencia(this.vel * this.ritmo, 18 * S * this.g.scale.x, 0.7) - 11 * this.ritmo);
     this.update(dt, this.estado === 'trabalhando' ? 1 : this.ritmo);
     const t = this.relogio, { raiz, g } = this, esc = g.scale.x;
     raiz.position.set(0, 0, 0); raiz.rotation.set(0, 0, 0); this.corpo.rotation.z = 0;
+    this.pE.rotation.z = this.pD.rotation.z = 0;
     const fechado = this.pose === 'dormindo' || this.pose === 'barriga';
     this.dormindo.visible = fechado; this.acordado.visible = !fechado;
     this.afundar(dt);
@@ -172,7 +188,13 @@ export class Porquinho extends Ator(Porco) {
     if (this.pose === 'sentado') {
       g.position.y -= 6 * S * esc;
       this.pE.rotation.x = this.pD.rotation.x = -1.35;
-      this.bE.rotation.set(-0.3, 0, -0.5); this.bD.rotation.set(-0.3, 0, 0.5);
+      this.bE.rotation.set(-0.3, 0, -0.5);
+      if (this.aceno <= 0) this.bD.rotation.set(-0.3, 0, 0.5);
+    } else if (this.pose === 'pilotando') {
+      // montado na moto: uma perna de cada lado e as mãos no guidão
+      g.position.y -= 6 * S * esc;
+      this.pE.rotation.set(-0.9, 0, -0.55); this.pD.rotation.set(-0.9, 0, 0.55);
+      this.bE.rotation.set(-1.45, 0, -0.12); this.bD.rotation.set(-1.45, 0, 0.12); this.corpo.rotation.x = 0.1;
     } else if (this.pose === 'farejando') {
       this.corpo.rotation.x = 0.5 + Math.sin(t * 14) * 0.05;
       this.bE.rotation.set(0.6, 0, -0.5); this.bD.rotation.set(0.6, 0, 0.5);
@@ -234,9 +256,10 @@ export class Porquinho extends Ator(Porco) {
   }
 }
 
-// As de quatro patas. Montar e animar são os de src/jogo/luma.js e src/jogo/picoca.js da Joli Farm, que lá não são
-// exportados. Cada uma diz o tamanho da `perna` (em ladrilhos), quanto ela balança (`giro`) e o seu `animar(modo, t)`.
-class Quadrupede {
+// Quem não é o Porco da fazenda: os de quatro patas e a Lúcia. Montar e animar a Luma e as alpacas são os de
+// src/jogo/luma.js e src/jogo/picoca.js da Joli Farm, que lá não são exportados. Cada um diz o tamanho da `perna` (em
+// ladrilhos), quanto ela balança (`giro`) e o seu `animar(modo, t)`.
+class Boneco {
   constructor(perna, giro) {
     this.g = new THREE.Group(); this.corpo = new THREE.Group(); this.g.add(this.corpo);
     this.perna = perna; this.giro = giro;
@@ -271,7 +294,7 @@ class Quadrupede {
 
 const Q = LUMA.quadril, BOCA = [0, 3.4 / 57, 17.5 / 57];
 
-class Chihuahua extends Quadrupede {
+class Chihuahua extends Boneco {
   constructor() {
     super(Q[1] * S, 0.55);
     this.g.scale.setScalar(LUMA.escala); this.altura = 0.72; this.vel = 2.6;
@@ -322,7 +345,7 @@ class Chihuahua extends Quadrupede {
 
 const U = PICOCA.u;
 
-class Alpaca extends Quadrupede {
+class Alpaca extends Boneco {
   constructor(quem) {
     super(PICOCA.pernas[0][1] * U, 0.5);
     this.altura = PICOCA.altura + 0.06; this.vel = 2.2; this.estica = 0; this.cubo = PICOCA.cubinho;
@@ -360,7 +383,7 @@ class Alpaca extends Quadrupede {
 // as poses dos outros que no Kevin são uma das dele
 const COMO_O_KEVIN = { mostrando: 'sentado', abraco: 'sentado', cocegas: 'rindo', barriga: 'rindo', agachado: 'espreita', bomba: 'buu' };
 
-class PorcoDeQuatro extends Quadrupede {
+class PorcoDeQuatro extends Boneco {
   constructor() {
     const s = KEVIN.escala, op = { ...OP, origin: [0.5, 0, 0.5] };
     super(KEVIN.quadril * s, 0.6);
@@ -415,5 +438,61 @@ export class Arteiro extends Ator(PorcoDeQuatro) {
 export class Cachorrinha extends Ator(Chihuahua) { constructor(palco) { super(); this.preparar(palco, 'luma', 0.34); this.assento = [0.1, 0.35]; } }
 export class Mana extends Ator(Alpaca) { constructor(palco, quem) { super(quem); this.preparar(palco, quem, 0.38); this.assento = [8 * U, 24 * U]; } }
 
-const DE_QUATRO = { picoca: Mana, picolla: Mana, luma: Cachorrinha, kevin: Arteiro };
-export const criarAtor = (palco, quem) => (quem in PORCOS ? new Porquinho(palco, quem) : new DE_QUATRO[quem](palco, quem));
+
+// a pose de cada perna da Lúcia quando é uma só o tempo todo, e quanto o corpo se inclina para a frente
+const DA_LUCIA = { sentado: [-1.4, 0], farejando: [0, 0.34], puxando: [0.25, 0.2], abraco: [0, 0.16], agachado: [-0.5, 0.2], mostrando: [0, -0.1] };
+
+class Nano extends Boneco {
+  constructor() {
+    const { cubo: s, pescoco, quadril, megafone, topo } = LUCIA, op = { ...OP, origin: [0, 0, 0] };
+    super(0.17, 0.6);
+    this.cubo = s; this.altura = LUCIA.altura; this.vel = 1.5;
+    const peca = (k, vox, [x, y, z]) => malha(geo('lucia' + k, () => vox().build(s, { ...op, origin: [x + 0.5, y, z + 0.5] })));
+    const parte = ([x, y, z], ...pecas) => { const p = new THREE.Group(); if (pecas.length) p.add(...pecas); p.position.set(x * s, y * s, z * s); this.corpo.add(p); return p; };
+    this.corpo.add(peca('Corpo', vLuciaCorpo, [0, 0, 0]));
+    this.olhos = peca('Cabeca', vLuciaCabeca, pescoco); this.sono = peca('Sono', vLuciaSono, pescoco);
+    this.cabeca = parte(pescoco, this.olhos, this.sono);
+    this.pernas = [-1, 1].map(l => { const q = [l * quadril[0], quadril[1], quadril[2]]; return parte(q, peca('Perna' + l, () => vLuciaPerna(l), q)); });
+    this.fone = parte(megafone.map((v, i) => v - pescoco[i]), malha(geo('megafone', () => vMegafone().build(s * 1.5, OP))));
+    this.cabeca.add(this.fone); this.fone.visible = false; this.fone.rotation.set(-0.12, 0.95, 0);
+    // o que ela traz vai em cima da cabeça, que as mãos estão sempre juntas embaixo do queixo
+    this.mao = parte([0, topo, 0]);
+    this.deita = 0;
+  }
+  /** pega (ou guarda) o megafone */
+  megafone(sim) { this.fone.visible = sim; }
+  acenar(seg = 2) { this.aceno = seg; }
+  animar(modo, t) {
+    const { corpo, cabeca, pernas, cubo: s } = this, [perna, tomba] = DA_LUCIA[modo] ?? [0, 0];
+    this.sono.visible = modo === 'dormindo'; this.olhos.visible = !this.sono.visible;
+    corpo.position.set(0, 0, 0); corpo.rotation.set(tomba, 0, 0); corpo.scale.setScalar(1);
+    cabeca.rotation.set(Math.sin(t * 1.6) * 0.02, Math.sin(t * 0.6) * 0.1, Math.sin(t * 0.8) * 0.05);
+    for (const p of pernas) p.rotation.set(perna, 0, 0);
+    // ela anda aos pulinhos: um por passada, esticando na subida e amassando na descida
+    if (modo === 'andando') {
+      const sobe = Math.abs(Math.sin(this.fase)), passo = Math.cos(this.fase);
+      corpo.position.y = sobe * 0.065; corpo.scale.set(1.04 - sobe * 0.06, 0.94 + sobe * 0.09, 1.04 - sobe * 0.06); corpo.rotation.x = 0.08;
+      pernas[0].rotation.x = -passo * 0.5; pernas[1].rotation.x = passo * 0.5; cabeca.rotation.x = 0.06 - sobe * 0.1;
+    } else if (modo === 'sentado') corpo.position.y = -10 * s;
+    else if (modo === 'agachado') corpo.scale.set(1.1, 0.82, 1.1);
+    else if (modo === 'farejando') cabeca.rotation.x = 0.16 + Math.sin(t * 13) * 0.08;
+    else if (modo === 'mostrando') { corpo.position.y = 0.02 + Math.abs(Math.sin(t * 5)) * 0.03; cabeca.rotation.x = -0.14; }
+    else if (modo === 'dancando') { pernas[0].rotation.x = Math.max(0, Math.sin(t * 4)) * -0.8; pernas[1].rotation.x = Math.max(0, -Math.sin(t * 4)) * -0.8; cabeca.rotation.z = Math.sin(t * 8) * 0.14; }
+    else if (modo === 'puxado' || modo === 'cocegas') { pernas.forEach((p, i) => { p.rotation.x = Math.sin(t * 18 + i * Math.PI) * 0.7; }); cabeca.rotation.x = -0.1; }
+    else if (modo !== 'dormindo') corpo.scale.y = 1 + Math.sin(t * 2.2) * 0.008;
+    if (this.fone.visible) { cabeca.rotation.x = -0.08; corpo.scale.y *= 1 + Math.abs(Math.sin(t * 10)) * 0.04; }
+    if (this.aceno > 0) cabeca.rotation.z = Math.sin(t * 10) * 0.2;
+    // dorme deitada de lado, com o meio do corpo em cima de `pos`
+    this.deita = limitar(this.deita + (modo === 'dormindo' ? 0.08 : -0.12));
+    const k = this.deita * this.deita * (3 - 2 * this.deita);
+    if (k) { corpo.rotation.z = k * Math.PI / 2; corpo.position.x = k * this.altura / 2; corpo.position.y = k * 12 * s * (1 + Math.sin(t * 1.8) * 0.02); }
+  }
+}
+export class Comandante extends Ator(Nano) {
+  constructor(palco) { super(); this.preparar(palco, 'lucia', 0.17); }
+  // a lama não passa do moletom: no rosto dela, pequeno assim, cobriria os olhos e o sorriso
+  sujar(quanto) { super.sujar(Math.min(quanto, 0.42)); }
+}
+
+const OUTROS = { picoca: Mana, picolla: Mana, luma: Cachorrinha, kevin: Arteiro, lucia: Comandante };
+export const criarAtor = (palco, quem) => (quem in PORCOS ? new Porquinho(palco, quem) : new OUTROS[quem](palco, quem));

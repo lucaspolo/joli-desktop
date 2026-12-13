@@ -1,5 +1,5 @@
 // As falas. As de bordão ("Milton na área!", "Cansei! Vou tirar uma soneca.") vêm da Joli Farm (src/jogo/falas.js); as
-// que falam da tela, do mouse e das janelas são daqui. {v} é como ele chama a pessoa (voce.js), e {n}, o irmão com quem
+// que falam da tela, do mouse e das janelas são daqui. {v} é como ele chama a pessoa (voce.js), e {n}, o outro com quem
 // ele fala (entre-eles.js).
 export const OI = {
   kevin: ['RÓÓÓNC! Assustei?', 'Hehehe, sou eu, o Kevin!', 'Cheguei! Escondam os rabicós!', 'Tô só passeando... hehe.'],
@@ -13,6 +13,9 @@ export const OI = {
   pelucio: ['Oi, {v}! Aceita um café?', 'A Joli Coffee mandou um abraço!', 'Esse café aí do lado é meu?'],
   patrinho: ['Olá, {v}! Já almoçou?', 'Que cheirinho bom tem por aqui!', 'O chef do Joli Bistrô chegou!'],
   maurinho: ['Primeiro a gente mede, depois a gente elogia!', 'Passei para dar uma olhadinha na obra!', 'Óculos no rosto, prancheta na mão!'],
+  popo: ['Bibi! Popo na pista!', 'Cheguei! Tem alguma coisa pra apertar com a chave de boca?', 'Oi, {v}! A motinha tá ali fora, descansando.', 'O irmão mais velho chegou! Quem aprontou?'],
+  popi: ['Oi, {v}! Trouxe cheirinho de bolo.', 'Cheguei! Avental no lugar e mãos na massa.', 'Oi, oi! Quem aí tá com cara de fome?'],
+  lucia: ['E aí, {v}, tudo na paz?', 'Lúcia na escuta! Aqui embaixo. Mais embaixo.', 'Oi! Sou a Lúcia, a dona do Nano Hostel!', 'A comandante chegou! Descansar.'],
   luma: ['¡Guau guau! ¡Llegué, mi gente!', '¡Llegó la bebé de la familia! No pregunte mi edad.', '¡Hola, {v}! ¿Me extrañó? ¡Yo sí, mucho mucho!', '¡Guau! ¿Quién quiere jogar la pelotita?'],
 };
 export const TCHAU = {
@@ -27,6 +30,9 @@ export const TCHAU = {
   pelucio: ['Vou abrir a cafeteria. Tchau, {v}!', 'Deixei a água no fogo! Fui!'],
   patrinho: ['Tenho panela no fogo. Até mais!', 'O Bistrô me espera, {v}!'],
   maurinho: ['Tenho outra obra pra ver. Até!', 'Tudo no prumo por aqui. Tchau!'],
+  popo: ['Segura as pontas que a gente volta!', 'Fui! A motinha não gosta de esperar.', 'Tchau, {v}! Se furar um pneu, me grita.'],
+  popi: ['Tchau, {v}! Tem bolo no forno me chamando.', 'Até breve! Guardei um pedaço pra você.', 'Tchauzinho! E sobremesa é só depois do almoço.'],
+  lucia: ['Até logo, {v}!', 'Tenho reunião no hostel. Tchau!', 'Fui! Manda um oi pro tomada!', 'Tchau! E cuidado onde pisa!'],
   luma: ['¡Chau chau, {v}! Voy a buscar mi pelotita en casa.', '¡Guau! ¡Hasta lueguito!'],
 };
 export const TELA = {
@@ -41,6 +47,9 @@ export const TELA = {
   pelucio: ['Isso pede uma pausa pro café.', 'Reunião? Vai precisar de um coado.', 'Trabalhando até essa hora? Vou passar um café.'],
   patrinho: ['Tem cookie nesse navegador?', 'Faltou sal nesse código.', 'Deixa cozinhar mais um pouquinho.'],
   maurinho: ['Essa janela tá torta.', 'Quem alinhou esses ícones?', 'Aqui cabia uma varanda.'],
+  popo: ['Essa ventoinha tá pedindo uma graxa.', 'Tá travando? Às vezes é só um parafuso.', 'Tem cheiro de chocolate nesse teclado?', 'Quantos quilômetros tem essa tela?'],
+  popi: ['Faltou açúcar de confeiteiro nessa tela.', 'Quanto tempo de forno leva esse arquivo?', 'Massa boa descansa. Você também.', 'Que bandeja comprida aí embaixo! Cabe uns vinte biscoitos.'],
+  lucia: ['Essa janela dá uns vinte quartos de hostel!', 'Essa setinha é maior que a minha cama.', 'Vistoria da tela: nota oito e meio.', 'O Nano Hostel fica atrás da sua lixeira. Não conta pro tomada.', 'Quantas nanos cabem nesse ícone?'],
   luma: ['¿Qué es esto? ¿Se come? (cheira a janela)', '¡Guau! ¡Una setinha! ¿Es para mí?', 'Mucho trabajo y poca pelotita, {v}.'],
 };
 export const CARINHO = {
@@ -55,6 +64,9 @@ export const CARINHO = {
   pelucio: ['Que mão quentinha! Parece caneca.', 'Oinc! Melhor que espuma de leite.'],
   patrinho: ['Hmm! Carinho no ponto.', 'Oinc! Tempero de carinho é o melhor.'],
   maurinho: ['Ei! Vai entortar os óculos!', 'Carinho com simetria, por favor.'],
+  popo: ['Ô mão boa! Assim o motor esquenta!', 'Oinc! Irmão mais velho também gosta.', 'Cuidado, que eu tô de graxa!'],
+  popi: ['Que carinho fofinho! Cresceu no ponto.', 'Oinc! Assim eu derreto que nem manteiga.', 'Ai, que amor! Ganhou um biscoito.'],
+  lucia: ['Cuidado com o laço!', 'Um dedo só já basta, viu? Você é enorme!', 'Hihi! Carinho tamanho gigante!'],
   luma: ['¡Ay, sí, sí! ¡En la barriguita!', '¡Guau guau! ¡Más, más, más!', 'Te quiero muchito, {v}. (lambe a sua mão)'],
 };
 export const PEGO = {
@@ -65,6 +77,9 @@ export const PEGO = {
   todos: ['AOOOA! Tô subindo!', 'Ei! Me solta!', 'Oinc?! Meus pés saíram do chão!', 'Socorro! Alguém segura meu rabicó!'],
   milton: ['Decolagem sem autorização!', 'Torre! Torre! Perdi o controle!'],
   maurinho: ['Meus óculos!', 'Isso não estava na planta!'],
+  popo: ['Opa! Isso é guincho?', 'Sem capacete?! Me põe no chão!'],
+  popi: ['Ai! Assim o bolo vai solar!', 'Cuidado! Frágil! Este lado pra cima!'],
+  lucia: ['Ei! Nano não é peteca!', 'Uhuuu! Que vista!', 'As minhas pantufas! Vou perder as pantufas!'],
   luma: ['¡Ay, ay, ay! ¡Qué alto!', '¡Socorro! ¡Soy muy chiquita para volar!'],
 };
 export const SOLTO = {
@@ -74,6 +89,9 @@ export const SOLTO = {
   picolla: ['Ufa! Terra, bella terra!', 'Os bambini viram isso? Non viram, né?'],
   todos: ['Ufa! Terra firme.', 'Mais avisado da próxima, hein?', 'Oinc! De novo não!', 'Aoooa! Que friozinho na barriga!'],
   milton: ['Pouso perfeito!', 'Já pousei pior.'],
+  popo: ['Ufa! Suspensão aprovada.', 'Pouso nas quatro rodas. Digo, nos dois pés.'],
+  popi: ['Ufa! Não desandei.', 'Tudo no lugar? Avental, orelhas, dignidade?'],
+  lucia: ['Ufa! Inteirinha. Confere as duas pantufas.', 'De novo! Mas mais devagar!'],
   luma: ['¡Ufa! ¡Tierra firme, te amo!', 'Rrr... la próxima yo muerdo, ¿eh? Despacito.'],
 };
 export const ACORDA = {
@@ -81,6 +99,9 @@ export const ACORDA = {
   picoca: ['Ahh... dormí temprano, acordé nuevita.', '¡Buen día! ¿Ya tomó café, {v}?'],
   picolla: ['Ahh, che soninho bom. Os bambini já comeram?', 'Buongiorno! Vou botar a água do macarrão.'],
   todos: ['Uaaah! Que soninho bom!', 'Acordei novinho em folha!', 'Oinc! Dormi feito um porquinho!', 'Já é amanhã?'],
+  popo: ['Uaaah! Dormi que nem pneu murcho!', 'Acordei! Já pode dar a partida.'],
+  popi: ['Acordei com cheirinho de pão. Era sonho?', 'Primeiro o café, depois o forno.'],
+  lucia: ['Uaaah! Bom dia, gigantes!', 'Acordei! Já saiu o café da manhã do hostel?'],
   luma: ['¡Uaaah! Soñé con una pelotita gigante.', '¿Ya es hora de jogar? ¡Guau!'],
 };
 export const SONO = {
@@ -88,12 +109,18 @@ export const SONO = {
   picoca: ['Hora de dormir. La belleza pide ocho horas.', 'Una siestita y vuelvo más linda.'],
   picolla: ['Só fecho un olho. O outro fica nos bambini.', 'Buona notte, {v}. Já escovou os dentes?'],
   todos: ['Aoooa... (bocejo) Hora de nanar.', 'Meus olhinhos tão fechando sozinhos.', 'Só cinco minutinhos...'],
+  popo: ['Desligando o motor... boa noite.', 'Quem ronca é a motinha, tá? Eu só ajudo.'],
+  popi: ['Fechando a cozinha por hoje. Boa noite!', 'Vou sonhar com bolo.'],
+  lucia: ['Hora de recolher, nanos! Boa noite!', 'Alguém apaga a luz do corredor?'],
   luma: ['Auuu... la chiquita está con sueñito.', 'Sólo una siestita... (gira três vezes no lugar)'],
 };
 export const LAMA = { acha: ['Lama! LAMA!', 'Olha que poça linda!', 'Aoooa! Spa de porquinho!'], rola: ['Oinc oinc oinc!', 'Que delícia de lama!', 'Melhor que banho!'], sai: ['Prontinho. Tô limpo!', 'Ops... sujei a sua tela.', 'Eu limpo depois. Juro.'] };
 export const RESPINGO = {
   kevin: ['Hehe! Agora eu sou o monstro da lama!', 'RÓNC! Guerra de lama!'],
   todos: ['Ei! Respingou em mim!', 'Eca! Hihihi!', 'Avisa antes, né?', 'Agora eu também tô de lama!'],
+  popo: ['Opa! Lama no escapamento!'],
+  popi: ['No meu avental limpinho!'],
+  lucia: ['As minhas pantufas brancas!', 'Pra você é um respingo. Pra mim é uma piscina!'],
   luma: ['¡Guau! ¡En mi naricita, no!'], picoca: ['¡Ay, mi pelo! ¡Recién escovado!'], picolla: ['Ma che sujeira! Todo mundo pro banho! Subito!'], maurinho: ['Nos óculos! NOS ÓCULOS!'], patrinho: ['Cuidado com o meu suéter, irmãozinho!'],
   hud: ['Eba! Joga mais!'], dani: ['Pegou em mim inteiro. É muito Dani.'],
 };
@@ -115,18 +142,49 @@ export const CUIDA = {
     picoca: ['Una pausa y volvemos al trabajo, ¿tá?', 'Si necesita más que eso, Picolla viene corriendo.'],
     picolla: ['Barriga cheia, cabeça boa! Capisce?', 'Cinco minutinhos de pausa. A Picolla deixa.', 'Piano piano se vai longe.', 'Io tô orgulhosa de você. Molto!'],
   },
-  resposta: ['Ai, mana... tô sim!', 'Tô, mana! Juro!', 'Mais ou menos, mana...'],
+  resposta: ['Ai, {n}... tô sim!', 'Tô, {n}! Juro!', 'Mais ou menos, {n}...'],
 };
 /** a macarronada da Picolla: `come` é de quem ganha o prato */
 export const MACARRONADA = {
   sai: ['Un attimo! Io vou na cozinha e já volto!', 'Io ouvi una barriga roncando. Já volto!'], traz: ['Ecco, {n}! Mangia, mangia!', 'Assopra que tá quente, {n}!'],
-  come: ['Nhoc nhoc... que delícia, mana!', 'Tem mais, mana?', 'Hmm! Esse molho é mágico!'], fim: ['Comeu tudinho! Che orgulho!', 'Ecco! Agora aguenta até o jantar.'],
+  come: ['Nhoc nhoc... que delícia, {n}!', 'Tem mais, {n}?', 'Hmm! Esse molho é mágico!'], fim: ['Comeu tudinho! Che orgulho!', 'Ecco! Agora aguenta até o jantar.'],
   sozinha: ['Questo é pra você, {v}! Mangia!', 'Deixei un pratinho aqui. Non deixa esfriar!'],
+};
+/** o Popo e a motinha: `aceita` e `agradece` são de quem vai no sidecar, e a Popi tem os dela */
+export const MOTO = {
+  busca: ['Vou ali buscar a motinha. Já volto!', 'Ouviu? É a motinha me chamando.'], chega: ['Bibi! Motinha calibrada!', 'Pneu cheio, tanque cheio. Bora!'],
+  convida: ['Sobe no sidecar, {n}!', 'Tem lugar aqui do lado, {n}!'], sozinho: ['O sidecar tá vazio. Cabe você, {v}?', 'Quer uma carona, {v}? Eu vou devagar!'],
+  aceita: ['Eba! Vou na janelinha!', 'Vrum vrum!', 'Cabe eu e o meu lanche?'], passeia: ['Olha a curva!', 'Sente só o vento no focinho!', 'Lombada! Segura!'],
+  desce: ['Fim da linha, {n}! Gostou?', 'Chegamos, {n}! E sem furar pneu.'], agradece: ['De novo! De novo!', 'Valeu, {n}! Passou voando.'],
+  popi: { aceita: ['Devagar, meu bem! O meu chapéu!', 'Que saudade desse ventinho no focinho!'], agradece: ['Igual ao nosso primeiro passeio!', 'Domingo tem de novo, né?'] },
+};
+export const BOMBOM = { oferece: ['Toma, {n}! Um bombom pra dar energia.', 'Bombom da chocolateria, {n}! Fui eu que fiz.'], agradece: ['Hmm! Derrete na boca!', 'Valeu, {n}! Só tem um?'], sozinho: ['Esse é o mais caprichado da caixa. É seu!', 'Deixei um bombom aqui. Come antes que o Kevin apareça!'] };
+/** o bolo da Popi: `come` é de quem ganha. Para a Luma, em vez de bolo, é um `biscoito` */
+export const ASSAR = {
+  comeca: ['Mãos à massa! Hoje tem bolo.', 'Bolo de fubá, receita da Vovó!'], forno: ['Agora é com o forno.', 'Cheirinho de bolo no ar!', 'Não pode abrir antes da hora, hein?'], pronto: ['Plim! Saiu do forno!', 'Tcharam! Ficou lindo!'],
+  traz: ['Toma, {n}! Bolo quentinho.', 'Come tudo, {n}, que dá energia!', 'Fiz pensando em você, {n}.'], come: ['Nhoc nhoc... melhor bolo do mundo!', 'Acabou? Tem outro no forno?', 'Hmm! Tem gosto de domingo!'],
+  fim: ['Comeu tudo! Que orgulho!', 'A Vovó ia aprovar!'], sozinha: ['Esse é pra você aí do outro lado. Cuidado, tá quente!', 'Deixei um bolo aqui. Esconde do Dani!'],
+  biscoito: { traz: ['Só um, hein, {n}? Biscoito de aveia, que cachorro pode.', 'Dá a patinha, {n}? Isso! Toma o biscoito.'], come: ['¡Ñac! ¡Qué rico! ¿Hay otro?', '¡Guau! ¡El mejor biscoito de la pantalla!'], fim: ['Boa menina!', 'Mas não conta pro Kevin, hein?'] },
+};
+/** a Lúcia paga o aluguel: `tomada` é para o Ed, e `ed`, a resposta dele */
+export const ALUGUEL = {
+  sai: ['Dia de aluguel! Já volto!', 'Deixei o envelope no hostel. Um minutinho!'], traz: ['Com licença! Envelope passando!', 'Ufa! Dinheiro pesa, hein?'],
+  entrega: ['Aluguel entregue! Até a próxima, {v}!', 'Pago em dia! Sou uma nano muito responsável!', 'O hostel fica atrás da sua lixeira. Tá aqui o aluguel!'],
+  tomada: ['Aluguel entregue, {n}! Pode conferir.', 'Aluguel na porta, {n}! Não gasta tudo em semente!'], ed: ['Aoooa! Aluguel de nano!', 'Obrigado, {n}! Esse já vai virar semente.'],
+  achado: { moeda: ['E achei uma moedinha no caminho! É sua.'], semente: ['E olha o que eu achei no passeio: uma semente!'], cereja: ['E trouxe uma cereja! Rolei ela até aqui.'] },
+};
+export const MEGAFONE = {
+  alo: ['ALÔ, ALÔ! SOM! TESTANDO!', 'ATENÇÃO! AQUI É A LÚCIA!'], ouve: ['Ai, meus ouvidos!', 'Que voz enorme pra uma coisinha!', 'Sim, comandante!'], fim: ['Pronto. Falei baixinho, né?', 'A comandante agradece a atenção.'],
+  anuncio: ['HORA DA PAUSA! ISSO É UMA ORDEM!', 'QUEM DEIXOU TANTA ABA ABERTA?', 'A COMANDANTE MANDA: BEBAM ÁGUA!', 'HOJE TEM GINCANA! O PRÊMIO É UMA TAMPINHA!', 'PROCURA-SE O DONO DE UMA SETINHA BRANCA!', 'VAGAS NO NANO HOSTEL! CAFÉ DA MANHÃ INCLUÍDO!'],
+};
+export const FOGUETE = {
+  monta: ['Missão NANO! Preparar o foguete!', 'Garrafa, papelão e coragem. Tudo pronto!'], sobe: ['FOGO!', 'SUBIU! SUBIU!'], estoura: ['Ih. Estourou de novo.', 'Era pra chegar na Lua...'],
+  pousa: ['Todo mundo inteiro? Missão cumprida!', 'Pouso perfeito! Mais ou menos.'],
 };
 /** quando a pessoa arremessa um mais novo, a Picolla corre para ver: `bronca` é para a pessoa */
 export const ACODE = {
   corre: ['Mamma mia! {N}!', 'Madonna! Machucou, {n}?!'], ve: ['Deixa io ver... Nem un arranhão. Ufa!', 'Un beijinho e passa. Ecco!'],
-  resposta: ['Tô bem, mana!', 'Foi legal, mana! Juro!'], bronca: ['E você, {v}... piano con os bambini, eh?', 'Cuidado con eles, {v}! São pequenininhos!'],
+  resposta: ['Tô bem, {n}!', 'Foi legal, {n}! Juro!'], bronca: ['E você, {v}... piano con os bambini, eh?', 'Cuidado con eles, {v}! São pequenininhos!'],
 };
 export const KEVIN = {
   trama: ['Hehehe... já volto.', 'Deixa eu ver uma coisa ali fora. Juro que é só isso.', 'Fica aí trabalhando, tá? Nem olha pra cá.'],
@@ -158,6 +216,9 @@ export const BILHETES = {
   dani: ['Procura-se:\numa cama do meu tamanho.\n\nDani', 'Quem precisar alcançar\no que tá no alto, me chama.\n\nDani, o caçula'],
   picoca: ['Busco pompón azul.\nCayó en algún lugar\nde esta pantalla.\n\nPicoça', 'Vale 1 cappuccino\ncon corazoncito en la espuma.'],
   picolla: ['Tem lasanha na geladeira.\nÉ só esquentar.\nNon come fria, eh!\n\nPicolla', 'Lista da Picolla:\n[x] casaco do Hud\n[x] lanche do Dani\n[x] banho da Luma\n[ ] sentar un pouquinho'],
+  popo: ['OFICINA DO POPO\nPneu furado: 1 abraço\nCalibragem: grátis', 'Vale 1 volta de motinha.\n(capacete por conta\nda casa)', 'Popi,\ntem um bombom na sua gaveta.\nFui eu que fiz.\n\nPopo'],
+  popi: ['PADARIA DA POPI\nBolo de fubá: saiu agora.\nBolo de ontem: perguntem\npro Dani.', 'Quem comeu a massa crua\nvai lavar a tigela.\n\nPopi', 'Popo,\ncome alguma coisa\nque não seja chocolate.\n\nPopi'],
+  lucia: ['NANO HOSTEL\nQuarto com vista pra lixeira.\nDiária: 1 migalha', 'Bilhete na porta, tomada!\nAs nanos querem bolo de fubá.\nPago bem.\n\nLúcia', 'ACHADO:\num pixel perdido.\nO dono pode procurar a Lúcia.'],
   ed: ['Lista do Ed:\n1. Regar a horta\n2. Regar de novo\n3. Beber água também', 'Vale uma abóbora.\n(não aceitamos troco)', 'Plantei uma cenoura atrás da sua janela. Não conta pra ninguém.'],
   hud: ['EU QUE ESCREVI SOZINHO\nass: Hud', 'O Ed ronca.\nass: ninguém', 'Vale 1 ajuda\n(validade: até a soneca)'],
   milton: ['PLANO DE VOO\nDaqui até ali.\nDepois a gente vê.', 'Aviso aos passageiros: o lanche de bordo acabou.\nFui eu.'],
@@ -173,6 +234,7 @@ export const RECADO = {
   traz: ['Abri um programa aqui, tá?', 'Deixa eu escrever um negócio.', 'Licença... vou usar um cantinho.'],
   pronto: ['Pronto! Pode ler com calma.', 'Salvei! Eu acho.', 'Escrevi tudo com o focinho.', 'Ficou bonito, né?'],
   fechou: ['Ei! Eu não tinha salvado!', 'Nossa, nem leu!', 'Tá bom... depois eu escrevo outro.'],
+  lucia: { traz: ['Comunicado do Nano Hostel!', 'Vou anotar isso na prancheta!'], pronto: ['Escrevi pulando nas teclas. Uma por uma.', 'Relatório pronto! Nota... oito e meio.'], fechou: ['Ei! Eu levei meia hora pulando nessas teclas!'] },
   luma: { traz: ['¡Guau! ¡Encontré el teclado!'], pronto: ['¡Listo! Soy una escritora.'], fechou: ['¿Cómo? ¡Era mi obra-prima!'] },
 };
 /** saiu versão nova do app: `baixa` é quando a pessoa aceita */
@@ -188,6 +250,9 @@ export const REPAROU = {
   picolla: ['Fala, {v}! Tá con fome?', 'Che foi, {v}? Quer un abraço?'],
   ed: ['Oinc? Tá me olhando?', 'Oi, setinha!'], hud: ['Eu vi você aí!', 'Vai me fazer carinho?'], milton: ['Contato visual confirmado!', 'Setinha na área!'],
   beto: ['Pois não, {v}?', 'Tá só olhando ou vai levar?'], pelucio: ['Oi, {v}. Cafezinho?', 'Pode chegar mais perto.'], patrinho: ['Com fome, {v}?', 'Quer provar alguma coisa?'],
+  popo: ['Fala, {v}! Quer que eu dê uma olhada no motor?', 'Oi! Vai um bombom?'],
+  popi: ['Oi, {v}! Doce ou salgado?', 'Quer lamber a colher?'],
+  lucia: ['Tô aqui embaixo, {v}!', 'Fala! Mas baixinho, que a sua voz é um trovão.'],
   maurinho: ['Essa setinha tá torta.', 'Cuidado com a obra!'], luma: ['¿Sí, {v}? (orelhinha em pé)', '¿Cariño? ¿Es cariño?'],
 };
 export const COCEGAS = {
@@ -196,6 +261,9 @@ export const COCEGAS = {
   picoca: ['¡Jajaja! ¡Pare, que yo escupo!', '¡Jijiji! ¡En el pescoço no!'],
   picolla: ['HAHAHA! Basta! Basta!', 'Ma che coisa! Hihihi! No pescoço non!'],
   todos: ['HAHAHA! Cócegas não!', 'Hihihi! Para! Para!', 'Oinc oinc oinc! No sovaco não!', 'AOOOA! Hahaha!'],
+  popo: ['HAHAHA! Para, que eu solto um parafuso!'],
+  popi: ['Hihihi! Para! Vou derrubar a farinha!'],
+  lucia: ['Hihihi! Um dedo seu é cócega no corpo inteiro!', 'HAHAHA! Socorro, nanos!'],
   luma: ['¡Jajaja guau jaja!', '¡Jijiji! ¡La patita no, la patita no!'],
 };
 export const TRUQUE = {
@@ -203,6 +271,9 @@ export const TRUQUE = {
   dani: ['Girei! Segura os ícones!'],
   picoca: ['¡A mi edad! ¿Vio sólo?'],
   picolla: ['Ecco! Igual massa de pizza!'],
+  popo: ['Cavalo de pau! Sem moto!'],
+  popi: ['Girei sem derrubar o bolo!'],
+  lucia: ['Tcharam! Nota dez! Eu sou a juíza.'],
   ed: ['Aoooa! Aprendi com a Luma!'], hud: ['Viu? VIU? Olha eu!'], milton: ['Looping completo! Milton na área!'], beto: ['Esse truque é brinde, {v}.'],
   pelucio: ['Girei sem derramar uma gota!'], patrinho: ['Virada perfeita, igual panqueca.'], maurinho: ['Trezentos e sessenta graus. Exatos.'], luma: ['¡Guau! La patita, ¿viu? Soy una artista.'],
 };
@@ -213,6 +284,9 @@ export const BRAVO = {
   picoca: ['¡Mire que alpaca escupe, eh!', '¡Más respeto con mi lana!'],
   picolla: ['Basta! Mamma mia, che dedo nervoso!', 'Ma io tenho cara de botão?!'],
   todos: ['Ei! Eu não sou botão!', 'Chega de cutucar! Oinc!', 'Vou cutucar você também, hein?'],
+  popo: ['Ei! Isso não é buzina!', 'Assim gasta o pneu, {v}!'],
+  popi: ['Chega! Massa não se cutuca tanto!'],
+  lucia: ['EI! EU SOU PEQUENA, MAS TENHO MEGAFONE!', 'Vou cobrar multa, hein?'],
   hud: ['Vou contar pro Ed!'], beto: ['Cada cutucão é R$ 2, {v}!'], maurinho: ['Isso não é campainha!'], luma: ['Rrrr... ¡GUAU! ¡Basta ya!'],
 };
 export const LANCHE = {
@@ -223,6 +297,9 @@ export const LANCHE = {
   ve: ['Isso é pra mim?!', 'Opa! Comida!', 'Meu focinho sentiu!'],
   come: ['Nhoc nhoc... que delícia!', 'Nhoc! Tem mais?', 'Oinc! Melhor lanche do dia.'],
   patrinho: { ve: ['Hmm! Deixa o chef provar.'], come: ['Textura ótima. Nota dez!'] },
+  popo: { ve: ['Chocolate? Deixa que eu provo!'], come: ['Nhoc! Só provei pra ver se tava bom.'] },
+  popi: { ve: ['Um bolo! Será que é dos meus?'], come: ['Hmm! Uma pitadinha de sal realça o doce.'] },
+  lucia: { ve: ['Um morango! Dá pro hostel inteiro!'], come: ['Ufa... comi um morango do meu tamanho!', 'Guardei as sementinhas pro travesseiro.'] },
   luma: { ve: ['¡Guau! ¿Es biscoito? ¡Es biscoito!'], come: ['¡Ñac ñac! ¿Hay más? ¿Hay?'] },
 };
 export const TONTO = {
@@ -231,6 +308,9 @@ export const TONTO = {
   picoca: ['¡Ay, mi presión!', 'Vi estrellitas. Y a Milton.'],
   picolla: ['Mamma mia... tô vendo dois Dani. Vai faltar macarrão!', 'Ma che giro!'],
   todos: ['Uaaau... tá tudo girando.', 'De novo! Não, pera. Não.', 'Quem apagou o chão?'],
+  popo: ['Rodei mais que pneu!', 'Tô vendo duas Popis. Que sorte!'],
+  popi: ['Ai... quem bateu essa massa com tanta força?', 'Tô vendo estrelinhas de açúcar.'],
+  lucia: ['Nano voadora! Quem precisa de foguete?', 'Tô vendo três de você. Três gigantes!'],
   milton: ['Pouso forçado! Mas pousei.', 'Voei sem avião!'], hud: ['DE NOVO! DE NOVO!'], luma: ['Ay... ¿por qué hay dos pantallas?'],
 };
 export const DISCO = {
@@ -240,6 +320,9 @@ export const DISCO = {
   picolla: { ve: ['ETzinho! Já jantou, bambino verde?'], sobe: ['Mamma miaaa! O fogão tá ligado!'], volta: ['Ensinei o ETzinho a fazer nhoque. Ele volta domingo.'] },
   ve: ['Aquilo ali é um avião?', 'Que luz é essa?', 'O ETzinho voltou!'], sobe: ['AOOOOA! Tô subindo!', 'De novo não, ETzinho!', 'Socorro! Alguém avisa o Ed!'],
   volta: ['Ele só queria dar um oi.', 'Tinha lanche lá dentro.', 'Aterrissei! Sentiu a minha falta?'],
+  popo: { ve: ['Esse disco tá com barulho de correia.'], sobe: ['Opa! Guincho pra cima eu nunca vi!'], volta: ['Troquei o óleo do disco. De nada, ETzinho.'] },
+  popi: { ve: ['Uma fôrma de pudim voando?'], sobe: ['Ai! Deixei o forno ligado!'], volta: ['O ETzinho pediu a receita. Dei a errada. A certa é da Vovó.'] },
+  lucia: { ve: ['Isso aí é maior que o meu foguete!'], sobe: ['Espaço sem gastar combustível! Uhuuu!'], volta: ['Cheguei no espaço antes do meu foguete!', 'O ETzinho quer um quarto no hostel. Com vista.'] },
   luma: { ve: ['¿Eso es un plato volador? ¿Tiene comida?'], sobe: ['¡Auuuu! ¡Mis patitaaas!'], volta: ['Lamí al ETzinho. Tiene gusto de estrella.'] },
 };
 export const ALINHAR = { ve: ['Essa janela tá torta!', 'Assim não dá. Cadê o prumo?'], fim: ['Agora sim. No prumo!', 'Noventa graus. Que alívio.'] };

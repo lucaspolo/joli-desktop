@@ -74,10 +74,10 @@ test('de noite todo mundo tem mais sono', () => {
 
 // comportamentos.js importa o three.js e mexe na página; aqui basta saber que nomes ele define
 test('todo gosto, pedido do menu e botão de aviso existe', () => {
-  const codigo = ['comportamentos', 'a-dois'].map(n => readFileSync(new URL(`../src/tela/${n}.js`, import.meta.url), 'utf8')).join('\n');
+  const codigo = ['comportamentos', 'a-dois', 'popo-popi-lucia'].map(n => readFileSync(new URL(`../src/tela/${n}.js`, import.meta.url), 'utf8')).join('\n');
   const existe = (k, quem) => assert.ok(new RegExp(`^  \\*${k}\\(`, 'm').test(codigo), `${quem}: falta ${k}`);
-  for (const [quem, { gosta, mania }] of Object.entries(FAMILIA)) {
-    for (const k of [...Object.keys(gosta), mania[1]]) existe(k, quem);
+  for (const [quem, { gosta, mania, outra = mania }] of Object.entries(FAMILIA)) {
+    for (const k of [...Object.keys(gosta), mania[1], outra[1]]) existe(k, quem);
     for (const { botoes = [] } of RECADOS[quem]) for (const [, rotina] of botoes) existe(rotina, quem);
   }
   for (const { botoes = [] } of [MAMAE, PAPAI].flatMap(g => Object.values(g).flatMap(x => x.RECADOS ?? []))) for (const [, rotina] of botoes) existe(rotina, 'recado de mamãe e papai');
@@ -85,6 +85,17 @@ test('todo gosto, pedido do menu e botão de aviso existe', () => {
 });
 
 const TODOS = Object.keys(FAMILIA), DUPLAS = TODOS.flatMap((a, i) => TODOS.slice(i + 1).map(b => [a, b]));
+
+test('o pôr do sol é só do Popo e da Popi, e os dois vêm um atrás do outro', () => {
+  for (const [a, b] of DUPLAS) assert.equal(ENTRE.serve('namorar', a, b), a === 'popo' && b === 'popi', `${a} e ${b}`);
+  for (let i = 0; i < 40; i++) {
+    const t = new Turnos(), vieram = [];
+    t.configurar({ podem: TODOS, quantos: 1 });
+    while (vieram.length < TODOS.length) vieram.push(t.proximo());
+    assert.deepEqual([...vieram].sort(), [...TODOS].sort());
+    assert.equal(Math.abs(vieram.indexOf('popo') - vieram.indexOf('popi')), 1, vieram.join());
+  }
+});
 
 test('toda cena de dois existe em a-dois.js', () => {
   const codigo = readFileSync(new URL('../src/tela/a-dois.js', import.meta.url), 'utf8');
@@ -244,7 +255,7 @@ test('seja como for que eles chamem a pessoa, a fala sai inteira', () => {
 });
 
 test('fala de todo mundo não chama a pessoa de nada: sem nome escolhido, quase ninguém tem como', () => {
-  const DE_UM_SO = ['ENTREGA', 'LUMA', 'ACODE', 'MACARRONADA'];
+  const DE_UM_SO = ['ENTREGA', 'LUMA', 'ACODE', 'MACARRONADA', 'MOTO', 'ALUGUEL'];
   for (const [k, lista] of [...DE_TODOS(FALAS), ...DE_TODOS(ENTRE)]) if (!DE_UM_SO.includes(k.split('.')[0])) textos(lista).forEach(f => assert.doesNotMatch(f, /\{v\}/i, k));
 });
 
@@ -292,10 +303,10 @@ test('a Luma e a Picoça falam portunhol em tudo, e os outros nunca', () => {
     for (const g of [NOME, MAMAE, PAPAI]) for (const chave of ['portunhol', quem]) for (const [k, l] of Object.entries(g[chave] ?? {})) if (k !== 'RECADOS') textos(l).forEach(f => delas(quem, f, k));
   }
   for (const [k, l] of [['CUIDA.pergunta', FALAS.CUIDA.pergunta.picoca], ['CUIDA.conselho', FALAS.CUIDA.conselho.picoca], ['PULINHOS', FALAS.PULINHOS], ...Object.entries(FALAS.LUMA).filter(([k]) => k !== 'mordida'), ...Object.entries(FALAS.ROUBAR)]) l.forEach(f => delas('luma', f, k));
-  // o que só o Hud e o Kevin dizem não precisa de versão
-  const DE_UM_SO = /^(FOTO\.(chega|pede|pedeDois|conta|gostou|vocePede|setinha)|SUSTO_DO_KEVIN\.(grita|ri)|ENTRE.*)$/;
+  // o que só o Hud, o Kevin, o Popo e a Popi dizem não precisa de versão
+  const DE_UM_SO = /^(FOTO\.(chega|pede|pedeDois|conta|gostou|vocePede|setinha)|SUSTO_DO_KEVIN\.(grita|ri)|POR_DO_SOL\..*|ENTRE.*)$/;
   const deDois = DE_TODOS(ENTRE).filter(([k]) => !DE_UM_SO.test(k) && !k.includes('+'));
-  const comuns = [...deDois, ...['BILHETE.traz', 'BILHETE.entrega', 'CAFE.oferece', 'CAFE.agradece', 'CAFE.sozinho', 'LUMA.mordida', 'KEVIN.flagra', 'CHAMADO', 'CUIDA.resposta', 'MACARRONADA.come', 'ACODE.resposta', 'NOVIDADE.traz', 'NOVIDADE.baixa'].map(k => [k, listaEm(k, 'ed')])];
+  const comuns = [...deDois, ...['BILHETE.traz', 'BILHETE.entrega', 'CAFE.oferece', 'CAFE.agradece', 'CAFE.sozinho', 'LUMA.mordida', 'KEVIN.flagra', 'CHAMADO', 'CUIDA.resposta', 'MACARRONADA.come', 'ACODE.resposta', 'MOTO.aceita', 'MOTO.agradece', 'ASSAR.come', 'MEGAFONE.ouve', 'NOVIDADE.traz', 'NOVIDADE.baixa'].map(k => [k, listaEm(k, 'ed')])];
   assert.ok(deDois.length > 30);
   for (const [k, lista] of comuns) for (const quem of ['luma', 'picoca']) {
     const l = naLingua(quem, lista);
@@ -314,8 +325,8 @@ test('a Picolla fala português com sotaque em tudo', () => {
   for (const conversa of Object.values(ENTRE.ENTRE).flat()) for (const [q, f] of conversa) if (q === 'picolla') dela(f, 'conversa');
   for (const conversa of [...FALAS.CONVERSAS, ...Object.values(SOBRE).flat()]) for (const fala of conversa) { assert.equal(fala.length, LINGUAS.length, fala[0]); dela(fala[2], 'conversa'); }
   for (const r of RECADOS.picolla) textos([r.texto, r.linhas, r.falas?.filter(([de]) => de === 'Picolla')]).forEach(f => dela(f, 'recado'));
-  const so_dos_outros = /^(FOTO\.(chega|pede|pedeDois|conta|gostou|vocePede|setinha)|SUSTO_DO_KEVIN\.(grita|ri)|ENTRE.*)$/;
-  for (const [k, lista] of [...DE_TODOS(ENTRE).filter(([k]) => !so_dos_outros.test(k) && !k.includes('+')), ...['BILHETE.traz', 'BILHETE.entrega', 'CAFE.agradece', 'LUMA.mordida', 'KEVIN.flagra', 'CHAMADO', 'NOVIDADE.traz', 'NOVIDADE.baixa'].map(k => [k, listaEm(k, 'ed')])]) {
+  const so_dos_outros = /^(FOTO\.(chega|pede|pedeDois|conta|gostou|vocePede|setinha)|SUSTO_DO_KEVIN\.(grita|ri)|POR_DO_SOL\..*|ENTRE.*)$/;
+  for (const [k, lista] of [...DE_TODOS(ENTRE).filter(([k]) => !so_dos_outros.test(k) && !k.includes('+')), ...['BILHETE.traz', 'BILHETE.entrega', 'CAFE.agradece', 'LUMA.mordida', 'KEVIN.flagra', 'CHAMADO', 'MOTO.aceita', 'MOTO.agradece', 'BOMBOM.agradece', 'ASSAR.come', 'MEGAFONE.ouve', 'NOVIDADE.traz', 'NOVIDADE.baixa'].map(k => [k, listaEm(k, 'ed')])]) {
     const l = naLingua('picolla', lista);
     assert.notEqual(l, lista, `falta ${k} em italiano`);
     l.forEach(f => dela(f, k));
@@ -340,10 +351,10 @@ test('o aviso de versão nova diz qual é, em todas as línguas', () => {
 });
 
 test('a ordem de idade é a da família, e a Luma é a neném', () => {
-  const ordem = ['maurinho', 'kevin', 'pelucio', 'milton', 'ed', 'beto', 'hud', 'dani', 'luma'];
+  const ordem = ['popo', 'maurinho', 'kevin', 'pelucio', 'milton', 'ed', 'beto', 'hud', 'dani', 'lucia', 'luma'];
   ordem.forEach((q, i) => ordem.forEach((r, j) => assert.equal(maisNovo(q, r), i > j, `${q} e ${r}`)));
-  for (const iguais of [['maurinho', 'patrinho'], ['kevin', 'picolla'], ['picoca', 'picolla']]) assert.ok(!maisNovo(...iguais) && !maisNovo(...iguais.reverse()));
-  assert.deepEqual(TODOS.filter(q => maisNovo(q, 'picolla')).sort(), ['beto', 'dani', 'ed', 'hud', 'luma', 'milton', 'pelucio']);
+  for (const iguais of [['popo', 'popi'], ['maurinho', 'patrinho'], ['kevin', 'picolla'], ['picoca', 'picolla']]) assert.ok(!maisNovo(...iguais) && !maisNovo(...iguais.reverse()));
+  assert.deepEqual(TODOS.filter(q => maisNovo(q, 'picolla')).sort(), ['beto', 'dani', 'ed', 'hud', 'lucia', 'luma', 'milton', 'pelucio']);
   // quem entrar na família sem idade seria mais velho que todo mundo sem ninguém notar
   for (const q of TODOS) assert.ok(maisNovo(q, 'ninguém'), q);
 });

@@ -1,8 +1,8 @@
 // O que eles fazem e dizem quando há dois na tela: que cena serve para cada dupla, como um chama o outro e as conversas
 // que só aquela dupla tem. As cenas em si estão em src/tela/a-dois.js.
-import { FAMILIA, maisNovo } from './familia.js';
+import { CASAL, FAMILIA, maisNovo } from './familia.js';
 
-/** `peso` como em FAMILIA; `luma: false` é o que precisa de mão */
+/** `peso` como em FAMILIA; `luma: false` é o que precisa de mão, e `casal: true`, o que só o Popo e a Popi fazem */
 export const A_DOIS = {
   conversar: { peso: 5, luma: true },
   cochicho: { peso: 2, luma: true },
@@ -17,9 +17,10 @@ export const A_DOIS = {
   // quem tira é o Hud: se ele não é da dupla, vem de fora só para isso
   foto: { peso: 3, luma: true },
   carona: { peso: 4, luma: true },
+  namorar: { peso: 9, luma: true, casal: true },
 };
 
-const LEVES = ['hud', 'luma'], FORTES = ['picoca', 'picolla', 'dani'];
+const LEVES = ['lucia', 'hud', 'luma'], FORTES = ['picoca', 'picolla', 'dani'];
 /** quem vai nas costas de quem, ou null se nessa dupla ninguém aguenta ninguém */
 export function carona(a, b) {
   const leve = LEVES.find(q => q === a || q === b);
@@ -27,21 +28,36 @@ export function carona(a, b) {
   const [forte, outro] = FORTES.filter(q => q === a || q === b);
   return forte && !outro ? { leve: forte === a ? b : a, forte } : null;
 }
-export const serve = (cena, a, b) => (A_DOIS[cena].luma || (a !== 'luma' && b !== 'luma')) && (cena !== 'carona' || !!carona(a, b));
+/** quem cabe no sidecar da motinha do Popo */
+export const cabeNoSidecar = quem => !FORTES.includes(quem);
+export function serve(cena, a, b) {
+  const { luma, casal } = A_DOIS[cena];
+  if (casal) return CASAL.includes(a) && CASAL.includes(b);
+  return (luma || (a !== 'luma' && b !== 'luma')) && (cena !== 'carona' || !!carona(a, b));
+}
 
 /** os pesos das cenas que servem para a dupla */
 export const cenasDe = (a, b) => Object.fromEntries(Object.entries(A_DOIS).filter(([k]) => serve(k, a, b)).map(([k, { peso }]) => [k, peso]));
 
-const BAMBINI = { dani: 'bambinone', hud: 'piccolino', luma: 'bambina', picoca: 'sorella', maurinho: 'fratello', patrinho: 'fratello' };
+const APELIDOS = {
+  picoca: { ed: 'Edinho', luma: 'bebé' },
+  picolla: { ed: 'Edinho', dani: 'bambinone', hud: 'piccolino', luma: 'bambina', lucia: 'piccolina', picoca: 'sorella', popi: 'sorella', maurinho: 'fratello', patrinho: 'fratello', popo: 'fratello' },
+  popo: { popi: 'benzinho' }, popi: { popo: 'meu bem', luma: 'Lumazinha' },
+  // desde que chegou na fazenda: o focinho dele tem dois furinhos
+  lucia: { ed: 'tomada' },
+};
 /** como `quem` chama o outro */
 export function apelido(quem, outro) {
-  if (outro === 'ed' && (quem === 'picoca' || quem === 'picolla')) return 'Edinho';
-  if (quem === 'picolla') return BAMBINI[outro] ?? (maisNovo(outro, quem) ? 'bambino' : FAMILIA[outro].nome);
+  const { nome } = FAMILIA[outro], dele = APELIDOS[quem]?.[outro];
+  if (dele) return dele;
+  if (quem === 'picolla') return maisNovo(outro, quem) ? 'bambino' : nome;
+  if (quem === 'lucia' || outro === 'lucia') return nome;
   if (outro === 'picoca' || outro === 'picolla') return quem === 'luma' || quem === 'picoca' ? 'hermana' : 'mana';
-  if (outro === 'luma') return quem === 'picoca' ? 'bebé' : 'neném';
-  if (quem === 'beto') return 'maninho';
-  if (quem === 'patrinho') return 'irmãozinho';
-  return FAMILIA[outro].nome;
+  if (outro === 'luma') return 'neném';
+  if (quem === 'beto') return outro === 'popi' ? 'maninha' : 'maninho';
+  if (CASAL.includes(quem)) return 'maninho';
+  if (quem === 'patrinho' && !CASAL.includes(outro)) return 'irmãozinho';
+  return nome;
 }
 export const comNome = (fala, quem, outro) => {
   const n = apelido(quem, outro);
@@ -52,11 +68,11 @@ export const ENCONTRO = ['{N}! Você por aqui!', 'Olha quem tá na tela: {n}!', 
 export const ATE_LOGO = ['Tchau, {n}!', 'Até mais, {n}! Volta logo!', 'Vai com cuidado, {n}!'];
 export const CHAMA_IRMAO = ['Ô {n}! Vem cá!', '{N}! Corre aqui!', 'Cadê você, {n}?'];
 
-export const ABRACO = { pede: ['Vem cá, {n}!', 'Abraço de irmão!', '{N}, me dá um abraço?'], recebe: ['Ownn!', 'Aperta, mas não esmaga!', 'Que abraço bom!'] };
+export const ABRACO = { pede: ['Vem cá, {n}!', 'Abraço apertado!', '{N}, me dá um abraço?'], recebe: ['Ownn!', 'Aperta, mas não esmaga!', 'Que abraço bom!'] };
 export const PEGA = { comeca: ['Tá com você, {n}!', 'Pega-pega! Conto até três!', 'Duvido você me pegar, {n}!'], pegou: ['Peguei!', 'Agora tá com você!', 'Te peguei, {n}!'], fim: ['Ufa! Empate?', 'Cansei... ganhei, né?'] };
 export const DANCA = { chama: ['Essa é a nossa música, {n}!', 'Bora dançar, {n}?', 'Olha o passinho!'], fim: ['Arrasamos!', 'Que par! Oinc!', 'De novo! De novo!'] };
 export const JOKENPO = { chama: ['Jokenpô, {n}? Quem perder rega a horta!', 'Melhor de uma, {n}!'], ganha: ['Ganhei! Aoooa!', 'Eu li o seu pensamento!'], perde: ['Revanche!', 'Você demorou pra mostrar!'], empata: ['Empate! De novo!'] };
-export const SUSTO = { vai: ['Shhh...', 'Shhh... não conta nada.'], grita: ['BU!', 'BUUU!'], leva: ['AOOOOA!', 'SOCORRO!', 'QUE ISSO?!'], ri: ['Hahaha! A sua cara!', 'Caiu direitinho, {n}!'], reclama: ['Vou contar pra mana!', 'Meu coraçãozinho, {n}!'] };
+export const SUSTO = { vai: ['Shhh...', 'Shhh... não conta nada.'], grita: ['BU!', 'BUUU!'], leva: ['AOOOOA!', 'SOCORRO!', 'QUE ISSO?!'], ri: ['Hahaha! A sua cara!', 'Caiu direitinho, {n}!'], reclama: ['Vou contar pra todo mundo!', 'Meu coraçãozinho, {n}!'] };
 export const SUSTO_DO_KEVIN = {
   grita: ['BUUU!', 'RÓÓÓNC! Te peguei!', 'BU-BU-BU!', 'Olha o lobisomem!'], leva: ['AAAH! Kevin!', 'Uiii! Kevin, seu arteiro!', 'Ai! Meu coração saiu pela boca!', 'De novo, Kevin?!'],
   ri: ['Você tinha que ver a sua cara!', 'Caiu de novo, {n}!', 'Hahaha! Melhor susto do dia!', 'Placar: Kevin 1, {n} 0!'],
@@ -74,6 +90,19 @@ export const FOTO = {
 export const COCHICHO = { fala: ['Psst... psst psst psst.', 'Psst! Olha lá quem tá na frente da tela...'], ouve: ['Não acredito!', 'E a pessoa sabe disso?!', 'Hihihi! Jura?'], fim: ['Nada não! Pode trabalhar.', 'A gente? Falando? Imagina!'] };
 export const CORRIDA = { chama: ['Quem chegar por último é ovo podre, {n}!', 'Até a outra beirada, {n}! Valendo!'], ganha: ['Ganhei! Ganhei!', 'Comi poeira? Não, foi você!'], perde: ['Eu deixei, tá?', 'Escorreguei num pixel!'] };
 export const DIVIDIR = { chama: ['Metade pra mim, metade pra você, {n}!', 'Sobrou lanche. Quer, {n}?'], come: ['Nhoc nhoc...', 'Dividido é mais gostoso!'] };
+
+/** o fim de tarde do Popo e da Popi: ele chama, e depois os dois conversam (as falas são as da v1) */
+export const POR_DO_SOL = {
+  chama: ['Vem ver o pôr do sol comigo, {n}?', 'Olha só esse céu, {n}! Senta aqui.'], bombom: ['Trouxe um bombom pra você. Fui eu que fiz!'], prova: ['Obrigada, {n}! Tá uma delícia.', 'Que cheirinho de cacau, Popo! Hehe.'],
+  conversa: [
+    [['popo', 'O céu tá da cor da sua jardineira.'], ['popi', 'Olha as nuvens, parecem algodão-doce.']],
+    [['popo', 'Lembra do nosso primeiro passeio de moto?'], ['popi', 'Lembro sim! Eu segurava o chapéu com as duas mãos.']],
+    [['popi', 'Hoje saíram doze bolos! A Vovó ia ficar orgulhosa.'], ['popo', 'Você é a melhor confeiteira do mundo, benzinho.']],
+    [['popo', 'Olha lá, a primeira estrela!'], ['popi', 'Essa primeira estrela é nossa!']],
+    [['popo', 'Que tal um passeio de moto no domingo?'], ['popi', 'Já tô dentro! Do sidecar.']],
+    [['popi', 'Amanhã eu faço aquele pão que você gosta.'], ['popo', 'E eu conserto aquele forno que tá rangendo.']],
+  ],
+};
 
 /** as conversas de cada dupla: [quem fala, o quê], na ordem. A chave são os dois nomes em ordem alfabética. */
 export const ENTRE = {
@@ -285,6 +314,130 @@ export const ENTRE = {
   'picoca+picolla': [
     [['picoca', '¿Quién es la mayor de nosotras?'], ['picolla', 'A gente tem a mesma idade, sorella!'], ['picoca', 'Pero yo soy la más bonita.'], ['picolla', 'Ma se a gente é igual!']],
     [['picolla', 'Você comeu, sorella?'], ['picoca', 'Un cappuccino.'], ['picolla', 'Isso é bebida, Madonna!'], ['picoca', 'Tenía espuma.']],
+  ],
+  'ed+popo': [
+    [['popo', 'Maninho, essa enxada tá rangendo.'], ['ed', 'É o meu joelho, Popo.'], ['popo', 'Então senta, que eu pego a graxa.']],
+    [['ed', 'Popo, me leva de motinha?'], ['popo', 'O sidecar é da Popi, maninho.'], ['ed', 'E no porta-malas?'], ['popo', 'Que porta-malas?']],
+  ],
+  'ed+popi': [
+    [['popi', 'Que orgulho do nosso irmãozinho!'], ['ed', 'Da horta?'], ['popi', 'De você ter lavado a mão antes do bolo.']],
+    [['ed', 'Popi, e se acabar o fubá?'], ['popi', 'Acaba o bolo, maninho.'], ['ed', 'Vou plantar mais milho. Agora.']],
+  ],
+  'hud+popo': [
+    [['hud', 'Popo, deixa eu buzinar?'], ['popo', 'Uma vezinha só.'], ['hud', 'BI BI BI BI BI!'], ['popo', 'Isso foram cinco, maninho.']],
+  ],
+  'hud+popi': [
+    [['hud', 'Posso lamber a colher?'], ['popi', 'Pode, maninho.'], ['hud', 'E a tigela?'], ['popi', 'Hud, cadê a massa?']],
+  ],
+  'milton+popo': [
+    [['milton', 'A sua motinha voa?'], ['popo', 'Só na lombada.'], ['milton', 'Já é meia decolagem!']],
+  ],
+  'milton+popi': [
+    [['popi', 'Milton, cadê o bolo que tava esfriando?'], ['milton', 'Virou lanche de bordo.'], ['popi', 'Inteiro?!'], ['milton', 'Câmbio, desligo.']],
+  ],
+  'beto+popo': [
+    [['beto', 'Maninho, te vendo um pneu seminovo!'], ['popo', 'Esse pneu é meu, Beto.'], ['beto', 'Por isso o desconto!']],
+  ],
+  'beto+popi': [
+    [['beto', 'Maninha, botei o seu bolo na vitrine!'], ['popi', 'E vendeu?'], ['beto', 'Não deu tempo. Eu moro perto da vitrine.']],
+  ],
+  'pelucio+popo': [
+    [['popo', 'Bombom e café: a melhor dupla que existe.'], ['pelucio', 'Melhor que você e a Popi, irmão?'], ['popo', '...A segunda melhor.']],
+  ],
+  'pelucio+popi': [
+    [['popi', 'Pelúcio, esse café pede um bolo.'], ['pelucio', 'E esse bolo pede um café.'], ['popi', 'Então senta, que eles já se acertaram.']],
+  ],
+  'patrinho+popo': [
+    [['patrinho', 'O truque do chocolate era segredo, hein?'], ['popo', 'Eu só contei pro Ed.'], ['patrinho', 'E o Ed?'], ['popo', 'Contou pra fazenda.']],
+  ],
+  'patrinho+popi': [
+    [['patrinho', 'A Vovó punha duas pitadas de sal.'], ['popi', 'Uma! E mexia pra direita.'], ['patrinho', 'Só provando pra saber.'], ['popi', 'Já tá no forno.']],
+  ],
+  'maurinho+popo': [
+    [['popo', 'Maurinho, a nossa casinha ficou uma beleza!'], ['maurinho', 'Veneziana azul na sua janela, rosa na dela.'], ['popo', 'E a garagem?'], ['maurinho', 'A motinha dorme melhor que você.']],
+  ],
+  'maurinho+popi': [
+    [['maurinho', 'Popi, esse bolo tá inclinado três graus.'], ['popi', 'É pra calda escorrer, Maurinho.'], ['maurinho', '...Genial. Vou usar no telhado.']],
+  ],
+  'picoca+popo': [
+    [['popo', 'Mana, quer uma volta no sidecar?'], ['picoca', '¿Y mi topete, con ese viento?'], ['popo', 'Tem capacete!'], ['picoca', '¡¿Capacete en este topete?! ¡Jamás!']],
+  ],
+  'picoca+popi': [
+    [['picoca', 'Popi, ¿ese glaseado rosa combina con mi collar?'], ['popi', 'Combina, mana! Por quê?'], ['picoca', 'Porque ya me lo puse.']],
+  ],
+  'picolla+popo': [
+    [['picolla', 'Popo, chocolate non é janta!'], ['popo', 'E dois bombons?'], ['picolla', 'Ecco! Agora io sei quem ensinou o Hud!']],
+  ],
+  'picolla+popi': [
+    [['popi', 'Você dá a janta e eu dou a sobremesa.'], ['picolla', 'Perfetto, sorella! E quem dá o banho?'], ['popi', '...O Popo.']],
+  ],
+  'dani+popo': [
+    [['dani', 'Popo, eu caibo no sidecar?'], ['popo', 'Cabe o seu pé, Dani.'], ['dani', 'Só o pé já serve!']],
+  ],
+  'dani+popi': [
+    [['popi', 'Dani, o bolo tava na janela. Cadê?'], ['dani', 'Que bolo? (de boca cheia)'], ['popi', 'Na próxima eu faço dois.'], ['dani', 'Faz três. Um é seu.']],
+  ],
+  'kevin+popo': [
+    [['popo', 'Ei! Meu bombom!'], ['kevin', 'Que bombom?'], ['popo', 'O que tá na sua bochecha, Kevin.'], ['kevin', 'Ah. Esse bombom.']],
+    [['popo', 'Volta aqui, Kevin!'], ['kevin', 'Você não me pega!'], ['popo', 'Ufa... igualzinho a mim quando era pequeno.']],
+  ],
+  'kevin+popi': [
+    [['kevin', 'BU!'], ['popi', 'Kevin! O bolo murchou de susto!'], ['kevin', 'Deixa que eu dou um jeito nele. Nhoc.'], ['popi', 'Então era isso.']],
+  ],
+  'luma+popo': [
+    [['luma', '¿Eso es chocolate? ¡Quiero!'], ['popo', 'Chocolate não é pra cachorro, Luma.'], ['luma', '¿Y si hoy yo soy gato?']],
+  ],
+  'luma+popi': [
+    [['popi', 'Dá a patinha, Lumazinha? Isso! Um biscoito.'], ['luma', '¿Y la otra patita?'], ['popi', 'Outro biscoito.'], ['luma', 'Tengo cuatro. Haga las cuentas.']],
+  ],
+  'popi+popo': [
+    [['popi', 'Popo, você comeu os bombons do pedido?'], ['popo', 'Provei pra ver se tavam bons.'], ['popi', 'Os doze?'], ['popo', 'O décimo segundo tava ótimo.']],
+    [['popo', 'Lembra quando a motinha quebrou na serra?'], ['popi', 'Você consertou com um grampo do meu cabelo.'], ['popo', 'Ele ainda tá lá, benzinho.']],
+    [['popi', 'Você é o melhor borracheiro do mundo.'], ['popo', 'E você, a melhor confeiteira.'], ['popi', 'Então, se furar um pneu ou um bolo...'], ['popo', 'A gente resolve!']],
+  ],
+  'ed+lucia': [
+    [['lucia', 'E aí, tomada, tudo na paz?'], ['ed', 'Oi, Lúcia! Veio pagar o aluguel?'], ['lucia', 'Vim ver se você gastou o outro em semente.'], ['ed', '...Só quase tudo.']],
+    [['ed', 'Lúcia, por que você me chama de tomada?'], ['lucia', 'Já viu o seu focinho no espelho?'], ['ed', 'Dois furinhos... Aoooa!']],
+  ],
+  'hud+lucia': [
+    [['lucia', 'Hud! Finalmente alguém quase do meu tamanho!'], ['hud', 'Quase? Eu sou umas dez de você!'], ['lucia', 'Shhh. Deixa eu aproveitar.']],
+    [['lucia', 'Me tira uma foto pro hostel?'], ['hud', 'Sorria! Pronto, saiu um pontinho amarelo.'], ['lucia', 'Peguei o meu lado bom!']],
+  ],
+  'lucia+milton': [
+    [['lucia', 'O meu foguete voa mais alto que o seu avião!'], ['milton', 'Mas o meu volta inteiro, né?'], ['lucia', 'Detalhes, piloto. Detalhes.']],
+  ],
+  'beto+lucia': [
+    [['beto', 'Lúcia, quanto é a diária no hostel?'], ['lucia', 'Uma migalha. Duas com vista.'], ['beto', 'Fecho por uma e meia.'], ['lucia', 'Então você vê metade da vista.']],
+  ],
+  'lucia+pelucio': [
+    [['lucia', 'Pelúcio! Tem café tamanho nano?'], ['pelucio', 'Tem: uma gota. Com ou sem açúcar?'], ['lucia', 'Com um grão. De açúcar.']],
+  ],
+  'lucia+patrinho': [
+    [['patrinho', 'Lúcia, provou o risoto?'], ['lucia', 'Comi um grão inteiro!'], ['patrinho', 'E gostou?'], ['lucia', 'Tô cheia até quinta-feira.']],
+  ],
+  'lucia+maurinho': [
+    [['maurinho', 'Medi o Nano Hostel. Tudo no prumo!'], ['lucia', 'Claro! Fui eu que construí.'], ['maurinho', 'Com que régua?'], ['lucia', 'Um palito de picolé.']],
+  ],
+  'lucia+picoca': [
+    [['lucia', 'Picoça, me empresta um pompom?'], ['picoca', '¿Para qué, chiquitita?'], ['lucia', 'Pra fazer um sofá.']],
+  ],
+  'lucia+picolla': [
+    [['picolla', 'Piccolina, cadê o seu casaco?'], ['lucia', 'Eu sou uma nano muito responsável!'], ['picolla', 'Responsável e sem casaco. Tó una meia.'], ['lucia', 'Uma meia?! Dá pra morar aqui dentro!']],
+  ],
+  'dani+lucia': [
+    [['lucia', 'Dani, daí de cima dá pra ver o hostel?'], ['dani', 'Dá! Um pontinho com bandeirinha.'], ['lucia', 'Então não pisa no pontinho!']],
+  ],
+  'kevin+lucia': [
+    [['kevin', 'BU!'], ['lucia', 'BUUUUUUU! (no megafone)'], ['kevin', 'AAAH! De megafone não vale!']],
+  ],
+  'lucia+luma': [
+    [['lucia', 'Esquerda, Luma! Esquerda!'], ['luma', '¿Cuál es la izquierda?'], ['lucia', 'A do biscoito!'], ['luma', '¡Ah, esa yo conozco!']],
+  ],
+  'lucia+popo': [
+    [['lucia', 'Popo! Me leva na motinha?'], ['popo', 'Levo! De capacete de tampinha.'], ['lucia', 'Tenho três. Qual combina com o sidecar?']],
+  ],
+  'lucia+popi': [
+    [['lucia', 'Popi, sobrou migalha de bolo pro hostel?'], ['popi', 'Separei uma pra cada nano.'], ['lucia', 'Somos vinte e duas.'], ['popi', 'Então leva a fatia!']],
   ],
 };
 export const parDe = (a, b) => [a, b].sort().join('+');

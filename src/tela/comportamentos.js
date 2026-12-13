@@ -14,6 +14,7 @@ import { RITMO } from './atores.js';
 import { criarADois } from './a-dois.js';
 import { criarBola } from './bola.js';
 import { criarDisco } from './disco.js';
+import { criarPopoPopiLucia } from './popo-popi-lucia.js';
 import { coisa, lancheDe, vCaixote, vFumaca, vMacarrao, vMelanciona, vPrato, vTerrinha } from './objetos.js';
 
 const PRODUTOS = ['tomate', 'cenoura', 'milho', 'abobora', 'morango', 'alface', 'ovo', 'leite'];
@@ -897,5 +898,7 @@ export function criarComportamentos(M) {
     if (vez % 3 === 0) yield* dizer(p, F.CHAMADO); else yield* esperar(5);
   },
   };
-  return Object.assign(comportamentos, criarADois(M, { calado, texto, andar, posar, arremessar, chegarEm }));
+  return Object.assign(comportamentos,
+    criarADois(M, { calado, texto, andar, posar, arremessar, chegarEm }),
+    criarPopoPopiLucia(M, { diz, dizer, andar, posar, crescer, arremessar, beirada, irLaFora, carregar, chegarEm, fumegar }));
 }

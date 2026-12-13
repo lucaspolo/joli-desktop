@@ -1,6 +1,7 @@
 // Quem está de visita na tela. Cada um vem por uns minutos e vai embora, e o próximo chega um pouco antes: é nesse
 // encontro que eles brincam entre eles. Só diz quem entra e quem já pode ir: ir de verdade é com a tela, que espera ele
 // terminar o que está fazendo.
+import { CASAL } from './familia.js';
 import { rnd } from './roteiro.js';
 
 /** em segundos */
@@ -28,12 +29,12 @@ export class Turnos {
     if (quem) this.entrou(quem);
     return quem;
   }
-  /** alguém chamou: o próximo vem agora, mesmo com a tela cheia. Se foi um em especial, vem só para uma ponta. */
-  visita(especial) {
+  /** alguém chamou: o próximo vem agora, mesmo com a tela cheia. Se foi um em especial, vem só para uma ponta de `seg`. */
+  visita(especial, seg = TURNO.ponta) {
     if (especial) {
       if (!this.podem.includes(especial) || this.naTela.has(especial)) return null;
       const { espera, ultimo } = this;
-      this.entrou(especial, TURNO.ponta);
+      this.entrou(especial, seg);
       Object.assign(this, { espera, ultimo });
       return especial;
     }
@@ -48,6 +49,9 @@ export class Turnos {
     if (!this.fila.length) {
       this.fila = fora.map(q => [Math.random(), q]).sort(([a], [b]) => a - b).map(([, q]) => q);
       if (this.fila.length > 1 && this.fila[0] === this.ultimo) this.fila.push(this.fila.shift());
+      // o casal vem um atrás do outro, para se encontrar na tela
+      const [um, outro] = this.fila.filter(q => CASAL.includes(q));
+      if (outro) { this.fila.splice(this.fila.indexOf(outro), 1); this.fila.splice(this.fila.indexOf(um) + 1, 0, outro); }
     }
     return this.fila.shift() ?? null;
   }

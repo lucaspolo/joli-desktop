@@ -70,6 +70,22 @@ export const RECADOS = {
     { tipo: 'planilha', titulo: 'placar dos sustos.porco', linhas: [['Quem', 'Pulou', 'Gritou'], ['Ed', '14', '14'], ['Hud', '9', 'de alegria'], ['Dani', '1', 'rachou o chão']] },
     { tipo: 'aviso', titulo: 'Assombração encontrada', texto: 'Um fantasma muito rosa\nfoi visto nesta tela.', botoes: [['Que medo!', 'assombrar'], ['Kevin, é você?', 'assustar']] },
   ],
+  popo: [
+    { tipo: 'planilha', titulo: 'oficina.porco', linhas: [['Serviço', 'Preço', 'Tempo'], ['Pneu', '1 abraço', '1 minuto'], ['Buzina', '2 abraços', 'bibi'], ['Barulhinho', 'R$ 3', 'era o Kevin']] },
+    { tipo: 'aviso', titulo: 'Luz do painel acesa', texto: 'A motinha quer passear.\nTem um lugar no sidecar.', botoes: [['Bora passear', 'moto'], ['Prefiro um bombom', 'bombom']] },
+    { tipo: 'conversa', titulo: 'Popo e Popi', falas: [['Popo', 'Benzinho, o que tem de janta?'], ['Popi', 'Cadê os doze bombons do pedido?'], ['Popo', 'Que doze?'], ['Popi', 'Salada. Tem salada.']] },
+  ],
+  popi: [
+    { tipo: 'notas', titulo: 'caderninho de receitas.txt', texto: 'BOLO DE FUBÁ DA VOVÓ\n\n2 xícaras de fubá\n3 ovos\n1 segredinho\n\nAssar até o Dani\naparecer na janela.' },
+    { tipo: 'planilha', titulo: 'encomendas.porco', linhas: [['Quem', 'Pediu', 'Levou'], ['Dani', '1 bolo', '5 bolos'], ['Luma', '1 biscoito', 'o pote'], ['Lúcia', '1 migalha', '1 migalha']] },
+    { tipo: 'aviso', titulo: 'Forno quente', texto: 'A massa tá pronta.\nQuer um bolo?', botoes: [['Quero!', 'assar'], ['Só um carinho', 'carinho']] },
+  ],
+  lucia: [
+    { tipo: 'site', titulo: 'Nano Hostel', endereco: 'joli://nano-hostel/reservas', chamada: 'Durma atrás da lixeira', texto: '★★★★★ "A minha mala de caixa de fósforo coube!"\n\n- Café da manhã: 1 migalha\n- Piscina de tampinha\n- Nano Metrô na porta\n\nGigantes, só no quintal.' },
+    { tipo: 'aviso', titulo: 'Missão NANO', texto: 'Foguete: garrafa PET.\nCombustível: coragem.\nPosso lançar daqui?', botoes: [['Pode lançar!', 'foguete'], ['E o aluguel?', 'aluguel']] },
+    { tipo: 'conversa', titulo: 'Lúcia e Ed', falas: [['Lúcia', 'E aí, tomada, achou o envelope?'], ['Ed', 'Achei! Tinha R$ 3 e uma migalha.'], ['Lúcia', 'A migalha é gorjeta.']] },
+    { tipo: 'notas', titulo: 'vistoria.txt', texto: 'VISTORIA DA TELA\n\nÍcones: muitos.\nPoeira: um pouco.\nGigantes: 1, na cadeira.\n\nNota: oito e meio.\nAss.: a comandante' },
+  ],
   luma: [
     { tipo: 'notas', titulo: 'mi diario.txt', texto: 'Querido diario:\n\nhoy comí un chinelo.\nEd no sabe.\n\npelotita pelotita pelotitaaaaaaa\n\nguau.' },
     { tipo: 'desenho', titulo: 'patinhas.desenho', tracos: [...patinha(40, 120), ...patinha(90, 90), ...patinha(140, 112), ...patinha(190, 74), ...patinha(232, 100)], legenda: 'mis patitas. soy una artista' },

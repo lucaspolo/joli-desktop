@@ -13,9 +13,9 @@ export function criarMenu(palco, pedir, antes) {
   return {
     abrir(p, x, y) {
       fechar();
-      const d = document.createElement('div'), nome = document.createElement('b'), { nome: n, mania } = FAMILIA[p.quem];
+      const d = document.createElement('div'), nome = document.createElement('b'), { nome: n, mania, outra } = FAMILIA[p.quem];
       d.className = 'menu-dele'; nome.textContent = n; d.append(nome);
-      for (const [rotulo, rotina] of [mania, ...antes(p), ...PEDIDOS]) {
+      for (const [rotulo, rotina] of [mania, ...(outra ? [outra] : []), ...antes(p), ...PEDIDOS]) {
         const b = document.createElement('button');
         b.textContent = rotulo;
         b.addEventListener('click', () => { fechar(); pedir(p, rotina); });

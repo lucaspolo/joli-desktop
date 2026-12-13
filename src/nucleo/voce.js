@@ -10,7 +10,7 @@ import { sorteia } from './roteiro.js';
 export const NOME_MAX = 24;
 const CHAMA = { mamae: { portugues: 'mamãe', portunhol: 'mami', italiano: 'mamma' }, papai: { portugues: 'papai', portunhol: 'papi', italiano: 'papà' } };
 // sem nome escolhido, só estes chamam a pessoa de alguma coisa
-const JEITO = { beto: 'maninho', pelucio: 'irmão', patrinho: 'irmãozinho', picoca: 'corazón', picolla: 'amore', luma: 'mi amor' };
+const JEITO = { beto: 'maninho', pelucio: 'irmão', patrinho: 'irmãozinho', popo: 'chefia', popi: 'docinho', picoca: 'corazón', picolla: 'amore', lucia: 'gigante', luma: 'mi amor' };
 const SAO_PAIS = { mamae: ['mamãe', 'mamae', 'mãe', 'mae', 'mami', 'mamá', 'mamma'], papai: ['papai', 'pai', 'papi', 'papá', 'papà'] };
 const A_MAIS = { nome: NOME, mamae: MAMAE, papai: PAPAI };
 // com falas só para a pessoa, com que frequência uma delas sai no lugar das de sempre

@@ -21,8 +21,9 @@ Glossário: **ator** é quem anda pela tela; **comportamento** é o que um ator 
 src/principal/   o processo principal: a janela, a bandeja e a área do clique (entrada-x11.js fala com o servidor X)
 src/nucleo/      puro, sem DOM nem three.js, com teste: quem existe, o que diz, quando vem, o motor dos comportamentos;
                  voce.js escolhe cada fala (a língua de quem fala e como ele chama a pessoa)
-src/tela/        a página: tela.js (o laço e o mouse), palco.js, atores.js, comportamentos.js, a-dois.js, folhas.js, apps.js,
-                 lama.js (poça, gotas e sujeira), modelo-picoca.js, modelo-kevin.js; nome.html é a janelinha do nome
+src/tela/        a página: tela.js (o laço e o mouse), palco.js, atores.js, comportamentos.js, a-dois.js, popo-popi-lucia.js
+                 (as manias dos três), folhas.js, apps.js, lama.js (poça, gotas e sujeira), objetos.js (o que eles trazem,
+                 usam e comem), trajes.js, modelo-*.js; nome.html é a janelinha do nome
 src/joli-farm/   cópias da Joli Farm, sem mudança
 tests/           node --test
 instalador/      o ícone dos instaladores; o resto da receita está em electron-builder.yml
@@ -34,7 +35,8 @@ instalador/      o ícone dos instaladores; o resto da receita está em electron
 
 - ⚠️ O que o comportamento põe na tela ou na mão de alguém sai num `finally`. Sem isso, a abóbora (ou o balde, ou a pose) fica para sempre quando ele é interrompido.
 - ⚠️ Fala só com `diz` ou `dizer`, que esperam a anterior sair. Com `papel.falar` direto uma apaga a outra no meio da leitura; use só quando a cena precisa cortar.
-- Nas cenas (`a-dois.js`), `p` conduz e `q` fica por conta dele. `cena()` já larga o `q` no fim e para tudo se a pessoa o pegar. Cena nova precisa de uma linha em `A_DOIS`, que diz se a Luma pode: ela não tem mãos.
+- Nas cenas (`a-dois.js`), `p` conduz e `q` fica por conta dele. `cena()` já larga o `q` no fim e para tudo se a pessoa o pegar. Cena nova precisa de uma linha em `A_DOIS`, que diz se a Luma pode: ela não tem mãos. `casal: true` é só do Popo com a Popi.
+- Ir montado é `pegarCarona(x)`, e `x` é um ator ou qualquer coisa com `pos`, `ang`, `alt`, `fase` e `assento` (a `Moto` tem dois: ela e o `sidecar`).
 - Personagem novo entra em `FAMILIA` e em `IDADES` e precisa das listas de fala, dos recados e de uma conversa com cada um dos outros. Os testes dizem o que falta.
 
 ## Como uma fala é escolhida
@@ -42,7 +44,8 @@ instalador/      o ícone dos instaladores; o resto da receita está em electron
 `diz` e `dizer` recebem a **lista**, e não o texto: `Boca.escolher` (`voce.js`) troca a lista pela versão na língua de quem fala (`linguas.js`: portunhol da Luma e da Picoça, sotaque italiano da Picolla) e mistura as falas de mamãe, papai ou nome (`mamae-papai.js`).
 
 - ⚠️ As trocas acham a lista pela identidade do array. Uma cópia (`[...F.OI.ed]`, `filter`) sai sempre em português puro e sem mamãe nem papai.
-- `{v}` é como ele chama a pessoa, e `{n}` é o irmão com quem ele fala; em maiúscula no começo da frase. Sem nome escolhido, só os de `JEITO` têm como chamar a pessoa: `{v}` na fala de outro sairia vazio.
+- `{v}` é como ele chama a pessoa, e `{n}` é o outro com quem ele fala; em maiúscula no começo da frase. Sem nome escolhido, só os de `JEITO` têm como chamar a pessoa: `{v}` na fala de outro sairia vazio.
+- `{n}` pode ser qualquer um: nem todos são irmãos (a Lúcia não é de ninguém, e o Popo e a Popi são casados). Fala de todos não diz mana, maninho nem irmão.
 - Lista que qualquer um usa precisa da versão em `portunhol.js` e em `italiano.js`. O que é só de uma delas já se escreve na língua dela, no lugar. Entre parênteses fala o narrador, em português.
 - A Picolla diz `non`, `un`, `una` e `con` no lugar de não, um, uma e com. É o que o teste procura para saber se a fala tem o sotaque.
 - A família da pessoa pode ter só mãe, só pai ou dois de um: fala de mamãe não cita o papai, nem o contrário.
@@ -85,7 +88,7 @@ O CI (`.github/workflows/ci.yml`) roda `npm run check` no Ubuntu e no Windows em
 - ⚠️ Animação de CSS que roda o tempo todo redesenha a janela inteira a cada quadro. A do radar anda em degraus por isso.
 - ⚠️ A forma da beirada da poça está escrita duas vezes em `lama.js`, em JavaScript (`beirada`, `longe`) e no shader. Mudou uma, mude a outra: senão o porquinho suja o pé fora da poça ou passa limpo por dentro dela.
 - ⚠️ A lama troca o material das peças do ator (`sujar`), e só de quem usa `MAT`. Peça nova com material próprio nunca suja.
-- ⚠️ A curva de cor escurece e satura: cor copiada da fazenda sai mais forte aqui. Os rosas do Kevin são mais claros que os da v1 por isso.
+- ⚠️ A curva de cor escurece e satura: cor copiada da fazenda sai mais forte aqui. Os rosas do Kevin, a motinha e os macacões do Popo e da Popi são mais claros que os da v1 por isso.
 - ⚠️ A curva de cor (`cor.js`) é aplicada na cor do cubinho, antes da luz. Depois da luz, ela transforma a diferença entre faces vizinhas em pontilhado.
 
 - ⚠️ `--ozone-platform=x11` só vale na linha de comando: `app.commandLine.appendSwitch` em `main.js` chega tarde, e o app abre pelo Wayland. Quem põe é o `npm start`, o atalho do `.deb` (`executableArgs`) ou o próprio app, que se reabre com ela.
@@ -98,6 +101,9 @@ O CI (`.github/workflows/ci.yml`) roda `npm run check` no Ubuntu e no Windows em
 - **A Picoça tem 1,25 vez a altura do Ed** (`ALTURA` em `modelo-picoca.js`). A da fazenda fica 69% maior, porque o Ed de lá encolheu e ela não; o Lucas pediu os 25%.
 - **Quem cuida dos pequenos é a Picolla, e não a Picoça** (`gosta` em `familia.js`). As duas são das mais velhas, mas o Lucas pediu a Picoça menos maternal: ela é a vaidosa, do cappuccino e dos pulinhos.
 - **A Luma é a última em `IDADES`**, abaixo do Dani, mesmo que tenha mais anos: é a cachorrinha, e todos a tratam como a neném.
+- **A Lúcia tem 1/158 por cubinho, e não os 1/224 da fazenda** (`LUCIA` em `modelo-lucia.js`). No tamanho de lá não se vê o rosto dela; aqui ela ainda é a menor de todos.
+- **A lama não passa do moletom da Lúcia** (`sujar` em `Comandante`). No rosto dela, pequeno assim, cobriria os olhos e o sorriso.
+- **O Popo e a Popi saem juntos da fila** (`proximo` em `turnos.js`). Na sorte, com quinze na família, quase nunca se encontrariam.
 - **Um de cada vez, com uma sobra de 90 segundos** (`turnos.js`). Todos juntos foi a primeira versão, e era gente demais. Sem a sobra, as cenas de dois nunca aconteceriam.
 - **A fala fica de 4,5 a 11 segundos no balão** (`tempoDeLeitura`). Parece muito, mas quem lê está olhando para outra coisa.
 - **Só há som quando a pessoa mexe com eles.** Um porquinho que guincha sozinho no meio de uma reunião não dura um dia instalado.

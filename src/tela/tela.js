@@ -22,7 +22,7 @@ const A_TOA = new Set([null, 'passear', 'reparar', 'pular', 'cumprimentar']);
 
 const palco = criarPalco(document.getElementById('tela')), papel = criarPapel(palco), folhas = criarFolhas(palco), lama = criarLama(palco);
 const menu = criarMenu(palco, (p, rotina) => { if (atores.has(p.quem)) mandar(p, rotina); }, p => [
-  atores.size > 1 ? ['Brincar com um irmão', 'brincar'] : ['Chamar um irmão', 'chamarIrmao'],
+  atores.size > 1 ? ['Brincar com alguém', 'brincar'] : ['Chamar alguém', 'chamarIrmao'],
   ...(FAMILIA[p.quem].gosta.lama ? [['Rolar na lama', 'lama']] : []),
 ]);
 const atores = new Map(), turnos = new Turnos();
@@ -48,9 +48,10 @@ const M = {
   },
   nome: p => FAMILIA[p.quem].nome,
   bola: null,
-  /** traz alguém agora: `quem`, só para uma ponta, ou o próximo da vez. Devolve o ator, ou null se não pode vir. */
-  visita(quem) {
-    const vem = turnos.visita(quem);
+  /** traz alguém agora: `quem`, só para uma ponta (de `seg` segundos, se disser), ou o próximo da vez. Devolve o ator, ou
+   *  null se não pode vir. */
+  visita(quem, seg) {
+    const vem = turnos.visita(quem, seg);
     if (vem) trazer(vem);
     return atores.get(vem) ?? null;
   },

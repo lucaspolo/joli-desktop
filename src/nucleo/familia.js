@@ -5,6 +5,7 @@ const DE_TODOS = { passear: 6, reparar: 3, cumprimentar: 1, pular: 1, lama: 1, b
 /** o que dá para pedir a qualquer um no menu do botão direito, depois da `mania` dele */
 export const PEDIDOS = [['Escrever um recado', 'recado'], ['Dar um lanche', 'lanche'], ['Fazer um truque', 'truque'], ['Hora de nanar', 'nanar'], ['Tchau, tchau!', 'partir']];
 
+/** `mania` é o que só ele faz, e `outra`, quando ele tem duas, também entra no menu */
 export const FAMILIA = {
   ed: { nome: 'Ed', mania: ['Plantar uma abóbora', 'horta'], gosta: { ...DE_TODOS, horta: 4 } },
   hud: { nome: 'Hud', mania: ['Tirar uma foto', 'fotografar'], gosta: { ...DE_TODOS, fotografar: 4, correria: 4, perseguirMouse: 4, pular: 2, baguncar: 5 } },
@@ -17,19 +18,26 @@ export const FAMILIA = {
   picolla: { nome: 'Picolla', mania: ['Pedir uma macarronada', 'macarronada'], gosta: { passear: 5, reparar: 3, cuidar: 5, macarronada: 4, bilhete: 1, recado: 4, manha: 3, nanar: 1, disco: 0.3 } },
   dani: { nome: 'Dani', mania: ['Trazer uma melancia', 'melancia'], gosta: { ...DE_TODOS, melancia: 4, lanche: 2, nanar: 2 } },
   kevin: { nome: 'Kevin', mania: ['Dar um susto', 'assustar'], gosta: { ...DE_TODOS, cumprimentar: 0.5, assustar: 6, assombrar: 1.5, lama: 2, baguncar: 4, perseguirMouse: 3 } },
+  popo: { nome: 'Popo', mania: ['Passear de motinha', 'moto'], outra: ['Pedir um bombom', 'bombom'], gosta: { ...DE_TODOS, moto: 4, bombom: 3 } },
+  popi: { nome: 'Popi', mania: ['Pedir um bolo', 'assar'], gosta: { ...DE_TODOS, assar: 5 } },
+  lucia: { nome: 'Lúcia', mania: ['Cobrar o aluguel', 'aluguel'], outra: ['Lançar o foguete', 'foguete'], gosta: { ...DE_TODOS, lama: 0, aluguel: 4, anunciar: 4, foguete: 2 } },
   luma: { nome: 'Luma', mania: ['Jogar a bolinha', 'bolinha'], gosta: { passear: 5, reparar: 3, bolinha: 4, morder: 3, cavar: 2, latir: 2, perseguirMouse: 4, nanar: 2, recado: 2, manha: 3, roubar: 5 } },
 };
 
+/** casados um com o outro. São irmãos de todos os porquinhos, mas não entre si. */
+export const CASAL = ['popo', 'popi'];
+
 // do mais velho ao mais novo; quem está junto tem a mesma idade. A Luma pode até ter mais anos que isso, mas é a
-// cachorrinha, e todos a tratam como a neném da casa.
-const IDADES = [['maurinho', 'patrinho'], ['kevin', 'picolla', 'picoca'], ['pelucio'], ['milton'], ['ed'], ['beto'], ['hud'], ['dani'], ['luma']];
+// cachorrinha, e todos a tratam como a neném da casa. A Lúcia não é irmã de ninguém: é a nano que aluga um terreno do Ed.
+// Está no fim por ser tão pequena, que é o que faz a Picolla cuidar dela também.
+const IDADES = [CASAL, ['maurinho', 'patrinho'], ['kevin', 'picolla', 'picoca'], ['pelucio'], ['milton'], ['ed'], ['beto'], ['hud'], ['dani'], ['lucia'], ['luma']];
 const geracao = quem => IDADES.findIndex(l => l.includes(quem));
 export const maisNovo = (quem, outro) => geracao(quem) > geracao(outro);
 
 const NOITE = { de: 22, ate: 6, sono: 5, disco: 4, assombrar: 4 };
 
 // com um irmão do lado, o que se faz sozinho fica para depois; estes já são com ele
-const COM_ALGUEM = ['assustar', 'cafe', 'cuidar', 'macarronada', 'morder'], SOZINHO = 0.3;
+const COM_ALGUEM = ['aluguel', 'anunciar', 'assar', 'assustar', 'bombom', 'cafe', 'cuidar', 'macarronada', 'morder', 'moto'], SOZINHO = 0.3;
 
 /** os pesos de quem, na hora do relógio dada: de noite todo mundo tem mais sono, e o disco voador passa mais. `cenas`
  *  são os pesos do que dá para fazer com quem está por perto. */
