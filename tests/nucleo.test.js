@@ -8,8 +8,9 @@ import { Mente, esperar, ate, sorteia, sorteiaPeso } from '../src/nucleo/roteiro
 import * as FALAS from '../src/nucleo/falas.js';
 import { MAMAE, MANHA, NOME, PAPAI, SOBRE } from '../src/nucleo/mamae-papai.js';
 import { LINGUAS, linguaDe, naLingua } from '../src/nucleo/linguas.js';
-import { FAIXAS, RECADOS } from '../src/nucleo/recados.js';
+import { FAIXAS, RECADOS, avisoDaVersao } from '../src/nucleo/recados.js';
 import { TURNO, Turnos } from '../src/nucleo/turnos.js';
+import { versaoNova } from '../src/nucleo/versao.js';
 import { BATISMO, Boca, NOME_MAX, arrumarVoce, listaEm } from '../src/nucleo/voce.js';
 import { lerSenha, pedidoDosRetangulos } from '../src/principal/entrada-x11.js';
 
@@ -294,7 +295,7 @@ test('a Luma e a Picoça falam portunhol em tudo, e os outros nunca', () => {
   // o que só o Hud e o Kevin dizem não precisa de versão
   const DE_UM_SO = /^(FOTO\.(chega|pede|pedeDois|conta|gostou|vocePede|setinha)|SUSTO_DO_KEVIN\.(grita|ri)|ENTRE.*)$/;
   const deDois = DE_TODOS(ENTRE).filter(([k]) => !DE_UM_SO.test(k) && !k.includes('+'));
-  const comuns = [...deDois, ...['BILHETE.traz', 'BILHETE.entrega', 'CAFE.oferece', 'CAFE.agradece', 'CAFE.sozinho', 'LUMA.mordida', 'KEVIN.flagra', 'CHAMADO', 'CUIDA.resposta', 'MACARRONADA.come', 'ACODE.resposta'].map(k => [k, listaEm(k, 'ed')])];
+  const comuns = [...deDois, ...['BILHETE.traz', 'BILHETE.entrega', 'CAFE.oferece', 'CAFE.agradece', 'CAFE.sozinho', 'LUMA.mordida', 'KEVIN.flagra', 'CHAMADO', 'CUIDA.resposta', 'MACARRONADA.come', 'ACODE.resposta', 'NOVIDADE.traz', 'NOVIDADE.baixa'].map(k => [k, listaEm(k, 'ed')])];
   assert.ok(deDois.length > 30);
   for (const [k, lista] of comuns) for (const quem of ['luma', 'picoca']) {
     const l = naLingua(quem, lista);
@@ -314,10 +315,27 @@ test('a Picolla fala português com sotaque em tudo', () => {
   for (const conversa of [...FALAS.CONVERSAS, ...Object.values(SOBRE).flat()]) for (const fala of conversa) { assert.equal(fala.length, LINGUAS.length, fala[0]); dela(fala[2], 'conversa'); }
   for (const r of RECADOS.picolla) textos([r.texto, r.linhas, r.falas?.filter(([de]) => de === 'Picolla')]).forEach(f => dela(f, 'recado'));
   const so_dos_outros = /^(FOTO\.(chega|pede|pedeDois|conta|gostou|vocePede|setinha)|SUSTO_DO_KEVIN\.(grita|ri)|ENTRE.*)$/;
-  for (const [k, lista] of [...DE_TODOS(ENTRE).filter(([k]) => !so_dos_outros.test(k) && !k.includes('+')), ...['BILHETE.traz', 'BILHETE.entrega', 'CAFE.agradece', 'LUMA.mordida', 'KEVIN.flagra', 'CHAMADO'].map(k => [k, listaEm(k, 'ed')])]) {
+  for (const [k, lista] of [...DE_TODOS(ENTRE).filter(([k]) => !so_dos_outros.test(k) && !k.includes('+')), ...['BILHETE.traz', 'BILHETE.entrega', 'CAFE.agradece', 'LUMA.mordida', 'KEVIN.flagra', 'CHAMADO', 'NOVIDADE.traz', 'NOVIDADE.baixa'].map(k => [k, listaEm(k, 'ed')])]) {
     const l = naLingua('picolla', lista);
     assert.notEqual(l, lista, `falta ${k} em italiano`);
     l.forEach(f => dela(f, k));
+  }
+});
+
+test('só avisa de versão mais nova que a instalada', () => {
+  for (const [publicada, instalada, espera] of [
+    ['v0.2.0', '0.1.0', '0.2.0'], ['v0.1.1', '0.1.0', '0.1.1'], ['v1.0.0', '0.9.9', '1.0.0'],
+    ['v0.10.0', '0.9.0', '0.10.0'], // como texto, 0.10 viria antes de 0.9
+    ['v0.1.0', '0.1.0', null], ['v0.1.9', '0.2.0', null],
+    [undefined, '0.1.0', null], ['', '0.1.0', null], ['v0.2.0-beta', '0.1.0', null], ['<b>9.9.9</b>', '0.1.0', null],
+  ]) assert.equal(versaoNova(publicada, instalada), espera, `${publicada} com ${instalada}`);
+});
+
+test('o aviso de versão nova diz qual é, em todas as línguas', () => {
+  for (const lingua of LINGUAS) {
+    const { texto, titulo, botoes } = avisoDaVersao(lingua, '0.2.0');
+    assert.match(texto, /0\.2\.0/); assert.ok(titulo);
+    assert.deepEqual(botoes.map(([, rotina]) => rotina), ['baixar', 'depois']);
   }
 });
 

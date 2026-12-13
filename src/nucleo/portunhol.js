@@ -51,5 +51,7 @@ export const PORTUNHOL = new Map([
   [F.CUIDA.resposta, ['¡Comí dos veces, hermana!', 'Sí, hermana. Casi. (olha pro lado)']],
   [F.MACARRONADA.come, ['¡Ñac ñac! ¡Qué rico, hermana!', '¿Hay más, hermana? ¿Y un huesito?']],
   [F.ACODE.resposta, ['¡Estoy bien, hermana!', '¡De nuevo! Digo... ¡ay, ay!']],
+  [F.NOVIDADE.traz, ['¡Extra! ¡Extra! ¡Salió versión nueva!', '¡Llegó cosa nueva para nosotros!']],
+  [F.NOVIDADE.baixa, ['¡Viva! ¡La espero allá!', '¡Qué alegría! ¿Y viene con merienda?']],
   [F.CHAMADO, ['¡Reunión de familia!', '¡Llegué! ¿Qué pasó?', '¿Quién llamó?']],
 ]);

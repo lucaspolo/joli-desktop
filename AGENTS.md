@@ -1,6 +1,6 @@
 # Joli Desktop
 
-Os porquinhos da Joli Farm (`../joli-farm`) na área de trabalho, no estilo do Desktop Goose. Uma janela transparente do tamanho da tela mostra quem está de visita; o clique fora deles passa para a janela de baixo. Roda no Ubuntu (GNOME com Wayland, pelo XWayland) e está escrito para o Windows, onde **ainda não foi testado**. O que dá para fazer com eles está no `README.md`.
+Os porquinhos da Joli Farm (`../joli-farm`) na área de trabalho, no estilo do Desktop Goose. Uma janela transparente do tamanho da tela mostra quem está de visita; o clique fora deles passa para a janela de baixo. Roda no Ubuntu (GNOME com Wayland, pelo XWayland) e no Windows, onde o CI só confere que ele instala, abre e alguém entra: **o mouse ainda não foi testado lá**. O que dá para fazer com eles está no `README.md`.
 
 Glossário: **ator** é quem anda pela tela; **comportamento** é o que um ator faz agora (um gerador); **cena** é um comportamento de dois; **folha** é o que fica na tela e se arrasta (bilhete, aplicativo de mentira, foto); **palco** é o chão que cobre a tela, medido em ladrilhos da fazenda (140 pixels); **área** é um retângulo da janela em que o clique pega.
 
@@ -70,6 +70,7 @@ O CI (`.github/workflows/ci.yml`) roda `npm run check` no Ubuntu e no Windows em
 
 - ⚠️ O assunto do commit vira a linha das notas do release. Fora do formato Conventional Commits, ele não conta para a versão nem aparece nelas.
 - ⚠️ A versão é a tag. O `0.0.0` do `package.json` é de propósito: mudá-lo não faz nada, porque o CI passa a versão por cima.
+- O app instalado compara a própria versão com a do último release ao abrir (`procurarVersao` em `main.js`) e entrega a novidade ao primeiro que ficar à toa. Do código (`npm start`) ele não pergunta: a versão ali é 0.0.0, e tudo pareceria novidade. Para ver o aviso, gere um pacote com `npm run instalador -- -c.extraMetadata.version=0.0.1`.
 - A regra está em `cliff.toml`. Para ver o que sairia: `mise exec -- scripts/proxima-versao.sh`.
 
 ## Armadilhas
@@ -88,6 +89,7 @@ O CI (`.github/workflows/ci.yml`) roda `npm run check` no Ubuntu e no Windows em
 - ⚠️ A curva de cor (`cor.js`) é aplicada na cor do cubinho, antes da luz. Depois da luz, ela transforma a diferença entre faces vizinhas em pontilhado.
 
 - ⚠️ `--ozone-platform=x11` só vale na linha de comando: `app.commandLine.appendSwitch` em `main.js` chega tarde, e o app abre pelo Wayland. Quem põe é o `npm start`, o atalho do `.deb` (`executableArgs`) ou o próprio app, que se reabre com ela.
+- ⚠️ `enable-unsafe-swiftshader` (em `main.js`) é o que faz o app aparecer em máquina sem placa de vídeo, como a do CI no Ubuntu. Sem ela o WebGL é negado e a tela fica vazia, sem erro para a pessoa.
 - ⚠️ `productName` fica só em `electron-builder.yml`. No `package.json`, ele muda a pasta de dados do app, e todo mundo perde o `voce.json`.
 - ⚠️ Arquivo novo que a página carrega de `node_modules` precisa caber em `files` de `electron-builder.yml`. No `npm start` funciona sem isso, e no app instalado dá tela vazia.
 

@@ -83,6 +83,16 @@ export const FAIXAS = ['MILTON NA ÁREA!', 'BEBA ÁGUA. CÂMBIO!', 'JOLI MARKET:
 // Os de quem é chamado de mamãe ou de papai (mamae-papai.js). Os botões são a resposta da pessoa, em português.
 export const DO_FAVORITO = { tipo: 'aviso', titulo: 'Pesquisa rápida', texto: 'Mamãe, quem é\no seu filho favorito?', botoes: [['Você, claro!', 'carinho'], ['Amo todos igual', 'truque']] };
 export const DO_FAVORITO_PORTUNHOL = { tipo: 'aviso', titulo: 'Encuesta rapidita', texto: 'Mami, ¿quién es\nsu hija favorita?', botoes: [['Você, claro!', 'carinho'], ['Amo todos igual', 'truque']] };
+const DA_VERSAO = {
+  portugues: { titulo: 'Novidade na fazenda', texto: 'Saiu a versão {}!\nQuer baixar?' },
+  portunhol: { titulo: 'Novedad en la granja', texto: '¡Salió la versión {}!\n¿Quiere bajarla?' },
+  italiano: { titulo: 'Novidade, bambini!', texto: 'Saiu a versão {}!\nVuoi baixar?' },
+};
+/** o aviso de versão nova, na língua de quem traz; os botões são a fala da pessoa, em português */
+export function avisoDaVersao(lingua, versao) {
+  const { titulo, texto } = DA_VERSAO[lingua];
+  return { tipo: 'aviso', titulo, texto: texto.replace('{}', versao), botoes: [['Baixar', 'baixar'], ['Agora não', 'depois']] };
+}
 export const DO_FAVORITO_ITALIANO = { tipo: 'aviso', titulo: 'Só una perguntinha', texto: 'Mamma, quem é\na sua filha favorita?', botoes: [['Você, claro!', 'carinho'], ['Amo todos igual', 'truque']] };
 export const DA_MESADA = { tipo: 'aviso', titulo: 'Pedido de mesada', texto: 'Papai, quero um aumento.\nMotivo: motivos.', botoes: [['Aprovado!', 'carinho'], ['Vamos ver...', 'truque']] };
 export const DA_MESADA_PORTUNHOL = { tipo: 'aviso', titulo: 'Pedido de mesada', texto: 'Papi, quiero un aumento.\nEn biscoitos, por favor.', botoes: [['Aprovado!', 'carinho'], ['Vamos ver...', 'truque']] };

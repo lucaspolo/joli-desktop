@@ -1,7 +1,8 @@
-import { app, BrowserWindow, Menu, Tray, ipcMain, nativeImage, screen } from 'electron';
+import { app, BrowserWindow, Menu, Tray, ipcMain, nativeImage, net, screen, shell } from 'electron';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FAMILIA } from '../nucleo/familia.js';
+import { versaoNova } from '../nucleo/versao.js';
 import { NOME_MAX, arrumarVoce } from '../nucleo/voce.js';
 import { abrirEntrada } from './entrada-x11.js';
 
@@ -11,7 +12,7 @@ const aqui = arquivo => join(import.meta.dirname, arquivo);
 const pedidos = process.argv.slice(1).filter(a => a in FAMILIA);
 const podem = new Set(pedidos.length ? pedidos : Object.keys(FAMILIA));
 let quantos = 1, escondido = false, voce = arrumarVoce();
-let janela, bandeja, janelinha;
+let janela, bandeja, janelinha, novidade = null;
 
 // Sem placa de vídeo que sirva (máquina virtual, CI), o Chromium nega o WebGL e a tela fica vazia. Com isto ele desenha pelo
 // processador. O "unsafe" é para quem abre página dos outros; esta só abre a daqui.
@@ -49,8 +50,9 @@ function abrir() {
   janela.loadFile(aqui('../tela/index.html'));
 
   for (const mudou of ['display-metrics-changed', 'display-added', 'display-removed']) screen.on(mudou, () => janela.setBounds(area()));
-  ipcMain.on('pronta', () => { avisarVoce(); avisarFamilia(); janela.showInactive(); seguirMouse(); });
+  ipcMain.on('pronta', () => { avisarVoce(); avisarFamilia(); janela.showInactive(); seguirMouse(); procurarVersao(); });
   ipcMain.on('pegar-mouse', (_, sim) => { if (!LINUX) janela.setIgnoreMouseEvents(!sim); });
+  ipcMain.on('baixar', baixar);
   ipcMain.on('nome', (_, nome) => { janelinha?.close(); chamarDe({ tipo: 'nome', nome }); });
 
   bandeja = new Tray(nativeImage.createFromPath(aqui('icone.png')).resize({ width: LINUX ? 22 : 16 }));
@@ -87,6 +89,21 @@ function perguntarNome() {
   janelinha.once('ready-to-show', () => janelinha.show());
   janelinha.on('closed', () => { janelinha = null; montarMenu(); });
   janelinha.loadFile(aqui('../tela/nome.html'), { query: { nome: voce.nome, max: String(NOME_MAX) } });
+}
+
+// ----- a versão nova (nucleo/versao.js): uma pergunta ao GitHub cada vez que o app instalado abre. Do código, a versão é
+// 0.0.0 (a de verdade é a tag), e tudo pareceria novidade
+const ULTIMA = 'lucaspolo/joli-desktop/releases/latest';
+const baixar = () => shell.openExternal(`https://github.com/${ULTIMA}`);
+async function procurarVersao() {
+  if (!app.isPackaged) return;
+  try {
+    const r = await net.fetch(`https://api.github.com/repos/${ULTIMA}`, { signal: AbortSignal.timeout(15_000) });
+    if (r.ok) novidade = versaoNova((await r.json()).tag_name, app.getVersion());
+  } catch { /* sem internet: fica para a próxima vez */ }
+  if (!novidade || janela.isDestroyed()) return;
+  janela.webContents.send('novidade', novidade);
+  montarMenu();
 }
 
 // No Windows é por aqui que a página sabe que o mouse chegou num porquinho e pede para pegar o clique.
@@ -131,6 +148,7 @@ function montarMenu() {
   // ao sair com a janelinha do nome aberta, ela fecha depois da bandeja
   if (bandeja.isDestroyed()) return;
   bandeja.setContextMenu(Menu.buildFromTemplate([
+    ...(novidade ? [{ label: `Baixar a versão ${novidade}`, click: baixar }, { type: 'separator' }] : []),
     ...Object.entries(FAMILIA).map(([quem, { nome }]) => ({
       label: nome, type: 'checkbox', checked: podem.has(quem),
       click: ({ checked }) => { if (checked) podem.add(quem); else podem.delete(quem); mudarFamilia(); },

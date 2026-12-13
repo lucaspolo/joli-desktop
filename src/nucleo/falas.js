@@ -175,6 +175,11 @@ export const RECADO = {
   fechou: ['Ei! Eu não tinha salvado!', 'Nossa, nem leu!', 'Tá bom... depois eu escrevo outro.'],
   luma: { traz: ['¡Guau! ¡Encontré el teclado!'], pronto: ['¡Listo! Soy una escritora.'], fechou: ['¿Cómo? ¡Era mi obra-prima!'] },
 };
+/** saiu versão nova do app: `baixa` é quando a pessoa aceita */
+export const NOVIDADE = {
+  traz: ['Extra! Extra! Saiu versão nova!', 'Chegou coisa nova pra gente!'],
+  baixa: ['Oba! Te espero lá!', 'Eba! Será que vem lanche junto?'],
+};
 /** quando o mouse passa por cima e fica */
 export const REPAROU = {
   kevin: ['Psiu! Finge que não me viu!', 'Fala baixo, que o Ed tá perto!'],

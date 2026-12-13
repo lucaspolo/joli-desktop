@@ -70,6 +70,9 @@ const M = {
   folha: () => folhas.achar(f => f.falta > 15),
   torta: () => folhas.achar(f => f.falta > 15 && Math.abs(f.giro) > 1),
   /** o botão de um aviso manda o dono dele, se ainda estiver por aqui */
+  /** a versão nova que ninguém anunciou ainda, ou null */
+  novidade: null,
+  baixar: () => ponte.baixar(),
   pedir(quem, rotina) { const p = atores.get(quem); if (p && p !== pegada?.p) { papel.calar(p); mandar(p, rotina); } },
   fechou(quem) { const p = atores.get(quem); if (p && (A_TOA.has(p.mente.fazendo) || p.mente.fazendo === 'recado')) { papel.calar(p); mandar(p, 'reclamar'); } },
   tirar(p) { papel.calar(p); p.sair(); atores.delete(p.quem); turnos.saiu(p.quem); },
@@ -92,6 +95,7 @@ const mandar = (p, nome, ...resto) => M.fazer(p, nome, faz[nome](p, ...resto));
 function decidir(p) {
   if (turnos.podeIr(p.quem)) { mandar(p, 'partir'); return; }
   if (batizar) { batizar = false; mandar(p, 'batizado'); return; }
+  if (M.novidade) { const versao = M.novidade; M.novidade = null; mandar(p, 'novidade', versao); return; }
   const q = M.companhia(p), cenas = q && cenasDe(p.quem, q.quem);
   if (cenas && !M.temFotografo(p, q)) delete cenas.foto;
   const gostos = gostosDe(p.quem, new Date().getHours(), cenas);
@@ -120,6 +124,7 @@ ponte.receber('voce', voce => {
   const p = batizar && M.qualquer();
   if (p) { batizar = false; mandar(p, 'batizado'); }
 });
+ponte.receber('novidade', versao => { M.novidade = versao; });
 ponte.receber('mouse', ({ x, y }) => Object.assign(M.mouse, { x, y, quando: performance.now() }));
 ponte.receber('nanar', () => { for (const p of atores.values()) mandar(p, 'nanar'); });
 ponte.receber('chamar', () => {

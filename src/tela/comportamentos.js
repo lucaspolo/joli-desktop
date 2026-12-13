@@ -7,7 +7,8 @@ import { ate, esperar, rnd, sorteia, sorteiaPeso } from '../nucleo/roteiro.js';
 import * as E from '../nucleo/entre-eles.js';
 import { maisNovo } from '../nucleo/familia.js';
 import * as F from '../nucleo/falas.js';
-import { FAIXAS, RECADOS } from '../nucleo/recados.js';
+import { linguaDe } from '../nucleo/linguas.js';
+import { FAIXAS, RECADOS, avisoDaVersao } from '../nucleo/recados.js';
 import { BATISMO } from '../nucleo/voce.js';
 import { RITMO, coisa, vCaixote, vFumaca, vMacarrao, vMelanciona, vPrato, vTerrinha } from './atores.js';
 import { criarADois } from './a-dois.js';
@@ -94,6 +95,20 @@ export function criarComportamentos(M) {
       }
     } finally { p.pose = null; p.ritmo = RITMO.anda; f?.caber(); }
     return { f, lado };
+  }
+  /** busca o aplicativo que `criar` devolve e digita nele; devolve false se a pessoa o fechou antes do fim */
+  function* escrever(p, falas, criar) {
+    const { f, lado } = yield* puxar(p, falas, criar);
+    f.girar(rnd(1.5, 4) * (Math.random() < 0.5 ? -1 : 1));
+    f.app.comecar();
+    p.angAlvo = lado * 0.8;
+    try {
+      if (p.trabalhar) p.trabalhar(Infinity, null); else p.pose = 'farejando';
+      yield* ate(() => !f.aberta || f.app.pronto);
+    } finally { p.pose = null; p.parar(); }
+    if (!f.aberta) return false;
+    p.olharFrente(); p.pulo = 0.45;
+    return true;
   }
   /** para ao lado da folha; devolve false se ela sumiu no caminho */
   function* irAte(p, f, corre) {
@@ -244,18 +259,25 @@ export function criarComportamentos(M) {
   /** traz um aplicativo de mentira e escreve nele na frente da pessoa */
   *recado(p) {
     const falas = F.RECADO[p.quem] || F.RECADO, { quem } = p;
-    const { f, lado } = yield* puxar(p, falas.traz, () => folhas.criarApp(M.boca.escolher(quem, RECADOS[quem]), quem, rotina => M.pedir(quem, rotina)));
-    f.aoFechar = () => M.fechou(quem);
-    f.girar(rnd(1.5, 4) * (Math.random() < 0.5 ? -1 : 1));
-    f.app.comecar();
-    p.angAlvo = lado * 0.8;
+    if (yield* escrever(p, falas.traz, () => {
+      const f = folhas.criarApp(M.boca.escolher(quem, RECADOS[quem]), quem, rotina => M.pedir(quem, rotina));
+      f.aoFechar = () => M.fechou(quem);
+      return f;
+    })) yield* dizer(p, falas.pronto);
+  },
+  /** a versão nova do app; fechar no × vale por "agora não" */
+  *novidade(p, versao) {
+    let avisou = false;
     try {
-      if (p.trabalhar) p.trabalhar(Infinity, null); else p.pose = 'farejando';
-      yield* ate(() => !f.aberta || f.app.pronto);
-    } finally { p.pose = null; p.parar(); }
-    if (!f.aberta) return;
-    p.olharFrente(); p.pulo = 0.45;
-    yield* dizer(p, falas.pronto);
+      yield* escrever(p, F.NOVIDADE.traz, () => {
+        avisou = true;
+        return folhas.criarApp(avisoDaVersao(linguaDe(p.quem), versao), p.quem, rotina => { if (rotina === 'baixar') { M.baixar(); M.pedir(p.quem, 'baixou'); } });
+      });
+    } finally { if (!avisou) M.novidade = versao; } // largou antes de o papel aparecer: fica para o próximo
+  },
+  *baixou(p) {
+    p.olharFrente(); p.pulo = 0.45; papel.coracao(p);
+    yield* dizer(p, F.NOVIDADE.baixa);
   },
   *perseguirMouse(p) {
     const falas = F.MOUSE[p.quem] || F.MOUSE;

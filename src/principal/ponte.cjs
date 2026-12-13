@@ -8,10 +8,12 @@ contextBridge.exposeInMainWorld('ponte', {
   /** (Windows) se a janela recebe o mouse agora, ou se ele passa direto para o que está embaixo */
   pegarMouse: sim => ipcRenderer.send('pegar-mouse', sim),
   receber: (canal, f) => {
-    if (!['familia', 'voce', 'mouse', 'chamar', 'nanar', 'escondida'].includes(canal)) throw new Error(`canal desconhecido: ${canal}`);
+    if (!['familia', 'voce', 'novidade', 'mouse', 'chamar', 'nanar', 'escondida'].includes(canal)) throw new Error(`canal desconhecido: ${canal}`);
     ipcRenderer.on(canal, (_, dados) => f(dados));
   },
   pronta: () => ipcRenderer.send('pronta'),
+  /** abre no navegador a página da versão nova */
+  baixar: () => ipcRenderer.send('baixar'),
   /** (a janelinha do nome) como a pessoa quer ser chamada */
   nome: nome => ipcRenderer.send('nome', nome),
 });

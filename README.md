@@ -1,6 +1,6 @@
 # Joli Desktop
 
-Os porquinhos da [Joli Farm](https://github.com/lucaspolo/joli-farm) soltos na área de trabalho, no estilo do Desktop Goose: andam por cima das janelas, brincam entre eles, tiram foto, se sujam de lama e escrevem recados em aplicativos de mentira.
+Os porquinhos da Joli Farm soltos na área de trabalho, no estilo do Desktop Goose: andam por cima das janelas, brincam entre eles, tiram foto, se sujam de lama e escrevem recados em aplicativos de mentira.
 
 ## Instalar
 
@@ -9,7 +9,7 @@ Os instaladores estão em [Releases](https://github.com/lucaspolo/joli-desktop/r
 - **Ubuntu:** baixe o `.deb`, rode `sudo apt install ./joli-desktop_*_amd64.deb` na pasta em que ele está e abra **Joli Desktop** no menu de aplicativos. Para tirar, `sudo apt remove joli-desktop`.
 - **Windows:** baixe e abra o `.exe`. Ele não é assinado, e o SmartScreen avisa: escolha **Mais informações** e **Executar assim mesmo**. Instala só na sua conta, sem pedir senha de administrador.
 
-Versão nova não chega sozinha: instale por cima, do mesmo jeito.
+Cada vez que abre, o app pergunta ao GitHub se saiu versão nova. Se saiu, um deles traz um aviso com o botão **Baixar**, que abre a página do release, e o item **Baixar a versão…** aparece no ícone da bandeja. Instale por cima, do mesmo jeito. É a única coisa que o app busca na internet.
 
 ## Rodar a partir do código
 
@@ -90,7 +90,8 @@ Para ver um comportamento sem esperar o sorteio, abra com `npm start -- --remote
   sudo chown root node_modules/electron/dist/chrome-sandbox
   sudo chmod 4755 node_modules/electron/dist/chrome-sandbox
   ```
-- **Windows:** o código já prevê, mas ainda não foi testado num Windows de verdade.
+- **Windows:** o CI instala, abre e confere que alguém entra na tela, mas o mouse (clicar, arrastar, deixar passar para a janela de baixo) ainda não foi testado por uma pessoa.
+- **Sem placa de vídeo:** numa máquina virtual, por exemplo, quem desenha é o processador, e o app pesa mais.
 - Só o monitor principal.
 
 ## Desenvolvimento

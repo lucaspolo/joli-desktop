@@ -46,5 +46,7 @@ export const ITALIANO = new Map([
   [F.CAFE.agradece, ['Grazie, {n}! Ma já almoçou?', 'Ah, un espresso! Che perfume!']],
   [F.LUMA.mordida, ['Ai! Bambina! Isso non se come!', 'Ma Luma! Io te dou biscoito!']],
   [F.KEVIN.flagra, ['Kevin, esse lençol io acabei de passar!', 'Ma che fantasma magrinho. Já comeu?']],
+  [F.NOVIDADE.traz, ['Mamma mia, saiu versão nova!', 'Ecco! Novidade fresquinha, saiu do forno agora!']],
+  [F.NOVIDADE.baixa, ['Bravissimo! Te espero lá!', 'Che bom! Enquanto baixa, come alguma coisa.']],
   [F.CHAMADO, ['Todos na mesa!', 'Cheguei! Quem falta? Un, due, tre...']],
 ]);
