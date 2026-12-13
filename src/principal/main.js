@@ -13,7 +13,14 @@ const podem = new Set(pedidos.length ? pedidos : Object.keys(FAMILIA));
 let quantos = 1, escondido = false, voce = arrumarVoce();
 let janela, bandeja, janelinha;
 
-if (!app.requestSingleInstanceLock()) {
+// No Wayland um app não escolhe onde a janela fica nem fica por cima das outras; pelo XWayland, sim. Isso se decide antes
+// de este arquivo rodar, e por isso vem de fora: do `npm start` ou do atalho instalado. Aberto de outro jeito (o
+// `joli-desktop` do terminal), ele se abre de novo.
+const PELO_X11 = '--ozone-platform=x11';
+if (LINUX && !process.argv.includes(PELO_X11)) {
+  app.relaunch({ args: [...process.argv.slice(1), PELO_X11] });
+  app.exit();
+} else if (!app.requestSingleInstanceLock()) {
   console.log('Os porquinhos já estão na tela.');
   app.quit();
 } else {

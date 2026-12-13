@@ -12,6 +12,7 @@ Glossário: **ator** é quem anda pela tela; **comportamento** é o que um ator 
 | Janela | Electron 45, sem build: a página carrega os módulos de `src/` direto |
 | 3D | three.js 0.187, com a luz da r128 copiada da Joli Farm |
 | Testes | `node --test`, só o que não precisa de tela |
+| Instaladores | electron-builder: `.deb` e NSIS |
 
 ## Estrutura
 
@@ -23,6 +24,7 @@ src/tela/        a página: tela.js (o laço e o mouse), palco.js, atores.js, co
                  lama.js (poça, gotas e sujeira), modelo-picoca.js, modelo-kevin.js; nome.html é a janelinha do nome
 src/joli-farm/   cópias da Joli Farm, sem mudança
 tests/           node --test
+instalador/      o ícone dos instaladores; o resto da receita está em electron-builder.yml
 ```
 
 ## Como um comportamento funciona
@@ -50,6 +52,7 @@ tests/           node --test
 npm start                                  # abre; `npm start -- ed hud` limita quem vem
 npm run check                              # lint e testes
 npm start -- --remote-debugging-port=9333  # com o console: joli.mandar('ed', 'horta')
+npm run instalador                         # em dist/, o instalador do sistema em que roda
 ```
 
 O `npm run check` não abre a tela. Mudou desenho, mouse ou cena, abra o app e veja.
@@ -68,6 +71,10 @@ O `npm run check` não abre a tela. Mudou desenho, mouse ou cena, abra o app e v
 - ⚠️ A lama troca o material das peças do ator (`sujar`), e só de quem usa `MAT`. Peça nova com material próprio nunca suja.
 - ⚠️ A curva de cor escurece e satura: cor copiada da fazenda sai mais forte aqui. Os rosas do Kevin são mais claros que os da v1 por isso.
 - ⚠️ A curva de cor (`cor.js`) é aplicada na cor do cubinho, antes da luz. Depois da luz, ela transforma a diferença entre faces vizinhas em pontilhado.
+
+- ⚠️ `--ozone-platform=x11` só vale na linha de comando: `app.commandLine.appendSwitch` em `main.js` chega tarde, e o app abre pelo Wayland. Quem põe é o `npm start`, o atalho do `.deb` (`executableArgs`) ou o próprio app, que se reabre com ela.
+- ⚠️ `productName` fica só em `electron-builder.yml`. No `package.json`, ele muda a pasta de dados do app, e todo mundo perde o `voce.json`.
+- ⚠️ Arquivo novo que a página carrega de `node_modules` precisa caber em `files` de `electron-builder.yml`. No `npm start` funciona sem isso, e no app instalado dá tela vazia.
 
 ## Pontos que não devem ser simplificados sem entender o porquê
 

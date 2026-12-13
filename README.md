@@ -2,7 +2,16 @@
 
 Os porquinhos da [Joli Farm](https://github.com/lucaspolo/joli-farm) soltos na área de trabalho, no estilo do Desktop Goose: andam por cima das janelas, brincam entre eles, tiram foto, se sujam de lama e escrevem recados em aplicativos de mentira.
 
-## Rodar
+## Instalar
+
+Os instaladores estão em [Releases](https://github.com/lucaspolo/joli-desktop/releases/latest):
+
+- **Ubuntu:** baixe o `.deb`, rode `sudo apt install ./joli-desktop_*_amd64.deb` na pasta em que ele está e abra **Joli Desktop** no menu de aplicativos. Para tirar, `sudo apt remove joli-desktop`.
+- **Windows:** baixe e abra o `.exe`. Ele não é assinado, e o SmartScreen avisa: escolha **Mais informações** e **Executar assim mesmo**. Instala só na sua conta, sem pedir senha de administrador.
+
+Versão nova não chega sozinha: instale por cima, do mesmo jeito.
+
+## Rodar a partir do código
 
 ```sh
 mise install && npm ci
@@ -75,7 +84,7 @@ Para ver um comportamento sem esperar o sorteio, abra com `npm start -- --remote
 ## Limitações
 
 - **Ubuntu com Wayland:** o app roda pelo XWayland, porque no Wayland uma janela não escolhe onde fica. Por isso ele só sabe onde está o mouse quando o mouse passa por um porquinho ou por uma janela X11, e eles correm menos atrás dele.
-- **Sandbox no Ubuntu:** o sistema bloqueia o sandbox do Electron instalado pelo npm, e o `npm start` abre sem ele. A página só carrega arquivos daqui. Para ligar o sandbox (refaça depois de cada `npm ci`):
+- **Sandbox no Ubuntu:** vale só para o `npm start`; o `.deb` instala com o sandbox ligado. O sistema bloqueia o sandbox do Electron instalado pelo npm, e o `npm start` abre sem ele. A página só carrega arquivos daqui. Para ligar o sandbox (refaça depois de cada `npm ci`):
 
   ```sh
   sudo chown root node_modules/electron/dist/chrome-sandbox
@@ -87,7 +96,8 @@ Para ver um comportamento sem esperar o sorteio, abra com `npm start -- --remote
 ## Desenvolvimento
 
 ```sh
-npm run check    # lint e testes
+npm run check         # lint e testes
+npm run instalador    # em dist/, o .deb no Linux ou o .exe no Windows
 ```
 
 `src/joli-farm/` é cópia sem mudança de arquivos da Joli Farm (os modelos, a luz e a classe `Porco`). Mudou um desenho lá, copie de novo em vez de editar aqui. O que a Joli Farm ainda não tem é daqui: o modelo da Picoça, com o dobro da resolução, e o da Picolla, que é o mesmo com outra cor de pelo (`src/tela/modelo-picoca.js`), o traje de fotógrafo do Hud (`src/tela/traje-fotografo.js`), o Dani, com as cores e o tamanho da primeira fazenda (`PORCOS`, em `src/tela/atores.js`), e o Kevin (`src/tela/modelo-kevin.js`).

@@ -1,0 +1,36 @@
+# Os instaladores: `npm run instalador` gera em dist/ o do sistema em que roda (.deb no Linux, .exe no Windows).
+appId: io.github.lucaspolo.joli-desktop
+productName: Joli Desktop
+directories:
+  buildResources: instalador
+  output: dist
+icon: instalador/icone.png
+# das dependências, só o que a página carrega: o three inteiro tem 24 MB, e a fonte, dezenas de arquivos
+files:
+  - src/**/*
+  - "!node_modules/three/{src,examples}/**"
+  - "!node_modules/three/build/!(three.module.js|three.core.js)"
+  - "!node_modules/@fontsource/rubik/*.css"
+  - "!node_modules/@fontsource/rubik/files/!(rubik-latin-500-normal.woff2|rubik-latin-700-normal.woff2)"
+electronLanguages: [pt-BR, en-US]
+
+linux:
+  target: [{ target: deb, arch: x64 }]
+  executableName: joli-desktop
+  category: Game
+  synopsis: Os porquinhos da Joli Farm na área de trabalho
+  maintainer: Lucas Polo <lucaspolo@users.noreply.github.com>
+  # sem isto ele abre pelo Wayland, onde uma janela não escolhe o lugar dela; main.js tem a rede de segurança
+  executableArgs: [--ozone-platform=x11]
+deb:
+  artifactName: joli-desktop_${version}_amd64.deb
+
+win:
+  target: [{ target: nsis, arch: x64 }]
+nsis:
+  artifactName: joli-desktop-${version}-instalador.exe
+  # um clique, só para a conta de quem instala: não pede senha de administrador
+  oneClick: true
+  perMachine: false
+  installerLanguages: [pt_BR]
+  language: 1046
