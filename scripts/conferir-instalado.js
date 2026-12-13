@@ -45,6 +45,7 @@ try {
   console.log(`Abriu, e entrou: ${quem}.`);
 } catch (e) {
   console.error(`Não passou: ${e.message}`);
+  for (const erro of new Set(erros)) console.error(`[tela] ${erro}`);
   process.exitCode = 1;
 }
 // pela porta, porque o processo que abrimos pode já ter dado lugar a outro

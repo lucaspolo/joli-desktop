@@ -13,6 +13,10 @@ const podem = new Set(pedidos.length ? pedidos : Object.keys(FAMILIA));
 let quantos = 1, escondido = false, voce = arrumarVoce();
 let janela, bandeja, janelinha;
 
+// Sem placa de vídeo que sirva (máquina virtual, CI), o Chromium nega o WebGL e a tela fica vazia. Com isto ele desenha pelo
+// processador. O "unsafe" é para quem abre página dos outros; esta só abre a daqui.
+app.commandLine.appendSwitch('enable-unsafe-swiftshader');
+
 // No Wayland um app não escolhe onde a janela fica nem fica por cima das outras; pelo XWayland, sim. Isso se decide antes
 // de este arquivo rodar, e por isso vem de fora: do `npm start` ou do atalho instalado. Aberto de outro jeito (o
 // `joli-desktop` do terminal), ele se abre de novo.
