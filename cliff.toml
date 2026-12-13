@@ -11,8 +11,8 @@ body = """
 {% endfor %}
 ## Instalar
 
-- **Ubuntu:** baixe o `.deb` e rode `sudo apt install ./joli-desktop_{{ version | trim_start_matches(pat="v") }}_amd64.deb`.
-- **Windows:** baixe e abra o `.exe`. Ele não é assinado, e o SmartScreen avisa: **Mais informações** e **Executar assim mesmo**.
+- **Ubuntu:** baixe o `.deb` aqui embaixo, em **Assets**, e rode `sudo apt install ~/Downloads/joli-desktop_{{ version | trim_start_matches(pat="v") }}_amd64.deb` (troque a pasta, se ele foi para outra).
+- **Windows:** baixe o `.exe` em **Assets** e abra. Ele não é assinado, e o SmartScreen avisa: **Mais informações** e **Executar assim mesmo**.
 """
 trim = true
 

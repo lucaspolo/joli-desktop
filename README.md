@@ -6,10 +6,10 @@ Os porquinhos da Joli Farm soltos na área de trabalho, no estilo do Desktop Goo
 
 Os instaladores estão em [Releases](https://github.com/lucaspolo/joli-desktop/releases/latest):
 
-- **Ubuntu:** baixe o `.deb`, rode `sudo apt install ./joli-desktop_*_amd64.deb` na pasta em que ele está e abra **Joli Desktop** no menu de aplicativos. Para tirar, `sudo apt remove joli-desktop`.
+- **Ubuntu:** baixe o `.deb`, rode `sudo apt install ~/Downloads/joli-desktop_*_amd64.deb` (troque a pasta, se ele foi para outra) e abra **Joli Desktop** no menu de aplicativos. Para tirar, `sudo apt remove joli-desktop`.
 - **Windows:** baixe e abra o `.exe`. Ele não é assinado, e o SmartScreen avisa: escolha **Mais informações** e **Executar assim mesmo**. Instala só na sua conta, sem pedir senha de administrador.
 
-Cada vez que abre, o app pergunta ao GitHub se saiu versão nova. Se saiu, um deles traz um aviso com o botão **Baixar**, que abre a página do release, e o item **Baixar a versão…** aparece no ícone da bandeja. Instale por cima, do mesmo jeito. É a única coisa que o app busca na internet.
+Cada vez que abre, o app pergunta ao GitHub se saiu versão nova. Se saiu, um deles traz um aviso com o botão **Baixar**, que abre a página do release, e o item **Baixar a versão…** aparece no ícone da bandeja, que também diz qual é a instalada. Baixar e instalar é com você: instale por cima, do mesmo jeito, e abra o app de novo. É a única coisa que o app busca na internet.
 
 ## Rodar a partir do código
 
