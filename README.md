@@ -24,7 +24,7 @@ Os nomes são `ed`, `hud`, `milton`, `beto`, `pelucio`, `patrinho`, `maurinho`, 
 | Arrasta | Ele vai no colo, esperneando |
 | Solta em movimento | Ele sai voando, quica nas beiradas e derruba quem estiver no caminho |
 | Solta em cima de outro | Os dois se abraçam |
-| Botão direito | Um menu: a mania dele, brincar com um irmão (ou chamar um), escrever um recado, lanche, truque, nanar, tchau |
+| Botão direito | Um menu: a mania dele, brincar com um irmão (ou chamar um), rolar na lama, escrever um recado, lanche, truque, nanar, tchau |
 | Arrasta a bolinha da Luma e solta | Ela vai buscar |
 | Arrasta um bilhete, um aplicativo ou uma foto, ou clica no × | Muda de lugar, ou fecha (some sozinho em 90 a 150 s) |
 | Abre o ícone da bandeja | Escolhe quem pode vir e quantos por vez, chama todo mundo, manda nanar, esconde |
@@ -33,7 +33,7 @@ O clique fora deles passa para a janela de baixo.
 
 ## O que cada um faz
 
-Todos passeiam, pulam, dormem (mais de noite), rolam na lama, trazem bilhetes, correm atrás do mouse e abrem aplicativos de mentira (bloco de notas, terminal, conversa, planilha, desenho, planta, radar, site e aviso) para deixar um recado. Às vezes o ETzinho passa de disco voador e leva um. Além disso:
+Todos passeiam, pulam, dormem (mais de noite), rolam na lama (e respingam nos irmãos e no vidro da tela), trazem bilhetes, correm atrás do mouse e abrem aplicativos de mentira (bloco de notas, terminal, conversa, planilha, desenho, planta, radar, site e aviso) para deixar um recado. Às vezes o ETzinho passa de disco voador e leva um. Além disso:
 
 | Quem | Gosta de |
 |---|---|

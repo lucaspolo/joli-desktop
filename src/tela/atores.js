@@ -5,20 +5,23 @@ import { Vox, MAT, geo, malha, AO_SUAVE } from '../joli-farm/render/voxels.js';
 import { COR } from '../joli-farm/render/modelos.js';
 import { LUMA, vLumaTronco, vLumaPerna, vLumaCabeca, vLumaRabo } from '../joli-farm/render/bonecos.js';
 import { Porco, MODELOS, modeloDeMacacao } from '../joli-farm/jogo/personagens.js';
-import { realcar } from './cor.js';
+import { materialDeLama } from './lama.js';
 import { PICOCA, pecasDaPicoca } from './modelo-picoca.js';
 import { criarTraje } from './traje-fotografo.js';
 
 const S = 1 / 57, OP = { origin: [0.5, 0, 0.5], jitter: 0.015, ao: AO_SUAVE };
 const GRAVIDADE = 9;
 export const RITMO = { anda: 0.5, corre: 1.15 };
+// a lama em quem se sujou, em segundos: quanto dura, quanto leva secando e quanto leva para esfarelar, no fim
+const LAMA = { dura: 30, secando: 9, esfarela: 5 };
+const ATOLA = 0.075, DEITAR = 0.38;
+const limitar = v => Math.max(0, Math.min(1, v));
 // passadas por segundo, no máximo: acima disso as pernas viram um borrão, e correndo um pouco de deslize não aparece
 const CADENCIA_MAX = 4.5;
 /** quanto a fase das pernas anda por segundo para o pé não deslizar no chão; `perna` em ladrilhos, `giro` em radianos */
 const cadencia = (vel, perna, giro) => 2 * Math.PI * Math.min(CADENCIA_MAX, vel / (4 * perna * Math.sin(giro)));
 
 const MAT_SOMBRA = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.2, depthWrite: false });
-const MAT_LAMA = realcar(new THREE.MeshLambertMaterial({ vertexColors: true, color: 0xb98e68 }));
 const DISCO = new THREE.CircleGeometry(1, 28).rotateX(-Math.PI / 2);
 const MAT_PE = new THREE.MeshBasicMaterial({ color: 0x5a3a22, transparent: true, opacity: 0.65, depthWrite: false });
 export const PEGADA = { geometria: new THREE.CircleGeometry(0.045, 10).rotateX(-Math.PI / 2), material: MAT_PE };
@@ -41,9 +44,11 @@ const Ator = Base => class extends Base {
     this.sombra = new THREE.Mesh(DISCO, MAT_SOMBRA);
     this.sombra.scale.setScalar(raio * 0.8);
     palco.cena.add(this.raiz, this.sombra);
-    this.ritmo = RITMO.anda; this.pose = null; this.alt = 0; this.queda = 0; this.impulso = 0; this.lama = 0; this.relogio = Math.random() * 9;
+    this.ritmo = RITMO.anda; this.pose = null; this.alt = 0; this.queda = 0; this.impulso = 0; this.relogio = Math.random() * 9;
+    this.lama = 0; this.sujeira = 0; this.sujo = 0; this.naPoca = false; this.atola = 0;
+    this.deita = 0; this.rola = { meio: 0, amp: 0, fase: 0 }; this.mole = 0; this.molejo = 0;
   }
-  sair() { this.palco.cena.remove(this.raiz, this.sombra); }
+  sair() { this.palco.cena.remove(this.raiz, this.sombra); this.matLama?.dispose(); }
   mostrar(sim) { this.raiz.visible = this.sombra.visible = sim; }
   olharFrente() { this.angAlvo = 0; }
   virarPara(outro) { this.olhar(outro.pos.x, outro.pos.y); }
@@ -81,22 +86,45 @@ const Ator = Base => class extends Base {
     this.pos.set(pos.x - Math.sin(ang) * tras, pos.y - Math.cos(ang) * tras);
     this.alt = alto + alt + balanco; this.ang = this.angAlvo = ang;
   }
-  get deitado() { return this.pose === 'dormindo' || this.pose === 'rolando'; }
+  get deitado() { return this.pose === 'dormindo' || this.pose === 'rolando' || this.pose === 'barriga'; }
+  /** tremendo ou rolando no lugar: a 30 quadros por segundo aparece */
+  get ligeiro() { return this.pose === 'rolando' || this.pose === 'sacudindo' || Math.abs(this.molejo) > 0.05 || (this.deita > 0 && this.deita < 1); }
   /** a que altura do chão a cabeça está agora (o balão fica em cima dela) */
-  get alto() { return (this.deitado ? this.raio * 1.5 : this.altura) + this.alt; }
+  get alto() { return this.altura + (this.raio * 1.5 - this.altura) * this.deita + this.alt; }
   caixa() {
     return this.palco.caixa(this.pos.x, this.pos.y, this.deitado ? Math.max(this.raio, this.altura * 0.6) : this.raio, this.alto + 0.1);
   }
-  /** fica enlameado por `seg` segundos: a cor escurece e ele deixa pegadas */
-  sujar(seg) { this.lama = seg; this.g.traverse(o => { if (o.isMesh) o.material = MAT_LAMA; }); }
-  secar(dt) {
-    if (this.lama <= 0 || (this.lama -= dt) > 0) return;
-    this.g.traverse(o => { if (o.isMesh) o.material = MAT; });
+  /** fica enlameado: `quanto` do corpo a lama cobre (0 a 1). Molhado, ele pinga e deixa pegadas; depois seca e esfarela. */
+  sujar(quanto) {
+    if (this.lama <= 0) {
+      this.matLama ??= materialDeLama(this.cubo ?? S, this.altura / this.g.scale.y / (this.cubo ?? S));
+      this.g.traverse(o => { if (o.material === MAT) o.material = this.matLama; });
+    }
+    this.sujeira = Math.max(this.sujeira, quanto); this.lama = LAMA.dura;
   }
+  /** tira a lama até sobrar `quanto` */
+  limpar(quanto) { this.sujeira = Math.min(this.sujeira, quanto); }
+  get molhado() { return this.lama > LAMA.secando + LAMA.esfarela; }
+  get esfarelando() { return this.lama > 0 && this.lama < LAMA.esfarela; }
+  secar(dt) {
+    if (this.lama <= 0) return;
+    this.lama -= dt;
+    this.sujo += (this.sujeira * limitar(this.lama / LAMA.esfarela) - this.sujo) * Math.min(1, dt * 5);
+    const { sujo, seco } = this.matLama.lama;
+    sujo.value = this.sujo; seco.value = limitar(1 - (this.lama - LAMA.esfarela) / LAMA.secando);
+    if (this.lama > 0) return;
+    this.sujeira = this.sujo = 0;
+    this.g.traverse(o => { if (o.material === this.matLama) o.material = MAT; });
+  }
+  /** amassa o corpo, que volta balançando; `forca` de 0 a 1 */
+  amassar(forca) { this.mole = forca; this.molejo = 0; }
+  /** na poça, os pés afundam */
+  afundar(dt) { this.atola += ((this.naPoca && this.alt <= 0 ? ATOLA : 0) - this.atola) * Math.min(1, dt * 9); this.g.position.y -= this.atola; }
   /** o corpo inteiro se mexendo: rodando num truque, rindo das cócegas ou tonto depois de voar */
   gingar() {
     const { pose, relogio: t, g } = this;
     if (pose === 'girando') g.rotation.y = t * 13;
+    if (pose === 'sacudindo') g.rotation.y = this.ang + Math.sin(t * 36) * 0.42;
     if (pose === 'dancando') { g.rotation.y = this.ang + Math.sin(t * 4) * 0.45; g.position.y += Math.abs(Math.sin(t * 8)) * 0.05; }
     g.rotation.z = pose === 'dancando' ? Math.sin(t * 4) * 0.13 : pose === 'cocegas' ? Math.sin(t * 28) * 0.13 : pose === 'tonto' ? Math.sin(t * 5) * 0.16 : 0;
   }
@@ -132,9 +160,12 @@ export class Porquinho extends Ator(Porco) {
     if (this.estado === 'andando') this.fase += dt * (cadencia(this.vel * this.ritmo, 18 * S * this.g.scale.x, 0.7) - 11 * this.ritmo);
     this.update(dt, this.estado === 'trabalhando' ? 1 : this.ritmo);
     const t = this.relogio, { raiz, g } = this, esc = g.scale.x;
-    raiz.position.set(0, 0, 0); raiz.rotation.set(0, 0, 0);
-    const fechado = this.pose === 'dormindo';
+    raiz.position.set(0, 0, 0); raiz.rotation.set(0, 0, 0); this.corpo.rotation.z = 0;
+    const fechado = this.pose === 'dormindo' || this.pose === 'barriga';
     this.dormindo.visible = fechado; this.acordado.visible = !fechado;
+    this.afundar(dt);
+    // o corpo é mole: abaixa para pegar impulso e amassa quando cai
+    this.molejo += (-190 * (this.mole - (this.pose === 'agachado' ? 0.26 : 0)) - 13 * this.molejo) * dt; this.mole += this.molejo * dt;
     if (this.pose === 'sentado') {
       g.position.y -= 6 * S * esc;
       this.pE.rotation.x = this.pD.rotation.x = -1.35;
@@ -158,18 +189,45 @@ export class Porquinho extends Ator(Porco) {
       this.pE.rotation.x = Math.max(0, sobe) * -0.6; this.pD.rotation.x = Math.max(0, -sobe) * -0.6;
     } else if (this.pose === 'mostrando') {
       this.bD.rotation.set(-2.5, 0, 0.1);
-    } else if (fechado || this.pose === 'rolando') {
-      // deitado de lado, com o meio do corpo em cima de `pos`; rolando, gira em volta do próprio comprimento
-      const rola = this.pose === 'rolando' ? t * 5 : 0;
-      raiz.position.set(this.pos.x + this.altura / 2, 17 * S * esc + g.position.y, this.pos.y);
-      raiz.rotation.z = Math.PI / 2;
-      g.position.set(0, 0, 0); g.rotation.y = rola + (fechado ? -0.25 : 0);
-      if (fechado) this.corpo.scale.setScalar(1 + Math.sin(t * 2) * 0.012);
-      this.pE.rotation.x = -0.5 + Math.sin(rola * 2) * 0.5; this.pD.rotation.x = -0.35 - Math.sin(rola * 2) * 0.5;
+    } else if (this.pose === 'agachado') {
+      this.bE.rotation.set(1, 0, -0.4); this.bD.rotation.set(1, 0, 0.4);
+    } else if (this.pose === 'bomba') {
+      this.pE.rotation.x = this.pD.rotation.x = -1.25; this.corpo.rotation.x = -0.18;
+      this.bE.rotation.set(0, 0, -2.2 + Math.sin(t * 30) * 0.25); this.bD.rotation.set(0, 0, 2.2 - Math.sin(t * 30) * 0.25);
+    } else if (this.pose === 'sacudindo') {
+      const treme = Math.sin(t * 36 + 0.9);
+      this.corpo.rotation.x = 0.14; this.corpo.rotation.z = treme * 0.1;
+      this.bE.rotation.set(0, 0, -1.2 + treme * 0.4); this.bD.rotation.set(0, 0, 1.2 + treme * 0.4);
     }
-    if (!fechado) this.corpo.scale.setScalar(1);
     if (!this.deitado) this.gingar();
+    const m = this.mole;
+    this.corpo.scale.set(1 + m * 0.45, 1 - m, 1 + m * 0.45);
+    this.deita = limitar(this.deita + (this.deitado ? dt : -dt) / DEITAR);
+    if (this.deita > 0) this.deitar(dt);
     this.porSombra();
+  }
+  /** Deitado de lado, com o meio do corpo em cima de `pos`, e de pé aos poucos. Na lama ele rola de um lado para o outro
+   *  em volta da barriga para cima, e anda o tanto que rola: girando sem sair do lugar, parecia um espeto. */
+  deitar(dt) {
+    const { raiz, g, rola, pose, relogio: t } = this, esc = g.scale.x, grosso = 17 * S * esc, k = this.deita * this.deita * (3 - 2 * this.deita);
+    const naLama = pose === 'rolando' || pose === 'barriga', passa = Math.min(1, dt * 3.5);
+    rola.fase += dt * (pose === 'barriga' ? 6 : 3.3);
+    rola.amp += ((pose === 'rolando' ? 2.2 : pose === 'barriga' ? 0.22 : 0) - rola.amp) * passa;
+    rola.meio += ((naLama ? Math.PI / 2 : pose === 'dormindo' ? -0.25 : 0) - rola.meio) * passa;
+    const balanco = rola.amp * Math.sin(rola.fase), giro = rola.meio + balanco;
+    raiz.position.set(this.pos.x + k * this.altura / 2, k * (grosso - this.atola) + g.position.y, this.pos.y - k * balanco * grosso * 0.55);
+    raiz.rotation.z = k * Math.PI / 2;
+    g.position.set(0, 0, 0); g.rotation.y = this.ang * (1 - k) + giro * k;
+    if (pose === 'dormindo') this.corpo.scale.setScalar(1 + Math.sin(t * 2) * 0.012);
+    if (pose === 'barriga') {
+      const chuta = Math.sin(t * 10) * 0.75;
+      this.pE.rotation.x = -0.5 + chuta; this.pD.rotation.x = -0.5 - chuta;
+      this.bE.rotation.set(-1.3 + Math.sin(t * 7) * 0.4, 0, -0.7); this.bD.rotation.set(-1.3 - Math.sin(t * 7) * 0.4, 0, 0.7);
+    } else {
+      const encolhe = Math.sin(giro * 2) * 0.4 * (naLama ? 1 : 0);
+      this.pE.rotation.x = -0.5 * k + encolhe; this.pD.rotation.x = -0.35 * k - encolhe;
+      if (naLama) { this.bE.rotation.set(-1, 0, -0.35); this.bD.rotation.set(-1, 0, 0.35); }
+    }
   }
 }
 
@@ -202,6 +260,7 @@ class Quadrupede {
     this.animar(this.puxado || (this.alt > 0.03 && this.impulso) ? 'puxado' : this.estado === 'andando' ? 'andando' : this.pose, this.relogio);
     this.g.position.x = this.pos.x; this.g.position.z = this.pos.y; this.g.rotation.y = this.ang;
     this.g.position.y += this.alt + Math.sin(Math.min(1, this.pulo / 0.45) * Math.PI) * 0.2;
+    this.afundar(dt);
     this.gingar();
     this.porSombra();
   }
@@ -263,7 +322,7 @@ const U = PICOCA.u;
 class Alpaca extends Quadrupede {
   constructor() {
     super(PICOCA.pernas[0][1] * U, 0.5);
-    this.altura = PICOCA.altura + 0.06; this.vel = 2.2; this.estica = 0;
+    this.altura = PICOCA.altura + 0.06; this.vel = 2.2; this.estica = 0; this.cubo = PICOCA.cubinho;
     const P = pecasDaPicoca(), [px, py, pz] = PICOCA.pescoco, [bx, by, bz] = PICOCA.boca;
     const peca = (k, vox) => malha(geo('picoca' + k, () => vox.build(PICOCA.cubinho, OP)));
     const parte = (k, vox, [x, y, z]) => { const p = new THREE.Group(); p.add(peca(k, vox)); p.position.set(x * U, y * U, z * U); this.corpo.add(p); return p; };
@@ -302,11 +361,6 @@ export const criarAtor = (palco, quem) => (quem in PORCOS ? new Porquinho(palco,
 
 /** uma malha de cubinhos guardada pela chave; `lado` é quantos cubinhos dão um ladrilho */
 export const coisa = (chave, vox, lado, origem = [0.5, 0, 0.5]) => malha(geo('coisa' + chave, () => vox().build(1 / lado, { origin: origem })));
-export const vPoca = () => {
-  const v = new Vox();
-  v.ell(0, 0, 0, 17, 0.6, 11, 0x5e3c25); v.ell(9, 0, 5, 8, 0.6, 6, 0x5e3c25); v.ell(-10, 0, -4, 7, 0.6, 6, 0x5e3c25); v.ell(-2, 0, 1, 10, 0.6, 6, 0x6e472c);
-  return v;
-};
 /** a melancia do Dani, do tamanho dele; `corte` é até que z ela ainda não foi comida, para o vermelho ficar de frente para quem olha */
 export const vMelanciona = (corte = 99) => {
   const v = new Vox(), [a, b] = [21, 16];

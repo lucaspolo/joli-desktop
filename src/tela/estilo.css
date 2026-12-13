@@ -15,6 +15,13 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: transparent;
 .coracao.outro { color: var(--amarelo); -webkit-text-stroke-width: 3px; }
 .clarao { position: absolute; left: 0; top: 0; width: 420px; height: 320px; margin: -160px 0 0 -210px; background: radial-gradient(closest-side, #fff 35%, transparent); animation: clarao .5s ease-out forwards; }
 @keyframes clarao { from { opacity: 1; } to { opacity: 0; } }
+.vidro { position: absolute; left: 0; top: 0; animation: secar 6s ease-in forwards; }
+.vidro svg { display: block; fill: #6b4329; stroke: var(--borda); stroke-width: 2; paint-order: stroke; transform-origin: 40px 36px; animation: splat .16s ease-out; }
+.vidro rect { transform-origin: 0 36px; stroke: none; animation: escorrer 3.5s ease-out both; }
+.vidro circle { fill: #b98a68; stroke: none; }
+@keyframes splat { from { transform: scale(.2); } 70% { transform: scale(1.15); } }
+@keyframes escorrer { from { transform: scaleY(.2); } }
+@keyframes secar { 0%, 70% { opacity: 1; } to { opacity: 0; } }
 .dica { position: absolute; left: 0; top: 0; width: max-content; padding: 3px 10px; background: var(--borda); border-radius: 999px; color: var(--papel); font-size: 12px; font-weight: 500; }
 
 .bilhete, .app, .foto { position: absolute; left: 0; top: 0; border: 2.5px solid var(--borda); box-shadow: 0 4px 0 var(--sombra); }

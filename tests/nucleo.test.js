@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as ENTRE from '../src/nucleo/entre-eles.js';
+import { Gotas } from '../src/nucleo/gotas.js';
 import { FAMILIA, PEDIDOS, gostosDe } from '../src/nucleo/familia.js';
 import { Mente, esperar, ate, sorteia, sorteiaPeso } from '../src/nucleo/roteiro.js';
 import * as FALAS from '../src/nucleo/falas.js';
@@ -190,4 +191,25 @@ test('todo mundo tem recado, e todo recado tem quem o desenhe', () => {
     for (const { tipo, titulo } of RECADOS[quem]) { assert.ok(titulo); assert.match(codigo, new RegExp(`^  ${tipo}(\\(|:)`, 'm'), tipo); }
   }
   assert.ok(FAIXAS.length);
+});
+
+test('a gota cai, vira respingo no chão e seca; a que cai na poça some nela', () => {
+  const g = new Gotas(), naPoca = x => x < 0;
+  g.coroa(0, 0, { n: 20 }, () => 0.5);
+  assert.equal(g.voando.length, 20);
+  for (let t = 0; t < 2; t += 0.02) g.passo(0.02, naPoca);
+  assert.equal(g.voando.length, 0);
+  assert.ok(g.chao.length > 5 && g.chao.length < 15);
+  assert.ok(g.chao.every(r => r.x >= 0));
+  for (let t = 0; t < 9; t += 0.02) g.passo(0.02, naPoca);
+  assert.equal(g.quantas, 0);
+  assert.equal(g.limites(), null);
+});
+
+test('os limites cobrem todas as gotas, e elas nunca passam do máximo', () => {
+  const g = new Gotas();
+  for (let i = 0; i < 40; i++) { g.coroa(i / 10, 0, { n: 20 }); g.passo(0.05); }
+  assert.ok(g.quantas <= 220);
+  const { x, z, raio, alto } = g.limites();
+  for (const p of [...g.voando, ...g.chao]) assert.ok(Math.abs(p.x - x) <= raio && Math.abs(p.z - z) <= raio && (p.y ?? 0) <= alto);
 });

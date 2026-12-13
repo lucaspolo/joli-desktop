@@ -7,7 +7,7 @@ import { ate, esperar, rnd, sorteia, sorteiaPeso } from '../nucleo/roteiro.js';
 import * as E from '../nucleo/entre-eles.js';
 import * as F from '../nucleo/falas.js';
 import { FAIXAS, RECADOS } from '../nucleo/recados.js';
-import { RITMO, coisa, vCaixote, vFumaca, vMelanciona, vPoca, vTerrinha } from './atores.js';
+import { RITMO, coisa, vCaixote, vFumaca, vMelanciona, vTerrinha } from './atores.js';
 import { criarADois } from './a-dois.js';
 import { criarBola } from './bola.js';
 import { criarDisco } from './disco.js';
@@ -16,6 +16,8 @@ const PRODUTOS = ['tomate', 'cenoura', 'milho', 'abobora', 'morango', 'alface', 
 const LADO_A_LADO = 0.85;
 // quantos segundos a Luma espera alguém jogar a bolinha
 const ESPERA_JOGADA = 14;
+// de onde ele corre para pular na poça, e até onde a lama espirra, em ladrilhos
+const DISTANCIA = 1.45, RESPINGO = 1.7;
 const porquinho = q => q.quem !== 'luma';
 const LANCHES = { ed: 'abobora', hud: 'morango', milton: 'milho', beto: 'tomate', pelucio: 'cenoura', patrinho: 'trufa', maurinho: 'ovo', picoca: 'alface', dani: 'melancia', luma: 'biscoito' };
 
@@ -98,7 +100,64 @@ export function criarComportamentos(M) {
     p.angAlvo = -l * 0.8;
     return f.aberta;
   }
+  // ----- a lama
+  const cairNaLama = (p, n, forca) => { M.lama.coroa(p.pos.x, p.pos.y, { n, forca, raio: p.raio * 0.8 }); M.lama.em(p.pos.x, p.pos.y)?.onda(p.pos.x, p.pos.y, forca); };
+  /** o pulo em arco até (x, z), de pernas para a frente */
+  function* saltar(p, x, z) {
+    const { x: x0, y: z0 } = p.pos, seg = 0.62;
+    p.puxado = true; p.pose = 'bomba';
+    try {
+      for (let t = 0; t < seg; t += yield) {
+        const k = t / seg;
+        p.colocar(x0 + (x - x0) * k, z0 + (z - z0) * k); p.alt = Math.sin(k * Math.PI) * 0.75;
+      }
+      p.colocar(x, z);
+    } finally { p.puxado = false; p.alt = 0; p.pose = null; }
+  }
+  /** rola e esperneia por `seg` segundos, espirrando lama e se sujando até `sujo` */
+  function* chafurdar(p, seg, sujo) {
+    while (seg > 0) {
+      const espera = rnd(0.22, 0.4);
+      yield* esperar(espera);
+      seg -= espera;
+      p.sujar(p.sujeira + (sujo - p.sujeira) * 0.35);
+      const dx = rnd(-0.5, 0.5) * p.altura;
+      M.lama.coroa(p.pos.x + dx, p.pos.y, { n: Math.round(rnd(3, 7)), forca: rnd(0.35, 0.6), raio: 0.2 });
+      M.lama.em(p.pos.x, p.pos.y)?.onda(p.pos.x + dx, p.pos.y + rnd(-0.15, 0.15), 0.5);
+    }
+  }
+  /** sacode a lama como cachorro molhado: voa gota para todo lado, em quem estiver perto e no vidro da tela */
+  function* sacudir(p) {
+    p.pose = 'sacudindo';
+    try {
+      for (let t = 0, vidros = 0, gotas = 0; t < 1.15;) {
+        const dt = yield;
+        t += dt;
+        for (gotas += 75 * dt; gotas > 1; gotas--) {
+          const a = rnd(0, 2 * Math.PI), v = rnd(0.9, 2.5);
+          M.lama.gota({ x: p.pos.x + Math.cos(a) * p.raio * 0.8, y: rnd(0.2, 0.9) * p.altura, z: p.pos.y + Math.sin(a) * p.raio * 0.6, vx: Math.cos(a) * v, vy: rnd(0.4, 2.2), vz: Math.sin(a) * v * 0.8, tam: rnd(0.016, 0.042) });
+        }
+        if (vidros < 3 && t > 0.2 + vidros * 0.3) { vidros++; const s = palco.paraTela(p.pos.x, p.pos.y, p.altura * 0.6); papel.sujarVidro(s.x + sinal(rnd(70, 170)), s.y + rnd(-90, 30)); }
+      }
+      p.limpar(0.42); respingar(p);
+    } finally { p.pose = null; }
+  }
+  const sinal = v => (Math.random() < 0.5 ? -v : v);
+  /** quem está perto leva as sobras e reclama */
+  function respingar(p) {
+    for (const q of M.todos()) {
+      if (q === p || q.alt > 0 || p.perto(q) > RESPINGO) continue;
+      q.sujar(0.36);
+      if (M.livre(q)) M.fazer(q, 'respingado', comportamentos.respingado(q, p));
+    }
+  }
+
   const comportamentos = {
+  *respingado(p, quem) {
+    p.conversarCom(quem); p.pulo = 0.45;
+    yield* dizer(p, F.deQuem(F.RESPINGO, p.quem));
+    yield* sacudir(p);
+  },
   *passear(p) {
     for (let n = Math.ceil(rnd(0, 2)); n > 0; n--) {
       yield* andar(p, palco.lugar(), Math.random() < 0.15);
@@ -126,20 +185,38 @@ export function criarComportamentos(M) {
     for (let i = 0; i < 3; i++) { p.pulo = 0.45; yield* esperar(0.55); }
   },
   *lama(p) {
-    const [x, z] = palco.dentro(p.pos.x + rnd(1.5, 3) * (Math.random() < 0.5 ? -1 : 1), p.pos.y + rnd(-1, 1));
-    const poca = palco.por(coisa('poca', vPoca, 30), { x, z, raio: 0.62, alto: 0.02 });
+    const [x, z] = M.lama.lugar(p.pos.x, p.pos.y), poca = M.lama.abrir(x, z);
     try {
-      yield* crescer(poca.objeto, 0.6);
       p.olhar(x, z);
-      yield* dizer(p, F.LAMA.acha);
-      yield* andar(p, [x, z], true);
-      p.pulo = 0.45;
-      yield* esperar(0.45);
-      p.sujar(16);
-      yield* posar(p, 'rolando', yield* diz(p, F.LAMA.rola));
+      yield* esperar(0.7);
+      for (let i = 0; i < 2; i++) { p.pulo = 0.45; yield* esperar(0.5); }
+      yield* diz(p, F.LAMA.acha);
+      yield* esperar(2.4);
+      // toma distância, abaixa e pula de bomba
+      const lado = p.pos.x < x ? -1 : 1;
+      yield* andar(p, [x + lado * DISTANCIA, z], true);
+      p.olhar(x, z);
+      yield* posar(p, 'agachado', 0.4);
+      yield* saltar(p, x, z);
+      cairNaLama(p, 46, 1); p.sujar(0.45); p.amassar(0.42); respingar(p);
       p.olharFrente();
+      yield* posar(p, 'sentado', 1.1);
+      const rola = yield* diz(p, F.LAMA.rola);
+      p.pose = 'rolando';
+      yield* esperar(0.3);
+      cairNaLama(p, 18, 0.6);
+      yield* chafurdar(p, 3.4, 0.54);
+      p.pose = 'barriga';
+      yield* chafurdar(p, 2.6, 0.58);
+      p.pose = 'rolando';
+      yield* chafurdar(p, Math.max(1.9, rola - 6.3), 0.62);
+      p.pose = null;
+      cairNaLama(p, 10, 0.45);
+      yield* esperar(0.7);
+      yield* sacudir(p);
+      p.olharFrente(); p.pulo = 0.45;
       yield* dizer(p, F.LAMA.sai);
-    } finally { poca.sumir(2); }
+    } finally { p.pose = null; poca.secar(2.5); }
     yield* andar(p, palco.lugar());
   },
   *bilhete(p) {

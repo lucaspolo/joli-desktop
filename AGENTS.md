@@ -18,7 +18,8 @@ Glossário: **ator** é quem anda pela tela; **comportamento** é o que um ator 
 ```
 src/principal/   o processo principal: a janela, a bandeja e a área do clique (entrada-x11.js fala com o servidor X)
 src/nucleo/      puro, sem DOM nem three.js, com teste: quem existe, o que diz, quando vem, o motor dos comportamentos
-src/tela/        a página: tela.js (o laço e o mouse), palco.js, atores.js, comportamentos.js, a-dois.js, folhas.js, apps.js
+src/tela/        a página: tela.js (o laço e o mouse), palco.js, atores.js, comportamentos.js, a-dois.js, folhas.js, apps.js,
+                 lama.js (poça, gotas e sujeira), modelo-picoca.js
 src/joli-farm/   cópias da Joli Farm, sem mudança
 tests/           node --test
 ```
@@ -51,6 +52,8 @@ O `npm run check` não abre a tela. Mudou desenho, mouse ou cena, abra o app e v
 - ⚠️ A janela não recebe foco (`focusable: false`), para nunca roubar o teclado. Por isso não há atalho nem campo de texto.
 - ⚠️ O canvas cobre só o pedaço da tela em que há alguém (`enquadrar` em `palco.js`). Quem desenha fora da `caixa` do ator aparece cortado.
 - ⚠️ Animação de CSS que roda o tempo todo redesenha a janela inteira a cada quadro. A do radar anda em degraus por isso.
+- ⚠️ A forma da beirada da poça está escrita duas vezes em `lama.js`, em JavaScript (`beirada`, `longe`) e no shader. Mudou uma, mude a outra: senão o porquinho suja o pé fora da poça ou passa limpo por dentro dela.
+- ⚠️ A lama troca o material das peças do ator (`sujar`), e só de quem usa `MAT`. Peça nova com material próprio nunca suja.
 - ⚠️ A curva de cor (`cor.js`) é aplicada na cor do cubinho, antes da luz. Depois da luz, ela transforma a diferença entre faces vizinhas em pontilhado.
 
 ## Pontos que não devem ser simplificados sem entender o porquê

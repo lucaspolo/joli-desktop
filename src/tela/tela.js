@@ -8,6 +8,7 @@ import { PEGADA, criarAtor } from './atores.js';
 import { criarComportamentos } from './comportamentos.js';
 import { criarPalco } from './palco.js';
 import { criarFolhas } from './folhas.js';
+import { criarLama } from './lama.js';
 import { criarMenu } from './menu.js';
 import { criarPapel } from './papel.js';
 import { voz } from './som.js';
@@ -17,14 +18,17 @@ const MOUSE_VELHO = 3000;
 // um porquinho só entra na conversa ou leva mordida se estiver à toa
 const A_TOA = new Set([null, 'passear', 'reparar', 'pular', 'cumprimentar']);
 
-const palco = criarPalco(document.getElementById('tela')), papel = criarPapel(palco), folhas = criarFolhas(palco);
-const menu = criarMenu(palco, (p, rotina) => { if (atores.has(p.quem)) mandar(p, rotina); }, () => [atores.size > 1 ? ['Brincar com um irmão', 'brincar'] : ['Chamar um irmão', 'chamarIrmao']]);
+const palco = criarPalco(document.getElementById('tela')), papel = criarPapel(palco), folhas = criarFolhas(palco), lama = criarLama(palco);
+const menu = criarMenu(palco, (p, rotina) => { if (atores.has(p.quem)) mandar(p, rotina); }, p => [
+  atores.size > 1 ? ['Brincar com um irmão', 'brincar'] : ['Chamar um irmão', 'chamarIrmao'],
+  ...(FAMILIA[p.quem].gosta.lama ? [['Rolar na lama', 'lama']] : []),
+]);
 const atores = new Map(), turnos = new Turnos();
 // o respiro entre uma coisa e outra, em segundos
 const PAUSA = [2, 6];
 
 const M = {
-  palco, papel, folhas,
+  palco, papel, folhas, lama,
   mouse: { x: 0, y: 0, quando: -Infinity, fresco: () => performance.now() - M.mouse.quando < MOUSE_VELHO },
   fazer(p, nome, gerador) { largar(p); p.mente.fazer(nome, gerador); },
   /** alguém à toa que não seja p */
@@ -32,6 +36,7 @@ const M = {
     const l = [...atores.values()].filter(q => q !== p && M.livre(q) && serve(q));
     return l.length ? sorteia(l) : null;
   },
+  todos: () => [...atores.values()].filter(q => q.raiz.visible),
   livre: q => atores.has(q.quem) && A_TOA.has(q.mente.fazendo) && !papel.falando(q) && q.alt <= 0,
   /** alguém que larga o que estiver fazendo, porque foi a pessoa que pediu */
   qualquer(p) {
@@ -248,14 +253,26 @@ function recortar() {
   formaAntes = texto;
 }
 
-// ----- as pegadas de lama
+// ----- a lama em quem anda: dentro da poça, chapinha; fora, quem está molhado pinga e deixa pegadas, e seco, esfarela
 const PASSO_LAMA = 0.17;
+function pingar(p, dt) {
+  if (p.lama <= 0 || !p.raiz.visible || (!p.molhado && !p.esfarelando) || Math.random() > dt * (p.esfarelando ? 5 : 3.2) * p.sujo) return;
+  const a = rnd(0, 2 * Math.PI);
+  lama.gota({ x: p.pos.x + Math.cos(a) * p.raio * 0.6, y: p.alt + rnd(0.15, 0.6) * p.altura, z: p.pos.y + Math.abs(Math.sin(a)) * p.raio * 0.6, tam: rnd(0.014, 0.026), fica: p.esfarelando ? 2 : 6, seca: p.esfarelando });
+}
 function pisar(p) {
-  if (p.lama <= 0 || p.estado !== 'andando') return;
+  p.naPoca = !!lama.em(p.pos.x, p.pos.y);
+  if (p.estado !== 'andando' || (!p.naPoca && !p.molhado)) return;
   const u = p.ultimaPegada;
   if (u && Math.hypot(p.pos.x - u.x, p.pos.y - u.y) < PASSO_LAMA) return;
   p.pe = -(p.pe || 1);
   p.ultimaPegada = p.pos.clone();
+  if (p.naPoca) {
+    p.sujar(0.3);
+    lama.em(p.pos.x, p.pos.y).onda(p.pos.x, p.pos.y, 0.45);
+    lama.coroa(p.pos.x, p.pos.y, { n: 4, forca: 0.35, raio: p.raio * 0.5 });
+    return;
+  }
   const m = new THREE.Mesh(PEGADA.geometria, PEGADA.material);
   m.position.y = 0.003;
   palco.por(m, { x: p.pos.x + Math.cos(p.ang) * 0.08 * p.pe, z: p.pos.y - Math.sin(p.ang) * 0.08 * p.pe, raio: 0.045, alto: 0, folga: 2 }).sumir(12);
@@ -299,7 +316,7 @@ function alguemSaiuDoLugar() {
   for (const { objeto: { position: o } } of palco.coisas) soma += o.x * 7 + o.z + o.y * 3;
   const saiu = soma !== lugarAntes;
   lugarAntes = soma;
-  return saiu;
+  return saiu || [...palco.coisas, ...atores.values()].some(c => c.ligeiro);
 }
 let antes = performance.now(), escondida = false;
 ponte.receber('escondida', sim => { escondida = sim; });
@@ -316,7 +333,7 @@ function quadro(agora) {
     else if (!papel.falando(p) && (p.pausa -= dt) <= 0) decidir(p);
   }
   trombar(); separar(dt); M.bola?.passo(dt);
-  for (const p of atores.values()) { p.atualizar(dt); p.secar(dt); pisar(p); }
+  for (const p of atores.values()) { p.atualizar(dt); p.secar(dt); pisar(p); pingar(p, dt); }
   atencao(dt);
   papel.passo(dt); folhas.passo(dt); menu.passo(dt);
   palco.desenhar(dt, [...atores.values()].filter(p => p.raiz.visible).map(p => p.caixa()));

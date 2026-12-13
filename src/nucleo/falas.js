@@ -76,6 +76,11 @@ export const SONO = {
   luma: ['Auuu... (bocejo de chihuahua)', 'Au... (gira três vezes no lugar)'],
 };
 export const LAMA = { acha: ['Lama! LAMA!', 'Olha que poça linda!', 'Aoooa! Spa de porquinho!'], rola: ['Oinc oinc oinc!', 'Que delícia de lama!', 'Melhor que banho!'], sai: ['Prontinho. Tô limpo!', 'Ops... sujei a sua tela.', 'Eu limpo depois. Juro.'] };
+export const RESPINGO = {
+  todos: ['Ei! Respingou em mim!', 'Eca! Hihihi!', 'Avisa antes, né?', 'Agora eu também tô de lama!'],
+  luma: ['Au! (espirrou tudo no focinho)'], picoca: ['O meu pelo! Eu acabei de escovar!'], maurinho: ['Nos óculos! NOS ÓCULOS!'], patrinho: ['Cuidado com o meu suéter, irmãozinho!'],
+  hud: ['Eba! Joga mais!'], dani: ['Pegou em mim inteiro. É muito Dani.'],
+};
 export const MOUSE = {
   corre: ['Volta aqui, setinha!', 'Pega! Pega!', 'Ei, setinha, me espera!'], pegou: ['Peguei! Oinc!', 'É minha agora!', 'Rá! Te peguei!'], fugiu: ['Ufa... ela é rápida.', 'Deixa, eu nem queria.', 'Cansei da setinha.'],
   luma: { corre: ['Au! Au! Au! (corre atrás)'], pegou: ['Nhac! (pegou a setinha)'], fugiu: ['Au... (senta e espera)'] },

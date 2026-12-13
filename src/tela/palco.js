@@ -69,7 +69,8 @@ export function criarPalco(canvas) {
   /** a velocidade de um arremesso, de pixels para ladrilhos por segundo: para o lado e para cima */
   const impulso = (vx, vy) => [vx / PX, -vy / PX / COS];
 
-  // o que está no chão além dos porquinhos: a abóbora, a poça, o avião
+  // o que está no chão além dos porquinhos: a abóbora, a poça, o avião. A que tem `passo(dt)` se mexe sozinha, e a que
+  // está `ligeiro` pede 60 quadros por segundo.
   const coisas = new Set();
 
   let retrato = null;
@@ -93,7 +94,6 @@ export function criarPalco(canvas) {
     cena, tam, paraTela, paraChao, impulso, coisas,
     /** tira uma foto do que está nas caixas no próximo quadro; `pronto` recebe um canvas */
     retratar(caixas, pronto) { retrato = { caixas, pronto }; },
-    /** o lugar do chão mais perto de (x, z) em que um porquinho cabe inteiro na tela */
     /** o ponto mais perto que cabe na tela. O que já cabe volta idêntico: quem quica compara com `!==`, e o
      *  arredondamento de ir a pixels e voltar parecia uma batida na beirada a cada quadro. */
     dentro(x, z) {
@@ -119,6 +119,7 @@ export function criarPalco(canvas) {
     /** `caixas`: onde estão os porquinhos na tela; as coisas do palco entram sozinhas */
     desenhar(dt, caixas) {
       for (const c of coisas) {
+        c.passo?.(dt);
         if (!c.some) continue;
         if ((c.some.espera -= dt) > 0) continue;
         c.some.t += dt;
