@@ -1,0 +1,93 @@
+/* as cores e a fonte da Joli Farm (src/estilo/jogo.css) */
+@font-face { font-family: Rubik; font-weight: 500; src: url(../../node_modules/@fontsource/rubik/files/rubik-latin-500-normal.woff2); }
+@font-face { font-family: Rubik; font-weight: 700; src: url(../../node_modules/@fontsource/rubik/files/rubik-latin-700-normal.woff2); }
+:root { --papel: #fff8e9; --tinta: #3b2a20; --borda: #3b2a20; --sombra: rgba(59, 42, 32, .32); --rosa: #e0408a; --amarelo: #f7e17a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; color: var(--tinta); font-family: Rubik, system-ui, sans-serif; user-select: none; }
+#chao, #baloes { position: fixed; inset: 0; }
+#tela { position: fixed; left: 0; top: 0; }
+#tela, #baloes { pointer-events: none; }
+
+.balao { position: absolute; left: 0; top: 0; width: max-content; max-width: 220px; padding: 6px 10px; background: var(--papel); border: 2.5px solid var(--borda); border-radius: 12px; font-weight: 700; font-size: 13px; line-height: 1.25; box-shadow: 0 3px 0 var(--sombra); text-align: center; }
+.balao::after { content: ''; position: absolute; left: calc(50% + var(--bico, 0px)); bottom: -9px; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--borda); border-bottom: 0; }
+.coracao { position: absolute; left: 0; top: 0; font-size: 22px; color: var(--rosa); -webkit-text-stroke: 1.5px var(--borda); paint-order: stroke; }
+
+.coracao.outro { color: var(--amarelo); -webkit-text-stroke-width: 3px; }
+.clarao { position: absolute; left: 0; top: 0; width: 420px; height: 320px; margin: -160px 0 0 -210px; background: radial-gradient(closest-side, #fff 35%, transparent); animation: clarao .5s ease-out forwards; }
+@keyframes clarao { from { opacity: 1; } to { opacity: 0; } }
+.dica { position: absolute; left: 0; top: 0; width: max-content; padding: 3px 10px; background: var(--borda); border-radius: 999px; color: var(--papel); font-size: 12px; font-weight: 500; }
+
+.bilhete, .app, .foto { position: absolute; left: 0; top: 0; border: 2.5px solid var(--borda); box-shadow: 0 4px 0 var(--sombra); }
+.fechar { padding: 2px 6px; border: 0; background: none; color: inherit; font: 700 16px/1 Rubik, sans-serif; cursor: pointer; }
+.bilhete { width: 190px; min-height: 120px; padding: 14px 14px 18px; background: var(--amarelo); border-radius: 4px 4px 18px 4px; font-weight: 500; font-size: 14px; line-height: 1.35; white-space: pre-line; cursor: grab; }
+.bilhete .fechar { position: absolute; top: 2px; right: 4px; }
+
+.foto { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 210px; padding: 12px 12px 10px; background: #fffdf8; border-radius: 4px; font-size: 13px; cursor: grab; }
+.foto canvas { width: 100%; border: 2px solid var(--borda); background: linear-gradient(#bfe4f2 62%, #a9cf7d 62%); }
+.foto .fechar { position: absolute; top: -1px; right: 0; }
+
+/* os aplicativos de mentira: cada tipo só troca as cores (--barra, --fundo) e o que tem dentro */
+.app { --barra: var(--rosa); --fundo: #fffdf8; --letra: var(--tinta); display: flex; flex-direction: column; width: 300px; background: var(--fundo); border-radius: 10px; overflow: hidden; color: var(--letra); font-size: 13px; line-height: 1.4; }
+.barra { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 4px 12px; background: var(--barra); border-bottom: 2.5px solid var(--borda); color: #fff; font-weight: 700; cursor: grab; }
+.barra .fechar:hover, .bilhete .fechar:hover { opacity: .6; }
+.corpo { flex: 1; min-height: 0; }
+.texto { white-space: pre-wrap; }
+.digitando::after { content: ''; display: inline-block; width: 7px; height: 1em; margin-left: 1px; background: currentColor; vertical-align: -2px; }
+.menu { padding: 3px 12px; border-bottom: 1px solid #e6dccb; font-size: 12px; white-space: pre; }
+.rodape { padding: 3px 12px; border-top: 1px solid #e6dccb; font-size: 11px; color: #7a6a5c; }
+.notas .texto { padding: 10px 12px 14px; font-family: ui-monospace, 'Ubuntu Mono', Consolas, monospace; }
+.notas { --barra: #4a7fb5; }
+.terminal { --barra: #4b2a44; --fundo: #2a1626; --letra: #f3e6ef; font-family: ui-monospace, 'Ubuntu Mono', Consolas, monospace; }
+.terminal .corpo { padding: 10px 12px 14px; }
+.terminal .linha { white-space: pre-wrap; }
+.terminal .pronto { color: #9be27a; font-weight: 700; }
+.conversa { --barra: #2f8a5b; --fundo: #efe7da; }
+.conversa .corpo { display: flex; flex-direction: column; gap: 6px; padding: 10px; }
+.fala { align-self: flex-start; max-width: 82%; padding: 5px 10px 6px; background: #fff; border-radius: 4px 12px 12px 12px; }
+.fala.minha { align-self: flex-end; background: #d6f2c4; border-radius: 12px 4px 12px 12px; }
+.fala .de { display: block; font-size: 11px; color: #2f8a5b; }
+.planilha { --barra: #3f8f4a; }
+.planilha table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.planilha th, .planilha td { height: 25px; padding: 2px 7px; border: 1px solid #ddd3c2; text-align: left; white-space: nowrap; overflow: hidden; }
+.planilha th { width: auto; background: #f1ead9; font-weight: 500; font-size: 11px; text-align: center; }
+.planilha tr th:first-child { width: 24px; padding: 2px 0; }
+.planilha th:nth-child(2) { width: 41%; }
+.planilha th:nth-child(3) { width: 22%; }
+.planilha .titulos td { font-weight: 700; }
+.desenho svg, .planta svg { display: block; width: 100%; fill: none; stroke: #8a5a36; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.legenda { min-height: 28px; padding: 4px 12px 7px; font-size: 12px; text-align: center; }
+.desenho { --barra: #e08a2a; }
+.planta { --barra: #1f4f86; --fundo: #2b66a8; --letra: #eaf3ff; }
+.planta svg { stroke: #eaf3ff; stroke-width: 1.5; background: repeating-linear-gradient(0deg, transparent 0 13px, rgba(255, 255, 255, .12) 13px 14px), repeating-linear-gradient(90deg, transparent 0 13px, rgba(255, 255, 255, .12) 13px 14px); }
+.planta text { fill: #eaf3ff; stroke: none; font: 500 11px Rubik, sans-serif; }
+.radar { --barra: #24543f; --fundo: #0f2a20; --letra: #a9f0c4; }
+.radar .corpo { display: flex; gap: 12px; padding: 12px; }
+.radar .texto { flex: 1; font-size: 12px; }
+.mostrador { position: relative; flex: none; width: 104px; height: 104px; border: 2px solid #3fae78; border-radius: 50%; overflow: hidden; background: radial-gradient(circle, transparent 32%, #2a7a55 33% 34%, transparent 35% 66%, #2a7a55 67% 68%, transparent 69%); }
+/* em degraus: girando liso, a janela inteira seria redesenhada 60 vezes por segundo enquanto estivesse aberta */
+.mostrador::before { content: ''; position: absolute; inset: 0; background: conic-gradient(rgba(120, 255, 180, .55), transparent 25%); animation: varrer 3s steps(24) infinite reverse; }
+@keyframes varrer { to { transform: rotate(-360deg); } }
+.ponto { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #d8ffe6; }
+.site { --barra: #b5483a; }
+.site .endereco { margin: 8px 10px 0; padding: 3px 12px; background: #f1ead9; border-radius: 999px; font-size: 12px; color: #7a6a5c; }
+.site .chamada { min-height: 30px; padding: 8px 14px 0; font-weight: 700; font-size: 18px; }
+.site .texto { padding: 4px 14px 14px; }
+.aviso { --barra: #7a4fb0; }
+.recado { display: flex; gap: 12px; align-items: center; padding: 14px 14px 10px; }
+.recado .texto { flex: 1; }
+.focinho { flex: none; width: 44px; height: 32px; border: 2.5px solid var(--borda); border-radius: 50%; background: radial-gradient(circle at 34% 50%, var(--rosa) 0 4px, transparent 5px), radial-gradient(circle at 66% 50%, var(--rosa) 0 4px, transparent 5px), #f2cbb3; }
+.botoes { display: flex; justify-content: flex-end; gap: 8px; padding: 0 14px 14px; }
+.botoes button, .menu-dele button { border: 2px solid var(--borda); border-radius: 8px; background: var(--amarelo); color: var(--tinta); font: 700 12px/1.2 Rubik, sans-serif; padding: 6px 10px; cursor: pointer; }
+.botoes button:hover { background: #fff; }
+
+.menu-dele { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; min-width: 180px; padding: 6px; background: var(--papel); border: 2.5px solid var(--borda); border-radius: 12px; box-shadow: 0 4px 0 var(--sombra); pointer-events: auto; }
+.menu-dele b { padding: 2px 8px 5px; font-size: 12px; color: var(--rosa); }
+.menu-dele button { border: 0; background: none; text-align: left; font-size: 13px; font-weight: 500; padding: 6px 8px; }
+.menu-dele button:hover { background: var(--amarelo); }
+
+.faixa { position: absolute; left: 0; top: 0; width: max-content; padding: 5px 16px; background: var(--papel); border: 2.5px solid var(--borda); border-radius: 4px; font-weight: 700; font-size: 15px; letter-spacing: .04em; color: var(--rosa); }
+.faixa::after { content: ''; position: absolute; top: 50%; left: 100%; width: 14px; border-top: 2px solid var(--borda); }
+.faixa.direita::after { left: auto; right: 100%; }
+
+.trena { position: absolute; left: 0; top: 0; height: 14px; border: solid var(--borda); border-width: 0 2.5px; background: linear-gradient(var(--borda), var(--borda)) center / 100% 2.5px no-repeat; }
+.trena b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 1px 8px; background: var(--papel); border: 2px solid var(--borda); border-radius: 999px; font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }

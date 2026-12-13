@@ -1,0 +1,16 @@
+// O oinc é o da Joli Farm (Som.oinc em src/jogo/som.js); o latido é daqui. Só tocam quando a pessoa mexe com eles: um
+// porquinho que guincha sozinho no meio de uma reunião não dura um dia instalado.
+let ctx;
+function tom(f, dur, vol, f2, atraso = 0) {
+  ctx ||= new AudioContext();
+  const t = ctx.currentTime + atraso, o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+export function voz(quem) {
+  if (quem === 'luma') { tom(620, 0.09, 0.05, 380); tom(680, 0.1, 0.05, 400, 0.16); return; }
+  if (quem === 'picoca') { tom(300, 0.22, 0.04, 390); tom(390, 0.26, 0.04, 320, 0.22); return; }
+  const k = quem === 'hud' || quem === 'milton' ? 1.35 : quem === 'dani' ? 0.72 : 1;
+  tom(330 * k, 0.12, 0.05, 180 * k); tom(300 * k, 0.14, 0.05, 160 * k, 0.15);
+}

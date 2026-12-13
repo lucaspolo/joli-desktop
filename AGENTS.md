@@ -1,0 +1,61 @@
+# Joli Desktop
+
+Os porquinhos da Joli Farm (`../joli-farm`) na área de trabalho, no estilo do Desktop Goose. Uma janela transparente do tamanho da tela mostra quem está de visita; o clique fora deles passa para a janela de baixo. Roda no Ubuntu (GNOME com Wayland, pelo XWayland) e está escrito para o Windows, onde **ainda não foi testado**. O que dá para fazer com eles está no `README.md`.
+
+Glossário: **ator** é quem anda pela tela; **comportamento** é o que um ator faz agora (um gerador); **cena** é um comportamento de dois; **folha** é o que fica na tela e se arrasta (bilhete, aplicativo de mentira, foto); **palco** é o chão que cobre a tela, medido em ladrilhos da fazenda (140 pixels); **área** é um retângulo da janela em que o clique pega.
+
+## Stack
+
+| Peça | O quê |
+|---|---|
+| Ferramentas | Node pelo mise (`mise.toml`) |
+| Janela | Electron 45, sem build: a página carrega os módulos de `src/` direto |
+| 3D | three.js 0.187, com a luz da r128 copiada da Joli Farm |
+| Testes | `node --test`, só o que não precisa de tela |
+
+## Estrutura
+
+```
+src/principal/   o processo principal: a janela, a bandeja e a área do clique (entrada-x11.js fala com o servidor X)
+src/nucleo/      puro, sem DOM nem three.js, com teste: quem existe, o que diz, quando vem, o motor dos comportamentos
+src/tela/        a página: tela.js (o laço e o mouse), palco.js, atores.js, comportamentos.js, a-dois.js, folhas.js, apps.js
+src/joli-farm/   cópias da Joli Farm, sem mudança
+tests/           node --test
+```
+
+## Como um comportamento funciona
+
+É um gerador: cada `yield` espera o próximo quadro e devolve o `dt` em segundos (`src/nucleo/roteiro.js`). `mandar(ator, nome)` larga o de antes e começa outro, a qualquer momento: a pessoa pode pegar o porquinho no meio de qualquer coisa.
+
+- ⚠️ O que o comportamento põe na tela ou na mão de alguém sai num `finally`. Sem isso, a abóbora (ou o balde, ou a pose) fica para sempre quando ele é interrompido.
+- ⚠️ Fala só com `diz` ou `dizer`, que esperam a anterior sair. Com `papel.falar` direto uma apaga a outra no meio da leitura; use só quando a cena precisa cortar.
+- Nas cenas (`a-dois.js`), `p` conduz e `q` fica por conta dele. `cena()` já larga o `q` no fim e para tudo se a pessoa o pegar. Cena nova precisa de uma linha em `A_DOIS`, que diz se a Luma pode: ela não tem mãos nem fala.
+- Personagem novo entra em `FAMILIA` e precisa das listas de fala, dos recados e de uma conversa com cada um dos outros. Os testes dizem o que falta.
+
+## Comandos
+
+```sh
+npm start                                  # abre; `npm start -- ed hud` limita quem vem
+npm run check                              # lint e testes
+npm start -- --remote-debugging-port=9333  # com o console: joli.mandar('ed', 'horta')
+```
+
+O `npm run check` não abre a tela. Mudou desenho, mouse ou cena, abra o app e veja.
+
+## Armadilhas
+
+- ⚠️ Não use `setShape` para a área do clique: no Linux ele corta também o desenho, e quem anda aparece decepado. `entrada-x11.js` muda só a região de entrada.
+- ⚠️ A janelinha de 1 ponto em `entrada-x11.js` parece sobra e não é. Sem ela o GNOME não percebe que a área mudou e o porquinho fica surdo ao mouse (acontecia em metade das vezes que o app abria).
+- ⚠️ No Wayland, só se sabe onde o mouse está quando ele passa por cima de uma área nossa ou de uma janela X11. Interação nova tem de começar em cima de um porquinho, de uma folha ou do menu.
+- ⚠️ O que aparece e deve pegar clique precisa entrar nas `areas()` de `recortar` (Linux) e no `pega` logo acima (Windows). Esquecer um deles funciona num sistema e não no outro.
+- ⚠️ A janela não recebe foco (`focusable: false`), para nunca roubar o teclado. Por isso não há atalho nem campo de texto.
+- ⚠️ O canvas cobre só o pedaço da tela em que há alguém (`enquadrar` em `palco.js`). Quem desenha fora da `caixa` do ator aparece cortado.
+- ⚠️ Animação de CSS que roda o tempo todo redesenha a janela inteira a cada quadro. A do radar anda em degraus por isso.
+- ⚠️ A curva de cor (`cor.js`) é aplicada na cor do cubinho, antes da luz. Depois da luz, ela transforma a diferença entre faces vizinhas em pontilhado.
+
+## Pontos que não devem ser simplificados sem entender o porquê
+
+- **A Picoça tem 1,25 vez a altura do Ed** (`ALTURA` em `modelo-picoca.js`). A da fazenda fica 69% maior, porque o Ed de lá encolheu e ela não; o Lucas pediu os 25%.
+- **Um de cada vez, com uma sobra de 90 segundos** (`turnos.js`). Todos juntos foi a primeira versão, e era gente demais. Sem a sobra, as cenas de dois nunca aconteceriam.
+- **A fala fica de 4,5 a 11 segundos no balão** (`tempoDeLeitura`). Parece muito, mas quem lê está olhando para outra coisa.
+- **Só há som quando a pessoa mexe com eles.** Um porquinho que guincha sozinho no meio de uma reunião não dura um dia instalado.

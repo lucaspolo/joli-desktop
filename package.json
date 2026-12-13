@@ -1,0 +1,27 @@
+{
+  "name": "joli-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Os porquinhos da Joli Farm soltos na área de trabalho, no estilo do Desktop Goose.",
+  "type": "module",
+  "main": "src/principal/main.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node scripts/abrir.js",
+    "lint": "eslint .",
+    "test": "node --test",
+    "check": "npm run lint && npm test"
+  },
+  "dependencies": {
+    "@fontsource/rubik": "5.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "electron": "45.7.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.0"
+  }
+}

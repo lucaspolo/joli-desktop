@@ -1,0 +1,34 @@
+// Quem mora na área de trabalho e o que cada um gosta de fazer. Os pesos são relativos: um comportamento de peso 4 sai
+// duas vezes mais que um de peso 2. As chaves são as de src/tela/comportamentos.js; um teste confere.
+const DE_TODOS = { passear: 6, reparar: 3, cumprimentar: 1, pular: 1, lama: 1, bilhete: 1, recado: 4, perseguirMouse: 2, nanar: 1, disco: 0.4 };
+
+/** o que dá para pedir a qualquer um no menu do botão direito, depois da `mania` dele */
+export const PEDIDOS = [['Escrever um recado', 'recado'], ['Dar um lanche', 'lanche'], ['Fazer um truque', 'truque'], ['Hora de nanar', 'nanar'], ['Tchau, tchau!', 'partir']];
+
+export const FAMILIA = {
+  ed: { nome: 'Ed', mania: ['Plantar uma abóbora', 'horta'], gosta: { ...DE_TODOS, horta: 4 } },
+  hud: { nome: 'Hud', mania: ['Tirar uma foto', 'fotografar'], gosta: { ...DE_TODOS, fotografar: 4, correria: 4, perseguirMouse: 4, pular: 2, baguncar: 5 } },
+  milton: { nome: 'Milton', mania: ['Decolar', 'aviao'], gosta: { ...DE_TODOS, aviao: 3 } },
+  beto: { nome: 'Beto', mania: ['Pedir uma entrega', 'entrega'], gosta: { ...DE_TODOS, entrega: 4 } },
+  pelucio: { nome: 'Pelúcio', mania: ['Pedir um café', 'cafe'], gosta: { ...DE_TODOS, cafe: 4 } },
+  patrinho: { nome: 'Patrinho', mania: ['Procurar uma trufa', 'trufa'], gosta: { ...DE_TODOS, trufa: 4 } },
+  maurinho: { nome: 'Maurinho', mania: ['Medir a tela', 'medir'], gosta: { ...DE_TODOS, medir: 4, lama: 0, alinhar: 8 } },
+  picoca: { nome: 'Picoça', mania: ['Pedir um cappuccino', 'cafe'], gosta: { passear: 5, reparar: 3, cuidar: 5, pulinhos: 3, cafe: 3, bilhete: 1, recado: 4, nanar: 1, disco: 0.3 } },
+  dani: { nome: 'Dani', mania: ['Trazer uma melancia', 'melancia'], gosta: { ...DE_TODOS, melancia: 4, lanche: 2, nanar: 2 } },
+  luma: { nome: 'Luma', mania: ['Jogar a bolinha', 'bolinha'], gosta: { passear: 5, reparar: 3, bolinha: 4, morder: 3, cavar: 2, latir: 2, perseguirMouse: 4, nanar: 2, recado: 2, roubar: 5 } },
+};
+
+const NOITE = { de: 22, ate: 6, sono: 5, disco: 4 };
+
+// com um irmão do lado, o que se faz sozinho fica para depois; estes já são com ele
+const COM_ALGUEM = ['cafe', 'cuidar', 'morder'], SOZINHO = 0.3;
+
+/** os pesos de quem, na hora do relógio dada: de noite todo mundo tem mais sono, e o disco voador passa mais. `cenas`
+ *  são os pesos do que dá para fazer com quem está por perto. */
+export function gostosDe(quem, hora, cenas = null) {
+  const g = { ...FAMILIA[quem].gosta };
+  if (hora >= NOITE.de || hora < NOITE.ate) { g.nanar *= NOITE.sono; if (g.disco) g.disco *= NOITE.disco; }
+  if (!cenas) return g;
+  for (const k in g) if (!COM_ALGUEM.includes(k)) g[k] *= SOZINHO;
+  return { ...g, ...cenas };
+}

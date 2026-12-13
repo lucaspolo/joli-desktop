@@ -1,0 +1,70 @@
+// Os recados que eles escrevem nos aplicativos de mentira (src/tela/apps.js desenha cada `tipo`). São só de brincadeira:
+// o título e o texto têm sempre cara de porquinho, para ninguém confundir com um programa ou um aviso de verdade.
+
+/** um porquinho desenhado a lápis, com a cabeça em (x, y) e de raio r */
+const porquinho = (x, y, r, roupa) => [
+  { d: `M${x - r} ${y} a${r} ${r * 0.94} 0 1 0 ${2 * r} 0 a${r} ${r * 0.94} 0 1 0 ${-2 * r} 0`, cor: '#e89a86' },
+  { d: `M${x - r * 0.8} ${y - r * 0.6} l${-r * 0.1} ${-r * 0.7} l${r * 0.55} ${r * 0.35} M${x + r * 0.8} ${y - r * 0.6} l${r * 0.1} ${-r * 0.7} l${-r * 0.55} ${r * 0.35}`, cor: '#e89a86' },
+  { d: `M${x - r * 0.4} ${y + r * 0.2} a${r * 0.4} ${r * 0.28} 0 1 0 ${r * 0.8} 0 a${r * 0.4} ${r * 0.28} 0 1 0 ${-r * 0.8} 0 M${x - r * 0.12} ${y + r * 0.15} v${r * 0.12} M${x + r * 0.12} ${y + r * 0.15} v${r * 0.12}`, cor: '#e0408a' },
+  { d: `M${x - r * 0.45} ${y - r * 0.2} v${r * 0.1} M${x + r * 0.45} ${y - r * 0.2} v${r * 0.1}`, cor: '#3b2a20', grosso: 4 },
+  { d: `M${x - r * 0.6} ${y + r * 0.85} q${-r * 0.5} ${r * 1.3} ${r * 0.1} ${r * 1.5} h${r} q${r * 0.6} ${-r * 0.2} ${r * 0.1} ${-r * 1.5} M${x - r * 0.3} ${y + r * 2.35} v${r * 0.35} M${x + r * 0.3} ${y + r * 2.35} v${r * 0.35}`, cor: roupa },
+];
+const patinha = (x, y) => [{ d: `M${x} ${y} a9 7 0 1 0 18 0 a9 7 0 1 0 -18 0 M${x - 2} ${y - 12} v3 M${x + 5} ${y - 17} v3 M${x + 13} ${y - 17} v3 M${x + 20} ${y - 12} v3`, cor: '#b5622a', grosso: 5 }];
+
+// Cada botão de um `aviso` manda o dono fazer uma rotina de comportamentos.js (um teste confere os nomes).
+export const RECADOS = {
+  ed: [
+    { tipo: 'notas', titulo: 'recado do ed.txt', texto: 'Oi! Aqui é o Ed.\n\nHoje eu reguei a horta,\na lixeira e o seu ícone de música.\n\nO ícone não cresceu.\nAmanhã eu tento de novo.' },
+    { tipo: 'notas', titulo: 'diário da horta.txt', texto: 'Dia 1: plantei.\nDia 2: nada.\nDia 3: nada.\nDia 4: lembrei de regar.\nDia 5: AOOOOA!' },
+    { tipo: 'notas', titulo: 'lembrete.txt', texto: 'Planta precisa de:\n[x] água\n[x] sol\n[x] descanso\n\nGente também.\nJá bebeu água hoje?' },
+    { tipo: 'planilha', titulo: 'safra.porco', linhas: [['Cultura', 'Plantei', 'Comi'], ['Abóbora', '4', '3'], ['Cenoura', '12', '12'], ['Morango', '20', '31']] },
+  ],
+  hud: [
+    { tipo: 'desenho', titulo: 'eu e o ed.desenho', tracos: [{ d: 'M8 148 q60 -14 130 -4 t134 -2', cor: '#5aa04a', grosso: 5 }, { d: 'M236 30 a15 15 0 1 0 30 0 a15 15 0 1 0 -30 0 M251 6 v-4 M251 54 v6 M226 30 h-6 M276 30 h4', cor: '#f0a020', grosso: 4 }, ...porquinho(90, 62, 30, '#e0b020'), ...porquinho(185, 92, 19, '#e0b020')], legenda: 'o grande é o ed. o bonito sou eu' },
+    { tipo: 'terminal', titulo: 'hud@joli', comandos: [['ajudar --muito', 'ajudando...\najudando...'], ['sudo soneca', 'hud não está na lista de adultos.\nEste incidente será contado pro Ed.'], ['soneca', 'zzz']] },
+    { tipo: 'notas', titulo: 'MEU CURRICULO.txt', texto: 'NOME: Hud\nIDADE: pequeno\n\nEXPERIÊNCIA:\n- ajudar\n- correr\n- ajudar correndo\n\nPRETENSÃO: 1 mesada' },
+  ],
+  milton: [
+    { tipo: 'radar', titulo: 'torre de controle', texto: 'PIG-MTP na escuta.\nVisibilidade: 3 janelas.\nVento: do ventilador.\nPouso autorizado na barra de tarefas. Câmbio!' },
+    { tipo: 'notas', titulo: 'diário de bordo.txt', texto: 'DIÁRIO DE BORDO\n\n08h00  decolagem\n08h01  lanche\n08h02  turbulência (era eu)\n08h03  outro lanche\n08h04  pouso perfeito\n\nMilton na área!' },
+    { tipo: 'aviso', titulo: 'Aviso aos passageiros', texto: 'O próximo voo sai em 5 minutos.\nOu quando eu acabar o lanche.', botoes: [['Embarcar', 'aviao'], ['Mandar mais lanche', 'lanche']] },
+  ],
+  beto: [
+    { tipo: 'planilha', titulo: 'joli market.porco', linhas: [['Produto', 'Preço', 'Pra você'], ['Tomate', 'R$ 12', 'R$ 12'], ['Ovo', 'R$ 15', 'R$ 15'], ['Conselho', 'grátis', 'R$ 2']] },
+    { tipo: 'conversa', titulo: 'Beto e Jaca', falas: [['Jaca', 'Beto, o caminhão não pega.'], ['Beto', 'Já tentou virar a chave?'], ['Jaca', 'Que chave?'], ['Beto', 'Tô indo aí.']] },
+    { tipo: 'aviso', titulo: 'Promoção do Joli Market', texto: 'Parabéns, maninho!\nVocê é o visitante número 3 de hoje.', botoes: [['Quero a entrega', 'entrega'], ['Fica com o troco', 'carinho']] },
+  ],
+  pelucio: [
+    { tipo: 'aviso', titulo: 'Nível de café baixo', texto: 'Restam 4% de café.\nConecte uma caneca, irmão.', botoes: [['Aceitar um café', 'cafe'], ['Tirar uma soneca', 'nanar']] },
+    { tipo: 'conversa', titulo: 'Joli Coffee', falas: [['Picoça', 'Pelúcio, tá dormindo direito?'], ['Pelúcio', 'Tô, mana!'], ['Picoça', 'São 3 da manhã.'], ['Pelúcio', 'Descafeinado, mana. Juro.']] },
+    { tipo: 'terminal', titulo: 'cafeteira', comandos: [['café --coado --forte', 'moendo os grãos...\nesquentando a água...\npronto: 1 xícara'], ['café --de-novo', 'irmão, é a quinta.']] },
+  ],
+  patrinho: [
+    { tipo: 'site', titulo: 'Joli Bistrô', endereco: 'joli://bistro/receita-do-dia', chamada: 'Pausa ao forno', texto: 'Rendimento: 1 pessoa\n\n1. Levante da cadeira.\n2. Estique os braços até dourar.\n3. Regue com um copo d\'água.\n4. Sirva-se de 5 minutos.\n\nDica do chef: não pule a etapa 1.' },
+    { tipo: 'planilha', titulo: 'cardápio.porco', linhas: [['Prato', 'Nota', 'Quem deu'], ['Risoto de trufa', '10', 'Eu'], ['Sopa de ontem', '9', 'Eu'], ['Trufa pura', '11', 'Meu focinho']] },
+    { tipo: 'notas', titulo: 'crítica gastronômica.txt', texto: 'Provei o seu papel de parede.\n\nTextura: lisa.\nTempero: faltou.\nNota: 2 focinhos de 5.\n\nVolto para a sobremesa.' },
+  ],
+  maurinho: [
+    { tipo: 'planta', titulo: 'reforma da sua tela', tracos: [{ d: 'M20 20 H262 V142 H20 Z', grosso: 3 }, { d: 'M20 34 H262' }, { d: 'M96 34 V142 M96 92 H180 V142 M180 34 V70' }, { d: 'M180 92 a22 22 0 0 1 22 -22 V92' }, { texto: 'horta', x: 40, y: 94 }, { texto: 'varanda', x: 112, y: 68 }, { texto: 'rede', x: 124, y: 122 }, { texto: 'ícones', x: 208, y: 118 }, { d: 'M20 156 H262 M20 151 v10 M262 151 v10' }], legenda: 'Escala: 1 pixel para 1 porquinho' },
+    { tipo: 'aviso', titulo: 'Vistoria da obra', texto: 'Encontrei 3 ícones fora do prumo.\nPosso derrubar uma parede?', botoes: [['Pode medir', 'medir'], ['Parede não', 'pular']] },
+    { tipo: 'notas', titulo: 'laudo.txt', texto: 'LAUDO TÉCNICO\n\nJanelas: muitas.\nPortas: nenhuma.\nComo é que vocês saem daí?\n\nAss.: Maurinho, arquiteto' },
+  ],
+  picoca: [
+    { tipo: 'notas', titulo: 'pra geladeira.txt', texto: 'Meu bem,\n\nTem comida pronta, é só esquentar.\nNão vai dormir tarde.\nEu vou saber.\n\nBeijo da mana,\nPicoça' },
+    { tipo: 'aviso', titulo: 'A mana quer saber', texto: 'Tá comendo direito?\nTá dormindo cedo?', botoes: [['Tô sim, mana!', 'carinho'], ['Mais ou menos...', 'cuidar']] },
+    { tipo: 'conversa', titulo: 'Irmãos', falas: [['Picoça', 'Todo mundo já almoçou?'], ['Patrinho', 'Duas vezes.'], ['Hud', 'já'], ['Picoça', 'Hud, sorvete não é almoço.'], ['Hud', 'como ela sabe']] },
+  ],
+  dani: [
+    { tipo: 'notas', titulo: 'lista de compras.txt', texto: 'LISTA DE COMPRAS\n\n[x] melancia\n[x] outra melancia\n[ ] uma melancia pro Ed\n[x] a melancia do Ed\n\nDesculpa, Ed.' },
+    { tipo: 'aviso', titulo: 'Barriga quase vazia', texto: 'Restam 2% de almoço.\nO Dani pode parar a qualquer momento.', botoes: [['Dar um lanche', 'lanche'], ['Trazer a melancia', 'melancia']] },
+    { tipo: 'desenho', titulo: 'eu.desenho', tracos: [...porquinho(105, 78, 46, '#a98ad6'), ...porquinho(226, 104, 17, '#e0b020')], legenda: 'eu e o hud. eu não coube na folha' },
+  ],
+  luma: [
+    { tipo: 'notas', titulo: 'auauau.txt', texto: 'au au au au\nauauauau aaaaaaaaaaaaa\nbolinha bolinha bolinnnnnnn\n\nau.' },
+    { tipo: 'desenho', titulo: 'patinhas.desenho', tracos: [...patinha(40, 120), ...patinha(90, 90), ...patinha(140, 112), ...patinha(190, 74), ...patinha(232, 100)], legenda: 'au! (fui eu)' },
+    { tipo: 'conversa', titulo: 'Luma e Ed', falas: [['Ed', 'Luma, cadê o meu chinelo?'], ['Luma', 'au'], ['Ed', 'Luma.'], ['Luma', 'au? (chinelo na boca)']] },
+  ],
+};
+
+/** o que se lê na faixa que o teco-teco do Milton puxa */
+export const FAIXAS = ['MILTON NA ÁREA!', 'BEBA ÁGUA. CÂMBIO!', 'JOLI MARKET: LEVE 3, PAGUE 3', 'OLHA PRA CIMA! OI!', 'PAUSA PRO CAFÉ?'];

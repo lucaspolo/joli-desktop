@@ -1,0 +1,103 @@
+import { app, BrowserWindow, Menu, Tray, ipcMain, nativeImage, screen } from 'electron';
+import { join } from 'node:path';
+import { FAMILIA } from '../nucleo/familia.js';
+import { abrirEntrada } from './entrada-x11.js';
+
+const LINUX = process.platform === 'linux';
+const aqui = arquivo => join(import.meta.dirname, arquivo);
+
+const pedidos = process.argv.slice(1).filter(a => a in FAMILIA);
+const podem = new Set(pedidos.length ? pedidos : Object.keys(FAMILIA));
+let quantos = 1;
+let janela, bandeja;
+
+if (!app.requestSingleInstanceLock()) {
+  console.log('Os porquinhos já estão na tela.');
+  app.quit();
+} else {
+  app.whenReady().then(abrir);
+  app.on('window-all-closed', () => app.quit());
+}
+
+function abrir() {
+  janela = new BrowserWindow({
+    ...area(),
+    show: false, frame: false, transparent: true, hasShadow: false, resizable: false, skipTaskbar: true, alwaysOnTop: true,
+    // sem foco, a janela nunca rouba o teclado; no Linux isto também a tira do gerenciador de janelas (fica em todas as
+    // áreas de trabalho e fora do Alt+Tab)
+    focusable: false,
+    webPreferences: { preload: aqui('ponte.cjs'), backgroundThrottling: false, autoplayPolicy: 'no-user-gesture-required' },
+  });
+  // o clique começa passando em tudo: se a conversa com o servidor X falhar, ninguém fica sem a área de trabalho
+  janela.setIgnoreMouseEvents(true);
+  if (LINUX) ouvirClique(); else janela.setAlwaysOnTop(true, 'screen-saver');
+  janela.webContents.on('console-message', ({ level, message }) => { if (level === 'error') console.error('[tela]', message); });
+  janela.loadFile(aqui('../tela/index.html'));
+
+  for (const mudou of ['display-metrics-changed', 'display-added', 'display-removed']) screen.on(mudou, () => janela.setBounds(area()));
+  ipcMain.on('pronta', () => { avisarFamilia(); janela.showInactive(); seguirMouse(); });
+  ipcMain.on('pegar-mouse', (_, sim) => { if (!LINUX) janela.setIgnoreMouseEvents(!sim); });
+
+  bandeja = new Tray(nativeImage.createFromPath(aqui('icone.png')).resize({ width: LINUX ? 22 : 16 }));
+  bandeja.setToolTip('Joli Desktop');
+  montarMenu();
+}
+
+// A área sem a barra e sem a dock. Do tamanho do monitor inteiro, o GNOME trata a janela como tela cheia: esconde a barra
+// e segura as notificações.
+const area = () => screen.getPrimaryDisplay().workArea;
+
+const avisarFamilia = () => janela.webContents.send('familia', { podem: [...podem], quantos });
+
+// No Windows é por aqui que a página sabe que o mouse chegou num porquinho e pede para pegar o clique.
+// ⚠️ Pelo XWayland o sistema só conta onde está o mouse enquanto ele passa por janelas X11 (e pelos porquinhos). Por isso
+// a página recebe só as mudanças: posição que não muda faz tempo é posição velha, e ela para de confiar.
+function seguirMouse() {
+  let antes = '';
+  const relogio = setInterval(() => {
+    if (!janela.isVisible()) return;
+    const p = screen.getCursorScreenPoint(), b = janela.getBounds(), agora = `${p.x},${p.y}`;
+    if (agora === antes) return;
+    antes = agora;
+    janela.webContents.send('mouse', { x: p.x - b.x, y: p.y - b.y });
+  }, 33);
+  // sem isto, ao sair o relógio consulta a janela que já não existe, e o erro segura o app aberto num diálogo
+  janela.on('closed', () => clearInterval(relogio));
+}
+
+async function ouvirClique() {
+  let entrada = null, ultimas = [];
+  const passar = () => {
+    if (!entrada || janela.isDestroyed()) return;
+    const k = screen.getPrimaryDisplay().scaleFactor;
+    const areas = ultimas.map(a => ({ x: Math.round(a.x * k), y: Math.round(a.y * k), width: Math.round(a.width * k), height: Math.round(a.height * k) }));
+    entrada.pegarEm(janela.getNativeWindowHandle().readUInt32LE(0), areas);
+  };
+  ipcMain.on('forma', (_, areas) => { ultimas = areas; passar(); });
+  janela.on('closed', () => entrada?.fechar());
+  try { entrada = await abrirEntrada(); passar(); } catch (e) { console.error('Os porquinhos não vão ouvir o mouse.', e.message); }
+}
+
+// a página não sabe que foi escondida (backgroundThrottling desligado): sem o aviso, continuaria desenhando para ninguém
+function esconder(sim) {
+  if (sim) janela.hide(); else janela.showInactive();
+  janela.webContents.send('escondida', sim);
+}
+
+function montarMenu() {
+  bandeja.setContextMenu(Menu.buildFromTemplate([
+    ...Object.entries(FAMILIA).map(([quem, { nome }]) => ({
+      label: nome, type: 'checkbox', checked: podem.has(quem),
+      click: ({ checked }) => { if (checked) podem.add(quem); else podem.delete(quem); avisarFamilia(); },
+    })),
+    { type: 'separator' },
+    { label: 'Quantos por vez', submenu: [1, 2, 3, Object.keys(FAMILIA).length].map(n => ({
+      label: n > 3 ? 'Todos' : String(n), type: 'radio', checked: n === quantos, click: () => { quantos = n; avisarFamilia(); },
+    })) },
+    { label: 'Chamar todo mundo', click: () => janela.webContents.send('chamar') },
+    { label: 'Hora de nanar', click: () => janela.webContents.send('nanar') },
+    { label: 'Esconder', type: 'checkbox', click: ({ checked }) => esconder(checked) },
+    { type: 'separator' },
+    { label: 'Sair', click: () => app.quit() },
+  ]));
+}
