@@ -11,14 +11,14 @@ import { linguaDe } from '../nucleo/linguas.js';
 import { FAIXAS, RECADOS, avisoDaVersao } from '../nucleo/recados.js';
 import { BATISMO } from '../nucleo/voce.js';
 import { RITMO } from './atores.js';
-import { criarADois } from './a-dois.js';
 import { criarBola } from './bola.js';
+import { criarCenas } from './cenas/index.js';
 import { criarDisco } from './disco.js';
+import { coisa, lancheDe, vCaixote, vMacarrao, vMelanciona, vPrato, vTerrinha } from './objetos.js';
+import { LADO_A_LADO, criarPassos } from './passos.js';
 import { criarPopoPopiLucia } from './popo-popi-lucia.js';
-import { coisa, lancheDe, vCaixote, vFumaca, vMacarrao, vMelanciona, vPrato, vTerrinha } from './objetos.js';
 
 const PRODUTOS = ['tomate', 'cenoura', 'milho', 'abobora', 'morango', 'alface', 'ovo', 'leite'];
-const LADO_A_LADO = 0.85;
 // quantos segundos a Luma espera alguém jogar a bolinha
 const ESPERA_JOGADA = 14;
 // de onde ele corre para pular na poça, e até onde a lama espirra, em ladrilhos
@@ -27,58 +27,7 @@ const porquinho = q => q.quem !== 'luma';
 
 export function criarComportamentos(M) {
   const { palco, papel, folhas } = M;
-  /** espera a fala de antes sair do balão, para uma não apagar a outra no meio da leitura */
-  function* calado(p) { yield* ate(() => !papel.falando(p)); }
-  /** uma fala da lista, do jeito de p (nucleo/voce.js); `q` é o irmão com quem ele fala, se for com um */
-  const texto = (p, lista, q) => { const fala = M.boca.escolher(p.quem, lista); return q ? E.comNome(fala, p.quem, q.quem) : fala; };
-  /** começa a falar e segue a vida; devolve quantos segundos a fala dura */
-  function* diz(p, lista, q) { yield* calado(p); return papel.falar(p, texto(p, lista, q)); }
-  /** fala e só segue depois de dar tempo de ler */
-  function* dizer(p, lista, q) { yield* esperar((yield* diz(p, lista, q)) + 0.4); }
-  function* andar(p, [x, z], corre = false) {
-    p.ritmo = corre ? RITMO.corre : RITMO.anda;
-    p.ir([[x, z]]);
-    try { yield* ate(() => p.estado !== 'andando'); } finally { p.ritmo = RITMO.anda; }
-  }
-  function* posar(p, pose, seg) { p.pose = pose; try { yield* esperar(seg); } finally { p.pose = null; } }
-  /** cresce a coisa do tamanho `de` até `para` */
-  function* crescer(objeto, seg, de = 0.05, para = 1) {
-    for (let t = 0; t < seg; t += yield) objeto.scale.setScalar(de + (para - de) * t / seg);
-    objeto.scale.setScalar(para);
-  }
-  /** a coisa voa em arco de onde está até (x, z), na altura `y` */
-  function* arremessar(objeto, x, z, seg, alto = 0.6, y = 0) {
-    const { x: x0, y: y0, z: z0 } = objeto.position;
-    for (let t = 0; t < seg; t += yield) {
-      const k = t / seg;
-      objeto.position.set(x0 + (x - x0) * k, y0 * (1 - k) + y * k + Math.sin(k * Math.PI) * alto, z0 + (z - z0) * k);
-    }
-    objeto.position.set(x, y, z);
-  }
-  const beirada = p => (palco.paraTela(p.pos.x, 0).x < palco.tam.w / 2 ? -1 : 1);
-  /** some pela beirada, fica `seg` lá fora e entra na mesma altura; `la` roda antes de entrar */
-  function* irLaFora(p, lado, seg, la = () => {}) {
-    yield* andar(p, palco.fora(lado, p.pos.y), true);
-    p.mostrar(false);
-    try { yield* esperar(seg); la(); } finally { p.mostrar(true); }
-  }
-  /** leva a coisa no colo até o lugar */
-  function* carregar(p, objeto, lugar) {
-    p.frente.add(objeto); p.colo = true;
-    try { yield* andar(p, lugar); } finally { p.frente.remove(objeto); p.colo = false; }
-  }
-  /** chega do lado de q, que fica esperando; devolve false se q foi embora no meio */
-  function* chegarEm(p, q, corre) {
-    M.chamar(q, p);
-    const lado = p.pos.x < q.pos.x ? -1 : 1;
-    const dentro = x => Math.abs(palco.dentro(x, q.pos.y)[0] - x) < 0.01;
-    const x = q.pos.x + lado * LADO_A_LADO;
-    yield* andar(p, [dentro(x) ? x : q.pos.x - lado * LADO_A_LADO, q.pos.y], corre);
-    p.conversarCom(q);
-    yield* esperar(0.3);
-    return M.junto(q);
-  }
-
+  const passos = criarPassos(M), { calado, texto, diz, dizer, andar, posar, crescer, arremessar, beirada, irLaFora, carregar, chegarEm, fumegar } = passos;
   /** vai lá fora buscar a folha que `criar` devolve e traz arrastando; fala no caminho */
   function* puxar(p, falas, criar) {
     const lado = beirada(p);
@@ -122,16 +71,6 @@ export function criarComportamentos(M) {
   }
   /** alguém à toa que p trate como pequeno */
   const umMenor = p => M.companhia(p, q => maisNovo(q.quem, p.quem));
-  /** o que está quente no chão solta fumaça por `seg` segundos */
-  function* fumegar(x, z, seg) {
-    const fumacas = [0, 1, 2].map(i => ({ f: palco.por(coisa('fumaca', vFumaca, 60), { x, z, raio: 0.1, alto: 0.6 }), fase: i / 3 }));
-    try {
-      for (let t = 0; t < seg; t += yield) for (const { f, fase } of fumacas) {
-        const k = (t * 0.5 + fase) % 1;
-        f.objeto.position.set(x + Math.sin((k + fase) * 7) * 0.03, 0.18 + k * 0.4, z); f.objeto.scale.setScalar(1 - k * 0.8);
-      }
-    } finally { for (const { f } of fumacas) f.tirar(); }
-  }
   // ----- a lama
   const cairNaLama = (p, n, forca) => { M.lama.coroa(p.pos.x, p.pos.y, { n, forca, raio: p.raio * 0.8 }); M.lama.em(p.pos.x, p.pos.y)?.onda(p.pos.x, p.pos.y, forca); };
   /** o pulo em arco até (x, z), de pernas para a frente */
@@ -842,7 +781,7 @@ export function criarComportamentos(M) {
     M.tirar(p);
   },
   *acompanhar(q, p) { for (let t = 0; t < 25; t += yield) if (p.perto(q) < 4) q.conversarCom(p); },
-  /** fica por conta de quem conduz a cena (a-dois.js), que larga ele no fim; o limite é para o caso de ela falhar */
+  /** fica por conta de quem conduz a cena (cenas/), que larga ele no fim; o limite é para o caso de ela falhar */
   *emCena() { yield* esperar(120); },
   *mordido(p, luma) {
     papel.calar(p); p.pulo = 0.45;
@@ -898,7 +837,5 @@ export function criarComportamentos(M) {
     if (vez % 3 === 0) yield* dizer(p, F.CHAMADO); else yield* esperar(5);
   },
   };
-  return Object.assign(comportamentos,
-    criarADois(M, { calado, texto, andar, posar, arremessar, chegarEm }),
-    criarPopoPopiLucia(M, { diz, dizer, andar, posar, crescer, arremessar, beirada, irLaFora, carregar, chegarEm, fumegar }));
+  return Object.assign(comportamentos, criarCenas(M, passos), criarPopoPopiLucia(M, passos));
 }

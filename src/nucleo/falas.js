@@ -1,6 +1,8 @@
 // As falas. As de bordão ("Milton na área!", "Cansei! Vou tirar uma soneca.") vêm da Joli Farm (src/jogo/falas.js); as
 // que falam da tela, do mouse e das janelas são daqui. {v} é como ele chama a pessoa (voce.js), e {n}, o outro com quem
 // ele fala (entre-eles.js).
+import { emTres } from './linguas.js';
+
 export const OI = {
   kevin: ['RÓÓÓNC! Assustei?', 'Hehehe, sou eu, o Kevin!', 'Cheguei! Escondam os rabicós!', 'Tô só passeando... hehe.'],
   dani: ['Dani na área! Por onde eu começo?', 'Cheguei! Pode deixar o pesado comigo.', 'Cheguei! Com essas pernas eu alcanço tudo.', 'Ajudante grandão a postos!'],
@@ -132,7 +134,15 @@ export const HORTA = { cava: ['Aqui a terra é boa!', 'Vou plantar só uma abobo
 export const CORRERIA = { vai: ['Eu sou rápido, você vai ver!', 'Corre, corre, corre!', 'Quem chegar por último é ovo podre!'], cansa: ['Cansei! Vou tirar uma soneca.', 'Ufa! Minhas perninhas pediram arrego.', 'A minha energia acabou!'] };
 export const AVIAO = { sai: ['PIG-MTP pedindo autorização pra decolar!', 'Vou buscar o avião. Já volto!'], voa: ['Milton na área!', 'Milton na área! O céu tá lindo hoje.', 'Rasante! Segura o chapéu!'], volta: ['Pouso perfeito! Sentiu a minha falta?', 'Teco-teco firme e forte. Câmbio!'] };
 export const ENTREGA = { sai: ['Vou ali no caminhão, {v}.', 'Deixa eu buscar sua encomenda.'], chega: ['Entrega do Joli Market!', 'Tá fresquinho, {v}! Pode pegar.'], fim: ['Qualquer coisa, é só ligar!', 'A freguesia adorou essa remessa.'] };
-export const CAFE = { oferece: ['Cafezinho da Joli Coffee! Coado na hora.', 'Toma, {n}! Tá quentinho.', 'Pausa pro café, gente!'], agradece: ['Hmm, que cheirinho bom!', 'Valeu, {n}! Salvou o dia.', 'Ahh... nada como uma pausa.'], sozinho: ['Esse é pra você aí do outro lado.', 'Deixei um café aqui, tá?'] };
+export const CAFE = {
+  oferece: emTres(['Cafezinho da Joli Coffee! Coado na hora.', 'Toma, {n}! Tá quentinho.', 'Pausa pro café, gente!'],
+    ['¡Un cafecito de la Joli Coffee!', 'Toma, {n}. Está calentito.']),
+  agradece: emTres(['Hmm, que cheirinho bom!', 'Valeu, {n}! Salvou o dia.', 'Ahh... nada como uma pausa.'],
+    ['Hmm, ¡qué cheirito bueno!', '¡Gracias, {n}! Me salvó el día.'],
+    ['Grazie, {n}! Ma já almoçou?', 'Ah, un espresso! Che perfume!']),
+  sozinho: emTres(['Esse é pra você aí do outro lado.', 'Deixei um café aqui, tá?'],
+    ['Este es para usted, del otro lado de la pantalla.', 'Dejé un cappuccino aquí, ¿tá?']),
+};
 export const CUIDA = {
   pergunta: {
     picoca: ['¿Todo bien por aquí?', '¿Ya bebió água hoy?'],
@@ -142,27 +152,43 @@ export const CUIDA = {
     picoca: ['Una pausa y volvemos al trabajo, ¿tá?', 'Si necesita más que eso, Picolla viene corriendo.'],
     picolla: ['Barriga cheia, cabeça boa! Capisce?', 'Cinco minutinhos de pausa. A Picolla deixa.', 'Piano piano se vai longe.', 'Io tô orgulhosa de você. Molto!'],
   },
-  resposta: ['Ai, {n}... tô sim!', 'Tô, {n}! Juro!', 'Mais ou menos, {n}...'],
+  resposta: emTres(['Ai, {n}... tô sim!', 'Tô, {n}! Juro!', 'Mais ou menos, {n}...'],
+    ['¡Comí dos veces, {n}!', 'Sí, {n}. Casi. (olha pro lado)']),
 };
 /** a macarronada da Picolla: `come` é de quem ganha o prato */
 export const MACARRONADA = {
   sai: ['Un attimo! Io vou na cozinha e já volto!', 'Io ouvi una barriga roncando. Já volto!'], traz: ['Ecco, {n}! Mangia, mangia!', 'Assopra que tá quente, {n}!'],
-  come: ['Nhoc nhoc... que delícia, {n}!', 'Tem mais, {n}?', 'Hmm! Esse molho é mágico!'], fim: ['Comeu tudinho! Che orgulho!', 'Ecco! Agora aguenta até o jantar.'],
+  come: emTres(['Nhoc nhoc... que delícia, {n}!', 'Tem mais, {n}?', 'Hmm! Esse molho é mágico!'],
+    ['¡Ñac ñac! ¡Qué rico, {n}!', '¿Hay más, {n}? ¿Y un huesito?']),
+  fim: ['Comeu tudinho! Che orgulho!', 'Ecco! Agora aguenta até o jantar.'],
   sozinha: ['Questo é pra você, {v}! Mangia!', 'Deixei un pratinho aqui. Non deixa esfriar!'],
 };
 /** o Popo e a motinha: `aceita` e `agradece` são de quem vai no sidecar, e a Popi tem os dela */
 export const MOTO = {
   busca: ['Vou ali buscar a motinha. Já volto!', 'Ouviu? É a motinha me chamando.'], chega: ['Bibi! Motinha calibrada!', 'Pneu cheio, tanque cheio. Bora!'],
   convida: ['Sobe no sidecar, {n}!', 'Tem lugar aqui do lado, {n}!'], sozinho: ['O sidecar tá vazio. Cabe você, {v}?', 'Quer uma carona, {v}? Eu vou devagar!'],
-  aceita: ['Eba! Vou na janelinha!', 'Vrum vrum!', 'Cabe eu e o meu lanche?'], passeia: ['Olha a curva!', 'Sente só o vento no focinho!', 'Lombada! Segura!'],
-  desce: ['Fim da linha, {n}! Gostou?', 'Chegamos, {n}! E sem furar pneu.'], agradece: ['De novo! De novo!', 'Valeu, {n}! Passou voando.'],
+  aceita: emTres(['Eba! Vou na janelinha!', 'Vrum vrum!', 'Cabe eu e o meu lanche?'],
+    { luma: ['¡Guau! ¡La cabeza va para afuera!', '¡Vrum vrum! ¡Más rápido!'], picoca: ['¡Ay, mi topete! ¡Despacito!'] },
+    ['Piano, {n}! Piano! Tem capacete?', 'Mamma mia, che vento!']),
+  passeia: ['Olha a curva!', 'Sente só o vento no focinho!', 'Lombada! Segura!'],
+  desce: ['Fim da linha, {n}! Gostou?', 'Chegamos, {n}! E sem furar pneu.'], agradece: emTres(['De novo! De novo!', 'Valeu, {n}! Passou voando.'],
+    ['¡De nuevo! ¡De nuevo!', '¡Gracias, {n}! ¡Qué aventura!'],
+    ['Ufa! Ma che bella volta, {n}!', 'Grazie, {n}! Na próxima io levo o casaco.']),
   popi: { aceita: ['Devagar, meu bem! O meu chapéu!', 'Que saudade desse ventinho no focinho!'], agradece: ['Igual ao nosso primeiro passeio!', 'Domingo tem de novo, né?'] },
 };
-export const BOMBOM = { oferece: ['Toma, {n}! Um bombom pra dar energia.', 'Bombom da chocolateria, {n}! Fui eu que fiz.'], agradece: ['Hmm! Derrete na boca!', 'Valeu, {n}! Só tem um?'], sozinho: ['Esse é o mais caprichado da caixa. É seu!', 'Deixei um bombom aqui. Come antes que o Kevin apareça!'] };
+export const BOMBOM = {
+  oferece: ['Toma, {n}! Um bombom pra dar energia.', 'Bombom da chocolateria, {n}! Fui eu que fiz.'],
+  agradece: emTres(['Hmm! Derrete na boca!', 'Valeu, {n}! Só tem um?'],
+    ['¡Qué delicia, {n}! ¿Hay otro?', 'Hmm... ¡se derrite en la boca!'],
+    ['Hmm! Delizioso, {n}! Ma e o almoço?', 'Che buono! Guardo metade pros bambini.']),
+  sozinho: ['Esse é o mais caprichado da caixa. É seu!', 'Deixei um bombom aqui. Come antes que o Kevin apareça!'],
+};
 /** o bolo da Popi: `come` é de quem ganha. Para a Luma, em vez de bolo, é um `biscoito` */
 export const ASSAR = {
   comeca: ['Mãos à massa! Hoje tem bolo.', 'Bolo de fubá, receita da Vovó!'], forno: ['Agora é com o forno.', 'Cheirinho de bolo no ar!', 'Não pode abrir antes da hora, hein?'], pronto: ['Plim! Saiu do forno!', 'Tcharam! Ficou lindo!'],
-  traz: ['Toma, {n}! Bolo quentinho.', 'Come tudo, {n}, que dá energia!', 'Fiz pensando em você, {n}.'], come: ['Nhoc nhoc... melhor bolo do mundo!', 'Acabou? Tem outro no forno?', 'Hmm! Tem gosto de domingo!'],
+  traz: ['Toma, {n}! Bolo quentinho.', 'Come tudo, {n}, que dá energia!', 'Fiz pensando em você, {n}.'], come: emTres(['Nhoc nhoc... melhor bolo do mundo!', 'Acabou? Tem outro no forno?', 'Hmm! Tem gosto de domingo!'],
+    ['¡Ñom ñom! ¡El mejor pastel del mundo!', '¿Ya se acabó? ¿Hay otro en el horno?'],
+    ['Hmm! Bravissima! Che bolo!', 'Ma que massa fofinha! Me ensina?']),
   fim: ['Comeu tudo! Que orgulho!', 'A Vovó ia aprovar!'], sozinha: ['Esse é pra você aí do outro lado. Cuidado, tá quente!', 'Deixei um bolo aqui. Esconde do Dani!'],
   biscoito: { traz: ['Só um, hein, {n}? Biscoito de aveia, que cachorro pode.', 'Dá a patinha, {n}? Isso! Toma o biscoito.'], come: ['¡Ñac! ¡Qué rico! ¿Hay otro?', '¡Guau! ¡El mejor biscoito de la pantalla!'], fim: ['Boa menina!', 'Mas não conta pro Kevin, hein?'] },
 };
@@ -174,7 +200,10 @@ export const ALUGUEL = {
   achado: { moeda: ['E achei uma moedinha no caminho! É sua.'], semente: ['E olha o que eu achei no passeio: uma semente!'], cereja: ['E trouxe uma cereja! Rolei ela até aqui.'] },
 };
 export const MEGAFONE = {
-  alo: ['ALÔ, ALÔ! SOM! TESTANDO!', 'ATENÇÃO! AQUI É A LÚCIA!'], ouve: ['Ai, meus ouvidos!', 'Que voz enorme pra uma coisinha!', 'Sim, comandante!'], fim: ['Pronto. Falei baixinho, né?', 'A comandante agradece a atenção.'],
+  alo: ['ALÔ, ALÔ! SOM! TESTANDO!', 'ATENÇÃO! AQUI É A LÚCIA!'], ouve: emTres(['Ai, meus ouvidos!', 'Que voz enorme pra uma coisinha!', 'Sim, comandante!'],
+    ['¡Ay, mis orejitas!', '¡Cuánta voz para una cosita tan chiquita!', '¡Sí, comandante!'],
+    ['Mamma mia, che pulmão!', 'Piccolina, vai ficar rouca! Quer mel?']),
+  fim: ['Pronto. Falei baixinho, né?', 'A comandante agradece a atenção.'],
   anuncio: ['HORA DA PAUSA! ISSO É UMA ORDEM!', 'QUEM DEIXOU TANTA ABA ABERTA?', 'A COMANDANTE MANDA: BEBAM ÁGUA!', 'HOJE TEM GINCANA! O PRÊMIO É UMA TAMPINHA!', 'PROCURA-SE O DONO DE UMA SETINHA BRANCA!', 'VAGAS NO NANO HOSTEL! CAFÉ DA MANHÃ INCLUÍDO!'],
 };
 export const FOGUETE = {
@@ -184,33 +213,47 @@ export const FOGUETE = {
 /** quando a pessoa arremessa um mais novo, a Picolla corre para ver: `bronca` é para a pessoa */
 export const ACODE = {
   corre: ['Mamma mia! {N}!', 'Madonna! Machucou, {n}?!'], ve: ['Deixa io ver... Nem un arranhão. Ufa!', 'Un beijinho e passa. Ecco!'],
-  resposta: ['Tô bem, {n}!', 'Foi legal, {n}! Juro!'], bronca: ['E você, {v}... piano con os bambini, eh?', 'Cuidado con eles, {v}! São pequenininhos!'],
+  resposta: emTres(['Tô bem, {n}!', 'Foi legal, {n}! Juro!'],
+    ['¡Estoy bien, {n}!', '¡De nuevo! Digo... ¡ay, ay!']),
+  bronca: ['E você, {v}... piano con os bambini, eh?', 'Cuidado con eles, {v}! São pequenininhos!'],
 };
 export const KEVIN = {
   trama: ['Hehehe... já volto.', 'Deixa eu ver uma coisa ali fora. Juro que é só isso.', 'Fica aí trabalhando, tá? Nem olha pra cá.'],
   buu: ['BUUU!', 'BU! Olha o lobisomem!', 'RÓÓÓNC! Te peguei!', 'Ataque do porco-fantasma!'],
   ri: ['Você tinha que ver a sua cara!', 'Placar: Kevin 1, você 0!', 'Hahaha! Ai, minha barriga!', 'Hihihi, essa foi boa!'],
   fantasma: ['Uuuuuuh...', 'Uuuh, eu sou o fantasma da lixeira!', 'Uuuh, cadê os seus arquivos?', 'Ninguém salva nada hoje! Uuuh!', 'Uuuh, o lençol tá meio curto...'],
-  flagra: ['Kevin, eu tô vendo as suas patinhas.', 'Que fantasma mais rosado...', 'Kevin, devolve o lençol do varal!'], revela: ['Hehehe! Era eu!', 'Assustei? Nem um pouquinho?', 'Sou o fantasma mais rosa do mundo!'],
+  flagra: emTres(['Kevin, eu tô vendo as suas patinhas.', 'Que fantasma mais rosado...', 'Kevin, devolve o lençol do varal!'],
+    ['Kevin, estoy viendo sus patitas.', 'Qué fantasma más rosado...', '¡Kevin, devuelve la sábana!'],
+    ['Kevin, esse lençol io acabei de passar!', 'Ma che fantasma magrinho. Já comeu?']),
+  revela: ['Hehehe! Era eu!', 'Assustei? Nem um pouquinho?', 'Sou o fantasma mais rosa do mundo!'],
 };
 export const MELANCIA = { sai: ['Deu uma fominha. Já volto!', 'Vou ali buscar um lanchinho.'], chega: ['Olha! Essa é do meu tamanho!', 'Sonhei com ela a noite inteira!'], come: ['Nhoc nhoc nhoc!', 'Nhoc! Até a semente!'], fim: ['Ufa! Foi a entrada.', 'Que delícia! O que tem de almoço?', 'Guardei um pedaço pra você. Ops... guardei na barriga.'] };
 export const PULINHOS = ['¡Salta, salta, salta!', '¡Alpaca feliz anda así!', '¡Vine pulando de alegría!'];
 export const TRUFA = { fareja: ['Snif snif...', 'Hmm, tem trufa por aqui!', 'Opa, meu focinho apitou!'], cava: ['Devagar pra não estragar...', 'Focinho na terra!'], acha: ['Achei! Que perfume!', 'Trufa! Direto pro Bistrô.', 'Esse focinho vale ouro mesmo!'] };
 export const MEDIR = { mede: ['Segura a ponta da trena aí!', 'Deixa eu medir isso direito.'], conta: w => [`Deu ${w} pixels certinho. Cabe uma horta!`, `${w} pixels! Dá pra fazer um celeiro.`, `${w} pixels de largura. Tudo no prumo!`] };
-export const LUMA = { joga: ['¡Guau! ¡Tire la pelotita, {v}!', '¡La pelotita! ¡La pelotita! ¡Por favorcito!'], sozinha: ['Bueno... entonces juego yo solita.'], guarda: ['La pelotita es mía. (deita em cima dela)'], traz: ['¡Guau! ¡La traje! ¡De nuevo!', '¡Otra vez! ¡Otra vez!'], cava: ['¡Cava, cava, cava! ¡Aquí hay un tesoro!', 'Rrr... siento un cheirito bueno acá.'], achou: ['¡Un tesoro! ¡Soy rica, soy rica!', '¡Mire, mire lo que hallé!'], late: ['¡Guau! ¡Guau! ¿Quién anda ahí?', 'Rrrr... esa ventana me miró feo.'], mordida: ['Ai! Luma!', 'Ui, meu rabicó!', 'Luma, sua sapeca!', 'Oinc! Meu rabicó não é petisco!'] };
-export const CHAMADO = ['Oba! Reunião de família!', 'Cheguei!', 'Todo mundo aqui? Oinc!', 'Quem chamou?'];
-/** conversas de dois, uma fala de cada um; a primeira é de quem puxa o assunto. Cada fala vem nas LINGUAS (linguas.js). */
-export const CONVERSAS = [
-  [['Você viu o meu regador?', '¿Usted vio mi regador?', 'Viu a minha colher de pau?'], ['Tá na sua mão.', 'Está en su mano.', 'Tá na sua mão, amore.']],
-  [['O que tem atrás dessa janela?', '¿Qué hay atrás de esa ventana?', 'Che tem atrás dessa janela?'], ['Outra janela.', 'Otra ventana.', 'Una outra janela.']],
-  [['Tá trabalhando muito?', '¿Está trabajando mucho?', 'Tá trabalhando muito? E comendo?'], ['Tô olhando. Cansa do mesmo jeito.', 'Estoy mirando. Cansa igualito.', 'Io tô cuidando. Cansa mais.']],
-  [['Será que a pessoa sabe que a gente tá aqui?', '¿Será que la persona sabe que estamos aquí?', 'Será que a pessoa sabe che a gente tá aqui?'], ['Disfarça. Oinc.', 'Disimule.', 'Disfarça! Faz cara de almofada.']],
-  [['Você já comeu?', '¿Usted ya comió?', 'Já comeu? Fala a verdade.'], ['Já. Mas posso de novo.', 'Ya. Pero puedo de nuevo.', 'Já. Ma posso de novo.']],
-  [['Essa tela tem fim?', '¿Esta pantalla tiene fin?', 'Questa tela tem fim?'], ['Eu fui até a beirada. Tem parede.', 'Yo fui hasta la punta. Hay pared.', 'Io fui até a beirada. Non tem nem cozinha.']],
-  [['Conta um segredo?', '¿Me cuenta un secreto?', 'Me conta un segredo?'], ['Eu que sumi com o ícone da lixeira.', 'Yo escondí el ícono de la lixeira.', 'Io que sumi con a lixeira. Tava suja!']],
-  [['Bora tomar um café?', '¿Vamos a tomar un cafecito?', 'Bora tomar un espresso?'], ['Só se tiver bolo!', '¡Sólo si hay pastel!', 'Só se tiver tiramisù!']],
-];
-export const BILHETE = { traz: ['Chegou carta!', 'Uff... que papel pesado!', 'Olha o que eu achei lá fora!'], entrega: ['Prontinho! É pra você.', 'Li tudinho no caminho. Foi mal.', 'Pode ficar, eu trago outro.'] };
+export const LUMA = {
+  joga: ['¡Guau! ¡Tire la pelotita, {v}!', '¡La pelotita! ¡La pelotita! ¡Por favorcito!'],
+  sozinha: ['Bueno... entonces juego yo solita.'],
+  guarda: ['La pelotita es mía. (deita em cima dela)'],
+  traz: ['¡Guau! ¡La traje! ¡De nuevo!', '¡Otra vez! ¡Otra vez!'],
+  cava: ['¡Cava, cava, cava! ¡Aquí hay un tesoro!', 'Rrr... siento un cheirito bueno acá.'],
+  achou: ['¡Un tesoro! ¡Soy rica, soy rica!', '¡Mire, mire lo que hallé!'],
+  late: ['¡Guau! ¡Guau! ¿Quién anda ahí?', 'Rrrr... esa ventana me miró feo.'],
+  mordida: emTres(['Ai! Luma!', 'Ui, meu rabicó!', 'Luma, sua sapeca!', 'Oinc! Meu rabicó não é petisco!'],
+    ['¡Ay! ¡Luma!', '¡Mi rabito no es petisco, Luma!'],
+    ['Ai! Bambina! Isso non se come!', 'Ma Luma! Io te dou biscoito!']),
+};
+export const CHAMADO = emTres(['Oba! Reunião de família!', 'Cheguei!', 'Todo mundo aqui? Oinc!', 'Quem chamou?'],
+  ['¡Reunión de familia!', '¡Llegué! ¿Qué pasó?', '¿Quién llamó?'],
+  ['Todos na mesa!', 'Cheguei! Quem falta? Un, due, tre...']);
+export const BILHETE = {
+  traz: emTres(['Chegou carta!', 'Uff... que papel pesado!', 'Olha o que eu achei lá fora!'],
+    ['¡Llegó carta!', 'Uf... ¡qué papel pesado!'],
+    ['Olha a carta!', 'Ma che papel pesado!']),
+  entrega: emTres(['Prontinho! É pra você.', 'Li tudinho no caminho. Foi mal.', 'Pode ficar, eu trago outro.'],
+    ['¡Listo! Es para usted.', 'Leí todo en el camino. Perdón.'],
+    ['Ecco! É pra você.', 'Io non li. Tá bom, li un pedacinho.']),
+};
 export const BILHETES = {
   kevin: ['BU!\n\n(olha atrás de você)\n\nKevin', 'Lençol sumido do varal?\nNão sei de nada.\n\nKevin'],
   dani: ['Procura-se:\numa cama do meu tamanho.\n\nDani', 'Quem precisar alcançar\no que tá no alto, me chama.\n\nDani, o caçula'],
@@ -239,8 +282,12 @@ export const RECADO = {
 };
 /** saiu versão nova do app: `baixa` é quando a pessoa aceita */
 export const NOVIDADE = {
-  traz: ['Extra! Extra! Saiu versão nova!', 'Chegou coisa nova pra gente!'],
-  baixa: ['Oba! Te espero lá!', 'Eba! Será que vem lanche junto?'],
+  traz: emTres(['Extra! Extra! Saiu versão nova!', 'Chegou coisa nova pra gente!'],
+    ['¡Extra! ¡Extra! ¡Salió versión nueva!', '¡Llegó cosa nueva para nosotros!'],
+    ['Mamma mia, saiu versão nova!', 'Ecco! Novidade fresquinha, saiu do forno agora!']),
+  baixa: emTres(['Oba! Te espero lá!', 'Eba! Será que vem lanche junto?'],
+    ['¡Viva! ¡La espero allá!', '¡Qué alegría! ¿Y viene con merienda?'],
+    ['Bravissimo! Te espero lá!', 'Che bom! Enquanto baixa, come alguma coisa.']),
 };
 /** quando o mouse passa por cima e fica */
 export const REPAROU = {

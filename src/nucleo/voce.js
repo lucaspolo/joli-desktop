@@ -1,5 +1,6 @@
 // Como eles chamam a pessoa, e o que cada um diz por causa disso. Nas falas, {v} é o jeito de chamar ({V} no começo da
 // frase). Quem escolhe é a pessoa, na bandeja; o processo principal guarda em ajustes.json.
+import { QUALQUER_DUPLA } from './conversas/index.js';
 import * as E from './entre-eles.js';
 import * as F from './falas.js';
 import { LINGUAS, linguaDe, naLingua } from './linguas.js';
@@ -72,6 +73,6 @@ export class Boca {
   manha(quem) { return sorteia(MANHA[this.voce.tipo][linguaDe(quem)]); }
   /** uma conversa de dois, com as falas alternadas entre eles; `sobre` é para ser sobre a mamãe ou o papai */
   conversa(a, b, sobre) {
-    return sorteia(sobre && this.pais ? SOBRE[this.voce.tipo] : F.CONVERSAS).map((fala, i) => { const quem = i % 2 ? b : a; return [quem, fala[LINGUAS.indexOf(linguaDe(quem))]]; });
+    return sorteia(sobre && this.pais ? SOBRE[this.voce.tipo] : QUALQUER_DUPLA).map((fala, i) => { const quem = i % 2 ? b : a; return [quem, fala[LINGUAS.indexOf(linguaDe(quem))]]; });
   }
 }

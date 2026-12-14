@@ -1,5 +1,6 @@
 // As manias dos três que vieram da fazenda depois: a motinha e o bombom do Popo, o bolo da Popi, e o aluguel, o megafone e
-// a Missão NANO da Lúcia. Os dois à toa no fim da tarde estão em a-dois.js (namorar).
+// a Missão NANO da Lúcia. Os dois à toa no fim da tarde estão em cenas/carinhos.js
+// (namorar).
 import * as THREE from 'three';
 import { VI } from '../joli-farm/render/modelos.js';
 import { vBiscoito, vEnvelope } from '../joli-farm/render/bonecos.js';
@@ -8,7 +9,7 @@ import * as F from '../nucleo/falas.js';
 import { ate, esperar, rnd, sorteia } from '../nucleo/roteiro.js';
 import { noAssento } from './atores.js';
 import { Moto } from './modelo-moto.js';
-import { coisa, vBolo, vBombom, vChama, vColherDePau, vFoguete, vForninho, vFumaca, vParaquedas, vPlataforma, vTigela, vTripulante } from './objetos.js';
+import { coisa, vBolo, vBombom, vChama, vColherDePau, vFoguete, vForninho, vParaquedas, vPlataforma, vTigela, vTripulante } from './objetos.js';
 
 // quantos segundos a Popi fica quando vem de carona na motinha
 const VISITA_DA_POPI = 75;
@@ -16,27 +17,8 @@ const TRIPULACAO = [['Ana', 0xf2d14a, 0x5a3424, 0xe0463e], ['Bia', 0x8fd0b0, 0xc
 const LONA = [[0xfafafa, 0xf28fac], [0xfafafa, 0x8fb6e8], [0xfafafa, 0x9bd18b]];
 const ACHADOS = ['moeda', 'semente', 'cereja'];
 
-export function criarPopoPopiLucia(M, { diz, dizer, andar, posar, crescer, arremessar, beirada, irLaFora, carregar, chegarEm, fumegar }) {
+export function criarPopoPopiLucia(M, { diz, dizer, andar, posar, crescer, arremessar, beirada, irLaFora, carregar, chegarEm, fumegar, baforada, pularPara }) {
   const { palco, papel } = M;
-  /** uma baforada que anda com a velocidade `v`, em ladrilhos por segundo, e some */
-  function baforada(x, y, z, v = [0, 0.25, 0], lado = 60) {
-    const nuvem = palco.por(coisa('fumaca', vFumaca, lado), { x, z, raio: 0.1, alto: 0.15 });
-    nuvem.objeto.position.y = y;
-    nuvem.passo = dt => { const { position: o } = nuvem.objeto; o.x += v[0] * dt; o.y += v[1] * dt; o.z += v[2] * dt; };
-    nuvem.sumir(0.25);
-  }
-  /** o pulo de onde está até (x, z), na altura `alto` */
-  function* pularPara(p, x, z, alto) {
-    const { x: x0, y: z0 } = p.pos, alto0 = p.alt, seg = 0.5;
-    p.puxado = true;
-    try {
-      for (let t = 0; t < seg; t += yield) {
-        const k = t / seg;
-        p.colocar(x0 + (x - x0) * k, z0 + (z - z0) * k); p.alt = alto0 + (alto - alto0) * k + Math.sin(k * Math.PI) * 0.35;
-      }
-      p.colocar(x, z);
-    } finally { p.puxado = false; p.alt = 0; }
-  }
   function* subir(p, banco) { yield* pularPara(p, ...noAssento(banco)); p.pegarCarona(banco); }
   function* descer(p, dx) {
     const { alt } = p;
