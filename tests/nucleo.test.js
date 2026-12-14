@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CONVERSAS, QUALQUER_DUPLA, conversasDe } from '../src/nucleo/conversas/index.js';
+import { CONVERSAS, QUALQUER_DUPLA, QUALQUER_TRIO, conversasDe, rodasDe } from '../src/nucleo/conversas/index.js';
 import { lerConversas } from '../src/nucleo/conversas/ler.js';
 import * as ENTRE from '../src/nucleo/entre-eles.js';
 import { Gotas } from '../src/nucleo/gotas.js';
@@ -87,10 +87,17 @@ test('o pôr do sol é só do Popo e da Popi, e os dois vêm um atrás do outro'
   }
 });
 
-test('toda dupla tem conversa própria, e quem fala nela existe', () => {
-  for (const dupla of DUPLAS) assert.ok(conversasDe(...dupla).length, `conversa de ${dupla.join(' e ')}`);
-  for (const conversa of CONVERSAS) for (const [quem, fala] of conversa) assert.ok(quem in FAMILIA, `${quem}: ${fala}`);
+test('toda dupla tem três conversas ou mais, e quem fala nelas existe', () => {
+  for (const dupla of DUPLAS) assert.ok(conversasDe(...dupla).length >= 3, `${dupla.join(' e ')} têm ${conversasDe(...dupla).length}`);
+  // conversa pronta não passa por Boca.tratar: um {n} sairia escrito assim no balão
+  for (const conversa of CONVERSAS) for (const [quem, fala] of conversa) { assert.ok(quem in FAMILIA, `${quem}: ${fala}`); assert.doesNotMatch(fala, /[{}[\]]/); }
   assert.deepEqual(conversasDe('popo', 'ed'), conversasDe('ed', 'popo'));
+});
+
+test('a roda chama quem tem conversa escrita com ele, e só quem está na tela', () => {
+  assert.deepEqual(rodasDe('ed', ['hud', 'dani', 'beto']), [['dani', 'hud']]);
+  assert.deepEqual(rodasDe('ed', ['hud', 'beto']), []);
+  for (const quem of TODOS) for (const roda of rodasDe(quem, TODOS)) assert.ok(!roda.includes(quem) && conversasDe(quem, ...roda).length, `${quem} com ${roda}`);
 });
 
 test('uma conversa é um parágrafo, com os gestos entre colchetes', () => {
@@ -279,7 +286,9 @@ test('todo mundo tem o que dizer só para a mamãe e só para o papai', () => {
 
 test('o gesto de cada fala é uma pose que existe', () => {
   const codigo = readFileSync(new URL('../src/tela/atores.js', import.meta.url), 'utf8');
-  for (const [, gesto] of Object.values(MANHA).flatMap(m => LINGUAS.flatMap(l => m[l])).flat()) if (gesto && gesto !== 'pulo') assert.ok(codigo.includes(`'${gesto}'`) || new RegExp(`\\b${gesto}\\b`).test(codigo), gesto);
+  const daManha = Object.values(MANHA).flatMap(m => LINGUAS.flatMap(l => m[l])).flat().map(([, gesto]) => gesto), dasConversas = [...CONVERSAS, ...QUALQUER_TRIO].flat().flatMap(([, , gestos]) => gestos ?? []);
+  const SINAIS = ['pulo', '♥', '★', '♪', '!', '?'];
+  for (const gesto of [...daManha, ...dasConversas]) if (gesto && !SINAIS.includes(gesto)) assert.ok(codigo.includes(`'${gesto}'`) || new RegExp(`\\b${gesto}\\b`).test(codigo), gesto);
 });
 
 test('a Luma e a Picoça falam portunhol em tudo, e os outros nunca', () => {
@@ -290,6 +299,7 @@ test('a Luma e a Picoça falam portunhol em tudo, e os outros nunca', () => {
   for (const quem of ['luma', 'picoca']) {
     for (const [k, v] of Object.entries(FALAS)) textos(v?.[quem]).forEach(f => delas(quem, f, k));
     for (const conversa of CONVERSAS) for (const [q, f] of conversa) if (q === quem) delas(quem, f, 'conversa');
+    for (const f of [...QUALQUER_DUPLA.flat(), ...QUALQUER_TRIO.flat().map(([, fala]) => fala)]) delas(quem, f[1], 'conversa de qualquer um');
     for (const f of SOB_O_NOME(ENTRE, quem)) delas(quem, f, 'cena');
     for (const r of RECADOS[quem]) textos([r.texto, r.legenda]).forEach(f => delas(quem, f, 'recado'));
     for (const g of [NOME, MAMAE, PAPAI]) for (const chave of ['portunhol', quem]) for (const [k, l] of Object.entries(g[chave] ?? {})) if (k !== 'RECADOS') textos(l).forEach(f => delas(quem, f, k));
@@ -309,14 +319,14 @@ test('a Luma e a Picoça falam portunhol em tudo, e os outros nunca', () => {
 });
 
 test('a Picolla fala português com sotaque em tudo', () => {
-  // é por estas quatro que se reconhece o sotaque: ela diz non, un, una e con
-  const SEM_SOTAQUE = /(?<!\p{L})(não|um|uma|com)(?!\p{L})/iu, dela = (f, onde) => assert.doesNotMatch(f, SEM_SOTAQUE, `${onde}: ${f}`);
+  // é por estas quatro que se reconhece o sotaque: ela diz non, un, una e con. Entre parênteses fala o narrador.
+  const SEM_SOTAQUE = /(?<!\p{L})(não|um|uma|com)(?!\p{L})/iu, dela = (f, onde) => assert.doesNotMatch(f.replace(/\([^)]*\)/g, ''), SEM_SOTAQUE, `${onde}: ${f}`);
   for (const modulo of [FALAS, NOME, MAMAE, PAPAI, FALAS.CUIDA]) for (const [k, v] of Object.entries(modulo)) textos(v?.picolla).forEach(f => dela(f, k));
   for (const g of [NOME, MAMAE, PAPAI, ...Object.values(MANHA)]) textos(g.italiano).forEach(f => dela(f, 'italiano'));
   for (const [k, v] of [...Object.entries(FALAS.MACARRONADA).filter(([k]) => k !== 'come'), ...Object.entries(FALAS.ACODE).filter(([k]) => k !== 'resposta')]) v.forEach(f => dela(f, k));
   for (const conversa of CONVERSAS) for (const [q, f] of conversa) if (q === 'picolla') dela(f, 'conversa');
   for (const f of SOB_O_NOME(ENTRE, 'picolla')) dela(f, 'cena');
-  for (const conversa of [...QUALQUER_DUPLA, ...Object.values(SOBRE).flat()]) for (const fala of conversa) { assert.equal(fala.length, LINGUAS.length, fala[0]); dela(fala[2], 'conversa'); }
+  for (const conversa of [...QUALQUER_DUPLA, ...QUALQUER_TRIO.map(c => c.map(([, fala]) => fala)), ...Object.values(SOBRE).flat()]) for (const fala of conversa) { assert.equal(fala.length, LINGUAS.length, fala[0]); dela(fala[2], 'conversa'); }
   for (const r of RECADOS.picolla) textos([r.texto, r.linhas, r.falas?.filter(([de]) => de === 'Picolla')]).forEach(f => dela(f, 'recado'));
   const so_dos_outros = /^(FOTO\.(chega|pede|pedeDois|conta|gostou|vocePede|setinha)|SUSTO_DO_KEVIN\.(grita|ri)|POR_DO_SOL\..*)$/;
   for (const [k, lista] of [...DE_TODOS(ENTRE).filter(([k]) => !so_dos_outros.test(k)), ...['BILHETE.traz', 'BILHETE.entrega', 'CAFE.agradece', 'LUMA.mordida', 'KEVIN.flagra', 'CHAMADO', 'MOTO.aceita', 'MOTO.agradece', 'BOMBOM.agradece', 'ASSAR.come', 'MEGAFONE.ouve', 'NOVIDADE.traz', 'NOVIDADE.baixa'].map(k => [k, listaEm(k, 'ed')])]) {

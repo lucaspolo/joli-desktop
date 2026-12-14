@@ -50,7 +50,7 @@ instalador/      o ícone dos instaladores; o resto da receita está em electron
 - O que se põe no chão com `posta(objeto, x, z)`, nos truques e nas cenas, já sai sozinho, acabe como acabar.
 - `tomba` inclina o ator, `suspenso` deixa a altura dele (`alt`) por conta da cena, sem gravidade nem trombada, e `teto` empurra o balão para cima do que ele segura no alto. Quem larga um ator zera os três (`endireitar`).
 - Ir montado é `pegarCarona(x)`, e `x` é um ator ou qualquer coisa com `pos`, `ang`, `alt`, `fase` e `assento` (a `Moto` tem dois: ela e o `sidecar`).
-- Personagem novo entra em `FAMILIA` e em `IDADES` e precisa das listas de fala, dos recados e de uma conversa com cada um dos outros. Os testes dizem o que falta.
+- Personagem novo entra em `FAMILIA` e em `IDADES` e precisa das listas de fala, dos recados e de três conversas com cada um dos outros. Os testes dizem o que falta.
 
 ## Como acrescentar
 
@@ -64,12 +64,14 @@ instalador/      o ícone dos instaladores; o resto da receita está em electron
 
 O sorteio e os testes a acham sozinhos. Os pesos só dizem **qual** cena: somadas, elas valem sempre o mesmo contra as manias de cada um (`TODAS_JUNTAS`), e uma a mais não tira tempo da horta nem do café.
 
-**Uma conversa:** um bloco em `src/nucleo/conversas/`, no arquivo da dupla, separado dos outros por uma linha em branco. Uma dupla pode ter quantas quiser, e os gestos são uma pose, um pulo ou um sinal que sobe da cabeça:
+**Uma conversa:** um bloco em `src/nucleo/conversas/`, no arquivo da dupla, separado dos outros por uma linha em branco. Uma dupla tem três ou mais, e os gestos são uma pose, um pulo ou um sinal que sobe da cabeça:
 
 ```
 ed: Kevin, cadê o lençol do varal?
 kevin [pulo ♥]: Que lençol?
 ```
+
+Com três nomes no bloco, ela é de trio (`em-trio.js`): a conversa de roda prefere chamar quem tem uma escrita com quem começou. As que servem para qualquer um ficam em `qualquer-dupla.js` e `qualquer-trio.js`, nas três línguas, e não podem supor que são irmãos.
 
 **Um truque:** mais um gerador na lista do artista, em `TRUQUES` (`src/tela/truques.js`). Ele devolve `false` se deu errado, e aí a fala é a de `TRUQUE.erra`. Quem tem mais de um sorteia.
 

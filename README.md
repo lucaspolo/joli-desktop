@@ -96,13 +96,13 @@ E cada um tem o seu truque, que às vezes dá errado:
 
 Quando há dois na tela, eles:
 
-- conversam (cada dupla tem a própria conversa), cochicham, se abraçam, dançam, dividem o lanche e o guarda-chuva, fazem piquenique e cochilam juntos;
+- conversam (cada dupla tem pelo menos três conversas só dela), cochicham, se abraçam, dançam, dividem o lanche e o guarda-chuva, fazem piquenique e cochilam juntos;
 - brincam de jokenpô, bola, pega-pega, corrida, susto, gangorra, cabo de guerra, esconde-esconde, bolha de sabão, estátua e pula-sela, e um faz truque para o outro aplaudir;
 - pegam carona nas costas e posam para o Hud, que vem de fora só para a foto se for preciso.
 
 Algumas cenas são de gente certa: a viola do Ed, a pechincha no caixote do Beto, o duelo dos chefs (Patrinho, Popi e Picolla), o Milton pousando com a Lúcia na torre, a Luma fugindo com a cenoura do Ed e a Picolla lavando o lençol do Kevin. O Popo e a Popi, que são casados, vêm um atrás do outro e também sentam juntos para ver o pôr do sol.
 
-Com três ou mais (em **Quantos por vez**), há também conversa de roda, telefone sem fio, ciranda, trenzinho e batata quente.
+Com três ou mais (em **Quantos por vez**), há também conversa de roda (alguns trios têm a sua), telefone sem fio, ciranda, trenzinho e batata quente.
 
 A Luma e a Picoça falam portunhol, e a Picolla, português com sotaque italiano.
 

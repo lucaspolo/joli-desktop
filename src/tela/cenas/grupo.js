@@ -1,5 +1,5 @@
 // As cenas de três ou mais. `roda` são todos, com quem puxou a cena no começo.
-import { QUALQUER_TRIO, conversasDe } from '../../nucleo/conversas/index.js';
+import { QUALQUER_TRIO, conversasDe, rodasDe } from '../../nucleo/conversas/index.js';
 import * as E from '../../nucleo/entre-eles.js';
 import { LINGUAS, linguaDe } from '../../nucleo/linguas.js';
 import { esperar, rnd, sorteia } from '../../nucleo/roteiro.js';
@@ -26,15 +26,20 @@ export const grupos = (M, { grupo, texto, dizer, durante, poeira, deFrente, junt
     yield* juntos(roda.map((a, i) => [a, [x - largura + i * passo, z + (i % 2) * 0.12]]));
   }
   const chamar = function* (p, lista) { yield* dizer(p, Math.random() < 0.4 ? E.RODA : lista); };
-
-  return {
-  prosa: grupo('prosa', function* (roda) {
+  const prosa = grupo('prosa', function* (roda) {
     yield* emFila(roda, 1);
     const deles = conversasDe(...roda.map(a => a.quem));
-    // sem conversa escrita para os três, uma que serve para quaisquer três, cada um na sua língua
-    yield* prosear(roda, deles.length ? sorteia(deles) : sorteia(QUALQUER_TRIO).map(([vez, falas, gestos]) => [roda[vez].quem, naLinguaDe(roda[vez], falas), gestos]));
+    // a escrita para os três ou, para ela não sair sempre, uma que serve para quaisquer três, cada um na sua língua
+    yield* prosear(roda, deles.length && Math.random() < 0.75 ? sorteia(deles) : sorteia(QUALQUER_TRIO).map(([vez, falas, gestos]) => [roda[vez].quem, naLinguaDe(roda[vez], falas), gestos]));
     for (const a of roda) a.pulo = 0.45;
-  }),
+  });
+
+  return {
+  // prefere chamar quem tem conversa escrita com ele: ao acaso, com a casa cheia, esses três quase nunca se juntariam
+  *prosa(p, quem) {
+    const livres = M.livres(p), rodas = rodasDe(p.quem, livres.map(a => a.quem));
+    yield* prosa(p, quem ?? (rodas.length ? sorteia(rodas).map(q => livres.find(a => a.quem === q)) : undefined));
+  },
 
   telefone: grupo('telefone', function* (roda) {
     yield* chamar(roda[0], E.TELEFONE.chama);

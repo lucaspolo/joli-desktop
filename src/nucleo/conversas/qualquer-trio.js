@@ -48,4 +48,28 @@ export const QUALQUER_TRIO = [
     [2, ['(faz uma careta pior)', '(faz uma careta pior)', '(faz careta de nonna)'], ['cocegas']],
     [0, ['Ficou perfeita.', 'Quedó perfecta.', 'Bellissima!'], ['♥']],
   ],
+  [
+    [0, ['Reunião urgente! Assunto: lanche.', '¡Reunión urgente! Tema: la merienda.', 'Reunião urgente! Assunto: janta.'], ['mostrando', '!']],
+    [1, ['Voto a favor.', 'Voto a favor.', 'Voto a favor. Con queijo.']],
+    [2, ['Eu também! Do que era?', '¡Yo también! ¿De qué era?', 'Io também! De due pratos.'], ['pulo']],
+    [0, ['Reunião encerrada. Que produtividade!', 'Reunión terminada. ¡Qué productividad!', 'Riunione finita! Che produtividade!'], ['★']],
+  ],
+  [
+    [0, ['Quem é a belezura da família?', '¿Quién es la belleza de la familia?', 'Quem é a belezza da famiglia?'], ['mostrando']],
+    [1, ['Eu!', '¡Yo!', 'Io!'], ['pulo']],
+    [2, ['Eu!', '¡Yo!', 'Io! Ma non conta pra ninguém.'], ['pulo']],
+    [0, ['Deu empate. Comigo na frente.', 'Empate. Conmigo adelante.', 'Deu empate. Con a Picolla na frente.'], ['♥']],
+  ],
+  [
+    [0, ['Eu conto até três e a gente espirra junto.', 'Cuento hasta tres y estornudamos juntos.', 'Io conto até três e a gente espirra.']],
+    [1, ['Pra quê?', '¿Para qué?', 'Ma pra quê?'], ['?']],
+    [2, ['ATCHIM!', '¡ACHÍS!', 'ETCHIÙ!'], ['sacudindo', '!']],
+    [0, ['Queimou a largada.', 'Salió antes de tiempo.', 'Saiu antes! E sem casaco, ecco.'], ['cocegas']],
+  ],
+  [
+    [0, ['Será que a gente é de verdade?', '¿Será que somos de verdad?', 'Será che a gente é de verdade?'], ['?']],
+    [1, ['A minha fome é.', 'Mi hambre sí.', 'O meu molho é.']],
+    [2, ['(belisca quem perguntou)', '(belisca quem perguntou)', '(belisca quem perguntou)'], ['!']],
+    [0, ['Ai! Tudo bem, é de verdade.', '¡Ay! Ya, ya. Somos de verdad.', 'Ahi! Va bene, é de verdade.'], ['pulo']],
+  ],
 ];
