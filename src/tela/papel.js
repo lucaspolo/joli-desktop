@@ -13,7 +13,7 @@ export function criarPapel(palco) {
   function calar(ator) { baloes.get(ator)?.d.remove(); baloes.delete(ator); }
 
   function seguirBalao(b, ator) {
-    const p = palco.paraTela(ator.pos.x, ator.pos.y, ator.alto + 0.1);
+    const p = palco.paraTela(ator.pos.x, ator.pos.y, Math.max(ator.alto, ator.teto) + 0.1);
     const x = Math.min(palco.tam.w - b.w - BEIRADA, Math.max(BEIRADA, p.x - b.w / 2));
     const y = Math.min(palco.tam.h - b.h - BEIRADA, Math.max(BEIRADA, p.y - b.h - 10));
     mover(b.d, x, y);

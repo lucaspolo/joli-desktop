@@ -1,7 +1,7 @@
 // A vida na tela: quem está nela, o que cada um resolve fazer e o que acontece quando dois se encostam. Não sabe da página
 // nem do mouse (tela.js), e por isso roda também nos testes.
 import * as THREE from 'three';
-import { cenasDe } from '../nucleo/entre-eles.js';
+import { A_DOIS, cenasDe } from '../nucleo/entre-eles.js';
 import { FAMILIA, gostosDe, maisNovo } from '../nucleo/familia.js';
 import { Mente, rnd, sorteia, sorteiaPeso } from '../nucleo/roteiro.js';
 import { Turnos } from '../nucleo/turnos.js';
@@ -32,6 +32,8 @@ export function criarVida({ palco, papel, folhas, lama, baixar = () => {} }) {
       const l = [...atores.values()].filter(q => q !== p && M.livre(q) && serve(q));
       return l.length ? sorteia(l) : null;
     },
+    /** todos os que estão à toa, menos p, do mais perto ao mais longe */
+    livres: p => [...atores.values()].filter(q => q !== p && M.livre(q)).sort((a, b) => p.perto(a) - p.perto(b)),
     todos: () => [...atores.values()].filter(q => q.raiz.visible),
     livre: q => atores.has(q.quem) && A_TOA.has(q.mente.fazendo) && !papel.falando(q) && q.alt <= 0,
     /** alguém que larga o que estiver fazendo, porque foi a pessoa que pediu */
@@ -85,7 +87,7 @@ export function criarVida({ palco, papel, folhas, lama, baixar = () => {} }) {
 
   function largar(p) {
     p.mente.parar();
-    p.largarCarona(); p.parar(); p.pose = null; p.ritmo = RITMO.anda; p.colo = p.colado = false; p.pausa = rnd(...PAUSA);
+    p.largarCarona(); p.parar(); p.endireitar(); p.pose = null; p.ritmo = RITMO.anda; p.colo = p.colado = false; p.pausa = rnd(...PAUSA);
   }
   const mandar = (p, nome, ...resto) => M.fazer(p, nome, faz[nome](p, ...resto));
 
@@ -93,12 +95,12 @@ export function criarVida({ palco, papel, folhas, lama, baixar = () => {} }) {
     if (turnos.podeIr(p.quem)) { mandar(p, 'partir'); return; }
     if (M.batizar) { M.batizar = false; mandar(p, 'batizado'); return; }
     if (M.novidade) { const versao = M.novidade; M.novidade = null; mandar(p, 'novidade', versao); return; }
-    const q = M.companhia(p), cenas = q && cenasDe(p.quem, q.quem);
+    const q = M.companhia(p), cenas = q && cenasDe(p.quem, q.quem, M.livres(p).length + 1);
     if (cenas && !M.temFotografo(p, q)) delete cenas.foto;
     const gostos = gostosDe(p.quem, new Date().getHours(), cenas);
     for (const [k, f] of Object.entries(pode)) if (gostos[k] && !f(p)) gostos[k] = 0;
     const escolha = sorteiaPeso(gostos);
-    if (cenas && escolha in cenas) mandar(p, escolha, q); else mandar(p, escolha);
+    if (cenas && escolha in A_DOIS) mandar(p, escolha, q); else mandar(p, escolha);
   }
 
   function trazer(quem) {
@@ -135,7 +137,7 @@ export function criarVida({ palco, papel, folhas, lama, baixar = () => {} }) {
 
   // dois porquinhos não ocupam o mesmo lugar: quem está perto demais escorrega para o lado
   function separar(dt) {
-    const l = [...atores.values()].filter(p => !p.puxado && !p.colado && p.raiz.visible);
+    const l = [...atores.values()].filter(p => !p.puxado && !p.suspenso && !p.colado && p.raiz.visible);
     for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) {
       const a = l[i], b = l[j], dx = b.pos.x - a.pos.x, dz = b.pos.y - a.pos.y, d = Math.hypot(dx, dz) || 0.01, falta = (a.raio + b.raio) * 0.8 - d;
       if (falta <= 0) continue;
@@ -149,7 +151,7 @@ export function criarVida({ palco, papel, folhas, lama, baixar = () => {} }) {
     for (const p of atores.values()) {
       if (Math.abs(p.impulso) < 2) continue;
       for (const q of atores.values()) {
-        if (q === p || q.puxado || q.impulso || q.montado || !q.raiz.visible) continue;
+        if (q === p || q.puxado || q.suspenso || q.impulso || q.montado || !q.raiz.visible) continue;
         // pelo que se vê: quem voa pode estar bem mais à frente no chão e mesmo assim passar em cima do outro na tela
         const a = palco.paraTela(p.pos.x, p.pos.y, p.alt), b = palco.paraTela(q.pos.x, q.pos.y, q.alt);
         if (Math.hypot(a.x - b.x, a.y - b.y) > TROMBADA) continue;

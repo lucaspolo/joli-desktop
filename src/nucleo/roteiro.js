@@ -35,11 +35,15 @@ export function sorteiaPeso(pesos, sorte = Math.random()) {
   return lista.length ? lista.at(-1)[0] : null;
 }
 
-const ultimos = new WeakMap();
-/** um item da lista, nunca o mesmo duas vezes seguidas */
+const sacos = new WeakMap();
+/** Um item da lista, como quem tira de um saco: ninguém sai de novo antes de todos os outros, nem duas vezes seguidas
+ *  quando o saco enche. */
 export function sorteia(lista) {
-  let i = Math.floor(Math.random() * lista.length);
-  if (lista.length > 1 && i === ultimos.get(lista)) i = (i + 1) % lista.length;
-  ultimos.set(lista, i);
-  return lista[i];
+  const saco = sacos.get(lista) ?? { resta: [], ultimo: -1 }, { ultimo } = saco;
+  if (!saco.resta.length) saco.resta = lista.map((_, i) => i);
+  let n = Math.floor(Math.random() * saco.resta.length);
+  if (saco.resta.length > 1 && saco.resta[n] === ultimo) n = (n + 1) % saco.resta.length;
+  [saco.ultimo] = saco.resta.splice(n, 1);
+  sacos.set(lista, saco);
+  return lista[saco.ultimo];
 }

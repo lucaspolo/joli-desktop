@@ -17,7 +17,7 @@ function criarPapelFalso() {
     ditas: [],
     falar(p, texto, seg = tempoDeLeitura(texto)) { baloes.set(p, seg); this.ditas.push([p, texto]); return seg; },
     calar: p => baloes.delete(p), falando: p => baloes.has(p),
-    coracao() {}, clarao() {}, sujarVidro() {}, tremer() {},
+    coracao() {}, clarao() {}, sujarVidro() {},
     criarDica: () => faixa, criarFaixa: () => faixa, criarTrena: () => ({ esticar() {}, tirar() {} }),
     passo(dt) { for (const [p, t] of baloes) if (t <= dt) baloes.delete(p); else baloes.set(p, t - dt); },
   };
@@ -25,7 +25,7 @@ function criarPapelFalso() {
 
 function criarFolhasFalsas() {
   const folha = () => ({ x: 0, y: 0, w: 220, h: 160, giro: 0, falta: 60, aberta: true, por() {}, girar() {}, caber() {}, fechar() {}, app: { pronto: true, comecar() {} } });
-  return { criarBilhete: folha, criarFoto: folha, criarApp: folha, quantas: () => 0, achar: () => null };
+  return { criarBilhete: folha, criarFoto: folha, criarApp: folha, quantas: () => 0, achar: () => null, tremer() {} };
 }
 
 /** uma casa com `quem` já parado no meio da tela */

@@ -116,7 +116,7 @@ test('com um irmão do lado, as cenas de dois pesam mais que as de um só', () =
 
 test('todo mundo tem as próprias falas de oi, de tela e de carinho, e todo porquinho tem bilhete', () => {
   for (const quem of Object.keys(FAMILIA)) {
-    for (const l of ['OI', 'TCHAU', 'TELA', 'CARINHO', 'REPAROU', 'TRUQUE']) assert.ok(FALAS[l][quem]?.length, `${l} de ${quem}`);
+    for (const l of ['OI', 'TCHAU', 'TELA', 'CARINHO', 'REPAROU', 'TRUQUE.chama', 'TRUQUE.fim']) assert.ok(listaEm(l, quem)?.length, `${l} de ${quem}`);
     if (quem !== 'luma') assert.ok(FALAS.BILHETES[quem]?.length, `bilhete de ${quem}`);
   }
 });
@@ -222,8 +222,11 @@ test('os limites cobrem todas as gotas, e elas nunca passam do máximo', () => {
 const textos = x => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(textos) : []);
 const bocaDe = voce => { const b = new Boca(); b.definir(voce); return b; };
 const JEITOS = [{ tipo: 'nenhum' }, { tipo: 'nome', nome: 'Zé da Silva' }, { tipo: 'mamae' }, { tipo: 'papai' }];
-/** as listas que são de todos, no formato [caminho, lista] */
-const DE_TODOS = (modulo, caminho = '') => Object.entries(modulo).filter(([k]) => !(k in FAMILIA)).flatMap(([k, v]) => (Array.isArray(v) ? [[caminho + k, v]] : v && typeof v === 'object' ? DE_TODOS(v, `${caminho}${k}.`) : []));
+/** as listas que são de todos, no formato [caminho, lista]: o que é de um só fica sob o nome dele, e em `conversa` já se diz quem fala */
+const DE_TODOS = (modulo, caminho = '') => Object.entries(modulo).filter(([k]) => !(k in FAMILIA) && k !== 'conversa').flatMap(([k, v]) => (Array.isArray(v) ? [[caminho + k, v]] : v && typeof v === 'object' ? DE_TODOS(v, `${caminho}${k}.`) : []));
+
+/** as falas que estão sob o nome de `quem`, em qualquer altura */
+const SOB_O_NOME = (modulo, quem) => Object.entries(modulo).flatMap(([k, v]) => (k === quem ? textos(v) : v && typeof v === 'object' && !Array.isArray(v) && k !== 'conversa' ? SOB_O_NOME(v, quem) : []));
 
 test('o que vem do arquivo ou da janelinha vira um jeito de chamar que serve', () => {
   for (const lixo of [undefined, null, 3, 'mamae', {}, { tipo: 'rei' }, { tipo: 'nome' }, { tipo: 'nome', nome: '  ' }, { tipo: 'toString' }]) assert.deepEqual(arrumarVoce(lixo), { tipo: 'nenhum', nome: '' });
@@ -287,6 +290,7 @@ test('a Luma e a Picoça falam portunhol em tudo, e os outros nunca', () => {
   for (const quem of ['luma', 'picoca']) {
     for (const [k, v] of Object.entries(FALAS)) textos(v?.[quem]).forEach(f => delas(quem, f, k));
     for (const conversa of CONVERSAS) for (const [q, f] of conversa) if (q === quem) delas(quem, f, 'conversa');
+    for (const f of SOB_O_NOME(ENTRE, quem)) delas(quem, f, 'cena');
     for (const r of RECADOS[quem]) textos([r.texto, r.legenda]).forEach(f => delas(quem, f, 'recado'));
     for (const g of [NOME, MAMAE, PAPAI]) for (const chave of ['portunhol', quem]) for (const [k, l] of Object.entries(g[chave] ?? {})) if (k !== 'RECADOS') textos(l).forEach(f => delas(quem, f, k));
   }
@@ -311,6 +315,7 @@ test('a Picolla fala português com sotaque em tudo', () => {
   for (const g of [NOME, MAMAE, PAPAI, ...Object.values(MANHA)]) textos(g.italiano).forEach(f => dela(f, 'italiano'));
   for (const [k, v] of [...Object.entries(FALAS.MACARRONADA).filter(([k]) => k !== 'come'), ...Object.entries(FALAS.ACODE).filter(([k]) => k !== 'resposta')]) v.forEach(f => dela(f, k));
   for (const conversa of CONVERSAS) for (const [q, f] of conversa) if (q === 'picolla') dela(f, 'conversa');
+  for (const f of SOB_O_NOME(ENTRE, 'picolla')) dela(f, 'cena');
   for (const conversa of [...QUALQUER_DUPLA, ...Object.values(SOBRE).flat()]) for (const fala of conversa) { assert.equal(fala.length, LINGUAS.length, fala[0]); dela(fala[2], 'conversa'); }
   for (const r of RECADOS.picolla) textos([r.texto, r.linhas, r.falas?.filter(([de]) => de === 'Picolla')]).forEach(f => dela(f, 'recado'));
   const so_dos_outros = /^(FOTO\.(chega|pede|pedeDois|conta|gostou|vocePede|setinha)|SUSTO_DO_KEVIN\.(grita|ri)|POR_DO_SOL\..*)$/;

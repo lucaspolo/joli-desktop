@@ -313,16 +313,53 @@ export const COCEGAS = {
   lucia: ['Hihihi! Um dedo seu é cócega no corpo inteiro!', 'HAHAHA! Socorro, nanos!'],
   luma: ['¡Jajaja guau jaja!', '¡Jijiji! ¡La patita no, la patita no!'],
 };
+/** O truque de cada um (src/tela/truques.js): `chama` enquanto ele prepara, `fim` quando dá certo e `erra`, de quem às
+ *  vezes não consegue. */
 export const TRUQUE = {
-  kevin: ['Tchanram! Fantasma nenhum faz isso!'],
-  dani: ['Girei! Segura os ícones!'],
-  picoca: ['¡A mi edad! ¿Vio sólo?'],
-  picolla: ['Ecco! Igual massa de pizza!'],
-  popo: ['Cavalo de pau! Sem moto!'],
-  popi: ['Girei sem derrubar o bolo!'],
-  lucia: ['Tcharam! Nota dez! Eu sou a juíza.'],
-  ed: ['Aoooa! Aprendi com a Luma!'], hud: ['Viu? VIU? Olha eu!'], milton: ['Looping completo! Milton na área!'], beto: ['Esse truque é brinde, {v}.'],
-  pelucio: ['Girei sem derramar uma gota!'], patrinho: ['Virada perfeita, igual panqueca.'], maurinho: ['Trezentos e sessenta graus. Exatos.'], luma: ['¡Guau! La patita, ¿viu? Soy una artista.'],
+  chama: {
+    ed: ['Olha o malabarismo da horta!', 'Três legumes, duas mãos. Vai dar certo.'],
+    hud: ['Olha eu! Olha eu! OLHA EU!', 'Sem as mãos! Digo... só com as mãos!'],
+    milton: ['Torre, pedindo autorização pra um looping!', 'Apertem os cintos!'],
+    beto: ['Cadê o tomate? Fica de olho na caixa, {v}!', 'Três caixotes, um tomate. Quem acha, leva!'],
+    pelucio: ['Cinco canecas, nenhuma gota no chão.', 'Esse eu aprendi lavando louça.'],
+    patrinho: ['Atenção: panqueca no ar!', 'O segredo tá no punho, {v}.'],
+    maurinho: ['Estrutura simples: um tijolo de cada vez.', 'Primeiro a fundação. Depois, eu.'],
+    dani: ['Melhor segurar os ícones!', 'Vou pular só um pouquinho.'],
+    kevin: ['E agora... o Kevin some!', 'Hocus pocus, RÓNC pocus!'],
+    picoca: ['¡Mire este pescoço, {v}!', '¡Un bambolê es poco!'],
+    picolla: ['Olha a massa! Vai no alto, eh?', 'Receita da nonna: jogar pra cima e rezar.'],
+    popo: ['Segura, que lá vem cavalo de pau!', 'Pneu bom é pneu que canta.'],
+    popi: ['Bolo de quatro andares, sem mesa!', 'Que venham as camadas!'],
+    lucia: ['Vocês acham que nano é fraquinha?', 'Abram espaço! Comandante fazendo força!'],
+    luma: ['¡Mire, mire, mire! ¡Sin manos!', '¡Guau! ¡La artista va a empezar!'],
+  },
+  fim: {
+    ed: ['Aoooa! Nenhum amassado!', 'Malabarismo e lanche, tudo junto!'],
+    hud: ['Viu? VIU? Olha eu!', 'Três estrelinhas! Eu contei!'],
+    milton: ['Looping completo! Milton na área!', 'Dois loopings e o lanche continua no lugar.'],
+    beto: ['Tava aqui o tempo todo! Esse truque é brinde, {v}.', 'Na cabeça! Literalmente.'],
+    pelucio: ['Nem uma gota!', 'E ainda dá pra servir cinco cafés.'],
+    patrinho: ['Virada perfeita! Dourada dos dois lados.', 'Nota dez! Falo como chef.'],
+    maurinho: ['No prumo do começo ao fim!', 'Vista excelente. Estrutura aprovada.'],
+    dani: ['Foi mal! Caiu algum ícone?', 'Eu avisei que era só um pouquinho.'],
+    kevin: ['Tchanram! Fantasma nenhum faz isso!', 'Sentiu a minha falta? Foram três segundos!'],
+    picoca: ['¡A mi edad! ¿Vio sólo?', '¡Y el topete ni se movió!'],
+    picolla: ['Ecco! Una pizza! Quem quer?', 'Perfetta! A nonna ia chorar.'],
+    popo: ['Viu só? E a motinha nem tossiu!', 'Só não conta pra Popi que eu risquei o chão.'],
+    popi: ['Nem um moranguinho fora do lugar!', 'Quatro andares e nenhum elevador!'],
+    lucia: ['Tcharam! Nota dez! Eu sou a juíza.', 'Pesava mil vezes eu! Eu fiz a conta.'],
+    luma: ['¡Guau! ¿Y mi biscoito?', 'Soy una artista. (faz reverência)'],
+  },
+  erra: {
+    ed: ['Ai! Ai! Ai! Um, dois, três. Contei certinho.', 'Era pra ser assim. Quase.'],
+    hud: ['Eu caí de propósito!', 'Ai... conta só a parte boa, tá?'],
+    patrinho: ['Chapéu de panqueca. É a moda no Bistrô.', 'Caiu na cabeça do chef. Continua gostosa.'],
+    popi: ['Ops! Agora é bolo de três andares.', 'Esse andar era o da Luma, então.'],
+  },
+  /** quem a Lúcia levanta */
+  erguido: emTres(['Ei! Como é que você aguenta?!', 'Me põe no chão, {n}! Que vergonha!'],
+    ['¡Ay! ¡¿Cómo hace eso, {n}?!', '¡Más despacito, {n}! ¡Qué fuerza!'],
+    ['Mamma mia, {n}! Che força!', 'Piano, {n}! Piano!']),
 };
 /** depois de cliques demais */
 export const BRAVO = {

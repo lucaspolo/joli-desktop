@@ -17,6 +17,7 @@ import { criarDisco } from './disco.js';
 import { coisa, lancheDe, vCaixote, vMacarrao, vMelanciona, vPrato, vTerrinha } from './objetos.js';
 import { LADO_A_LADO, criarPassos } from './passos.js';
 import { criarPopoPopiLucia } from './popo-popi-lucia.js';
+import { criarTruques } from './truques.js';
 
 const PRODUTOS = ['tomate', 'cenoura', 'milho', 'abobora', 'morango', 'alface', 'ovo', 'leite'];
 // quantos segundos a Luma espera alguém jogar a bolinha
@@ -711,13 +712,6 @@ export function criarComportamentos(M) {
       }
     } finally { p.pose = null; }
   },
-  *truque(p) {
-    p.olharFrente();
-    if (p.quem === 'luma') { yield* posar(p, 'sentado', yield* diz(p, F.TRUQUE.luma)); return; }
-    for (let i = 0; i < 2; i++) { p.pulo = 0.45; yield* posar(p, 'girando', 0.5); }
-    p.pose = 'mostrando';
-    try { yield* dizer(p, F.TRUQUE[p.quem]); } finally { p.pose = null; }
-  },
   *bravo(p) {
     p.olharFrente(); p.pulo = 0.45;
     yield* dizer(p, F.deQuem(F.BRAVO, p.quem));
@@ -837,5 +831,10 @@ export function criarComportamentos(M) {
     if (vez % 3 === 0) yield* dizer(p, F.CHAMADO); else yield* esperar(5);
   },
   };
-  return Object.assign(comportamentos, criarCenas(M, passos), criarPopoPopiLucia(M, passos));
+  const truques = criarTruques(M, passos);
+  for (const outros of [truques, criarCenas(M, passos, truques.truque), criarPopoPopiLucia(M, passos)]) {
+    for (const nome of Object.keys(outros)) if (nome in comportamentos) throw new Error(`dois comportamentos com o nome "${nome}"`);
+    Object.assign(comportamentos, outros);
+  }
+  return comportamentos;
 }

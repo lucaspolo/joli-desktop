@@ -212,4 +212,4 @@ requestAnimationFrame(quadro);
 ponte.pronta();
 
 // para experimentar pelo console (README): joli.mandar('ed', 'horta')
-window.joli = { atores, turnos, TURNO, M, menu, ponteiro, mandar: (quem, nome) => mandar(atores.get(quem), nome) };
+window.joli = { atores, turnos, TURNO, M, menu, ponteiro, mandar: (quem, nome, ...resto) => mandar(atores.get(quem), nome, ...resto.map(x => atores.get(x) ?? x)) };

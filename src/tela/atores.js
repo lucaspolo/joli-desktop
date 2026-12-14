@@ -57,6 +57,15 @@ const Ator = Base => class extends Base {
     this.ritmo = RITMO.anda; this.pose = null; this.alt = 0; this.queda = 0; this.impulso = 0; this.relogio = Math.random() * 9;
     this.lama = 0; this.sujeira = 0; this.sujo = 0; this.naPoca = false; this.atola = 0;
     this.deita = 0; this.rola = { meio: 0, amp: 0, fase: 0 }; this.mole = 0; this.molejo = 0;
+    this.endireitar();
+  }
+  /** volta a ficar de pé no chão. `tomba` é quanto ele está virado no plano da tela, em radianos (Math.PI é de ponta-cabeça),
+   *  em volta de `eixo`, a altura no corpo, dos pés (0) à cabeça (1); `suspenso`, que a altura dele (`alt`) é de quem conduz;
+   *  e `teto`, até onde vai o que ele tem em cima da cabeça: o balão fica acima disso. */
+  endireitar() { this.tomba = 0; this.eixo = 0.5; this.suspenso = false; this.teto = 0; }
+  virar() {
+    const { raiz, tomba, alt, pos: { x } } = this, y = alt + this.altura * this.eixo, s = Math.sin(tomba), c = Math.cos(tomba);
+    raiz.rotation.z = tomba; raiz.position.set(x - x * c + y * s, y - x * s - y * c, 0);
   }
   sair() { this.palco.cena.remove(this.raiz, this.sombra); this.matLama?.dispose(); }
   mostrar(sim) { this.raiz.visible = this.sombra.visible = sim; }
@@ -76,7 +85,7 @@ const Ator = Base => class extends Base {
   /** cai do alto em que estava até o chão, quicando, e bate nas beiradas da tela */
   cair(dt) {
     if (this.montado) { this.montar(); return; }
-    if (this.puxado || this.alt <= 0) return;
+    if (this.puxado || this.suspenso || this.alt <= 0) return;
     this.pos.x += this.impulso * dt;
     const [x] = this.palco.dentro(this.pos.x, this.pos.y);
     if (this.impulso && x !== this.pos.x) { this.pos.x = x; this.impulso *= -0.6; }
@@ -100,11 +109,11 @@ const Ator = Base => class extends Base {
   }
   get deitado() { return this.pose === 'dormindo' || this.pose === 'rolando' || this.pose === 'barriga'; }
   /** tremendo ou rolando no lugar: a 30 quadros por segundo aparece */
-  get ligeiro() { return this.pose === 'rolando' || this.pose === 'sacudindo' || Math.abs(this.molejo) > 0.05 || (this.deita > 0 && this.deita < 1); }
+  get ligeiro() { return !!this.tomba || this.pose === 'rolando' || this.pose === 'sacudindo' || Math.abs(this.molejo) > 0.05 || (this.deita > 0 && this.deita < 1); }
   /** a que altura do chão a cabeça está agora (o balão fica em cima dela) */
   get alto() { return this.altura + (this.raio * 1.5 - this.altura) * this.deita + this.alt; }
   caixa() {
-    return this.palco.caixa(this.pos.x, this.pos.y, this.deitado ? Math.max(this.raio, this.altura * 0.6) : this.raio, this.alto + 0.1);
+    return this.palco.caixa(this.pos.x, this.pos.y, this.deitado || this.tomba ? Math.max(this.raio, this.altura * 0.6) : this.raio, this.alto + 0.1);
   }
   /** fica enlameado: `quanto` do corpo a lama cobre (0 a 1). Molhado, ele pinga e deixa pegadas; depois seca e esfarela. */
   sujar(quanto) {
@@ -219,6 +228,17 @@ export class Porquinho extends Ator(Porco) {
     } else if (this.pose === 'bomba') {
       this.pE.rotation.x = this.pD.rotation.x = -1.25; this.corpo.rotation.x = -0.18;
       this.bE.rotation.set(0, 0, -2.2 + Math.sin(t * 30) * 0.25); this.bD.rotation.set(0, 0, 2.2 - Math.sin(t * 30) * 0.25);
+    } else if (this.pose === 'malabares') {
+      const sobe = Math.sin(t * 11) * 0.4;
+      this.bE.rotation.set(-1.2 - sobe, 0, -0.15); this.bD.rotation.set(-1.2 + sobe, 0, 0.15);
+    } else if (this.pose === 'equilibrio') {
+      const treme = Math.sin(t * 7) * 0.22;
+      this.bE.rotation.set(0, 0, -1.5 + treme); this.bD.rotation.set(0, 0, 1.5 + treme);
+    } else if (this.pose === 'erguendo') {
+      this.bE.rotation.set(0, 0, -2.6); this.bD.rotation.set(0, 0, 2.6);
+    } else if (this.pose === 'bananeira') {
+      const chuta = Math.sin(t * 6) * 0.55;
+      this.bE.rotation.set(0, 0, -2.75); this.bD.rotation.set(0, 0, 2.75); this.pE.rotation.x = chuta; this.pD.rotation.x = -chuta;
     } else if (this.pose === 'sacudindo') {
       const treme = Math.sin(t * 36 + 0.9);
       this.corpo.rotation.x = 0.14; this.corpo.rotation.z = treme * 0.1;
@@ -228,7 +248,7 @@ export class Porquinho extends Ator(Porco) {
     const m = this.mole;
     this.corpo.scale.set(1 + m * 0.45, 1 - m, 1 + m * 0.45);
     this.deita = limitar(this.deita + (this.deitado ? dt : -dt) / DEITAR);
-    if (this.deita > 0) this.deitar(dt);
+    if (this.deita > 0) this.deitar(dt); else this.virar();
     this.porSombra();
   }
   /** Deitado de lado, com o meio do corpo em cima de `pos`, e de pé aos poucos. Na lama ele rola de um lado para o outro
@@ -288,6 +308,7 @@ class Boneco {
     this.g.position.y += this.alt + Math.sin(Math.min(1, this.pulo / 0.45) * Math.PI) * 0.2;
     this.afundar(dt);
     this.gingar();
+    this.virar();
     this.porSombra();
   }
 }
@@ -324,8 +345,13 @@ class Chihuahua extends Boneco {
       corpo.position.y += Math.abs(Math.sin(f)) * 0.012; cabeca.rotation.x = Math.sin(f * 2) * 0.04; rabo.rotation.z = Math.sin(t * 12) * 0.3;
     } else if (modo === 'puxado') {
       pernas.forEach((p, i) => { p.rotation.x = Math.sin(t * 18 + i * 1.7) * 0.7; }); cabeca.rotation.x = -0.2; rabo.rotation.z = Math.sin(t * 20) * 0.5;
+    } else if (modo === 'fingindo') {
+      // de morta, com as patas duras; uma delas não aguenta e treme
+      pernas.forEach((p, i) => { p.rotation.x = i < 2 ? -0.5 : 0.5; }); pernas[0].rotation.x += Math.max(0, Math.sin(t * 3)) * Math.sin(t * 30) * 0.2;
+      cabeca.rotation.z = 0.25;
     } else if (sentada) {
       pernas[0].rotation.x = pernas[1].rotation.x = 0.52; pernas[2].rotation.x = pernas[3].rotation.x = -0.78;
+      if (modo === 'mostrando') pernas[1].rotation.x = -0.75 + Math.sin(t * 7) * 0.22;
       cabeca.rotation.z = Math.sin(t * 0.9) * 0.22; rabo.rotation.z = Math.sin(t * 4) * 0.2;
     } else if (modo === 'dormindo') {
       corpo.position.y -= 8 * S - Math.sin(t * 1.6) * 0.002;
@@ -377,6 +403,7 @@ class Alpaca extends Boneco {
     if (modo === 'farejando') cabeceio += Math.sin(t * 12) * 0.05;
     if (this.aceno > 0) cabeceio += Math.sin(t * 9) * 0.09;
     pescoco.rotation.set(cabeceio, modo === 'dormindo' ? 0 : Math.sin(t * 0.7) * 0.08, 0);
+    if (modo === 'rebolando') pescoco.rotation.set(Math.cos(t * 9) * 0.1, 0, Math.sin(t * 9) * 0.14);
   }
 }
 

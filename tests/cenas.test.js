@@ -25,25 +25,26 @@ test('todo gosto, pedido do menu, botão de aviso e cena existe', () => {
 const bagagem = p => GRUDADO.map(k => p[k]?.children.length ?? 0);
 function conferirLimpo(casa, antes, onde) {
   for (const p of casa.gente) {
-    const { pose, alt, puxado, colado, colo, montado, ritmo } = p;
-    assert.deepEqual({ pose, alt, puxado: !!puxado, colado: !!colado, colo: !!colo, montado: !!montado, ritmo }, { pose: null, alt: 0, puxado: false, colado: false, colo: false, montado: false, ritmo: 0.5 }, `${onde}: ${p.quem} ficou com a pose da cena`);
+    const { pose, alt, puxado, colado, colo, montado, ritmo, tomba, suspenso } = p;
+    assert.deepEqual({ pose, alt, puxado: !!puxado, colado: !!colado, colo: !!colo, montado: !!montado, ritmo, tomba, suspenso }, { pose: null, alt: 0, puxado: false, colado: false, colo: false, montado: false, ritmo: 0.5, tomba: 0, suspenso: false }, `${onde}: ${p.quem} ficou com a pose da cena`);
     assert.ok(p.raiz.visible, `${onde}: ${p.quem} sumiu`);
     assert.ok(Number.isFinite(p.pos.x + p.pos.y), `${onde}: ${p.quem} foi parar em lugar nenhum`);
     assert.deepEqual(bagagem(p), antes.get(p), `${onde}: ${p.quem} ficou com uma coisa na mão`);
   }
   for (const c of casa.palco.coisas) assert.ok(c.some, `${onde}: sobrou uma coisa no chão`);
 }
-/** a rotina até o fim, ou largada (por quem conduz ou por quem foi chamado) depois de `corta` segundos */
-function rodar(quem, rotina, { corta, quemLarga = 0 } = {}) {
+/** a rotina até o fim, ou largada (por quem conduz ou por quem foi chamado) depois de `corta` segundos. Com `sozinho`, o
+ *  segundo só está por perto. */
+function rodar(quem, rotina, { corta, quemLarga = 0, sozinho = false } = {}) {
   const casa = abrirCasa(...quem), [p, q] = casa.gente, antes = new Map(casa.gente.map(a => [a, bagagem(a)]));
   const onde = `${rotina} de ${quem.join(' e ')}${corta === undefined ? '' : `, largada em ${corta.toFixed(1)} s`}`;
-  casa.mandar(p, rotina, ...(q ? [q] : []));
+  casa.mandar(p, rotina, ...(q && !sozinho ? [q] : []));
   const levou = casa.ate(p, corta ?? ACABA_EM);
   if (corta === undefined) assert.ok(levou < ACABA_EM, `${onde} não acaba`);
   // a pessoa pega um deles e depois solta
   else if (p.mente.fazendo) { casa.largar(casa.gente[quemLarga]); casa.ate(p, 30); for (const a of casa.gente) casa.largar(a); }
   // o que caiu ou pulou ainda tem de chegar ao chão
-  for (let t = 0; t < 4; t += DT) { for (const a of casa.gente) a.pausa = 99; casa.andar(); }
+  for (let t = 0; t < 4; t += DT) { for (const a of casa.atores.values()) a.pausa = 99; casa.andar(); }
   conferirLimpo(casa, antes, onde);
   return { casa, levou, onde };
 }
@@ -71,5 +72,15 @@ for (const cena of Object.keys(A_DOIS)) {
       const { levou } = rodar(par, cena);
       for (let i = 1; i <= 8; i++) rodar(par, cena, { corta: levou * i / 9, quemLarga: i % 2 });
     }
+  });
+}
+
+for (const quem of TODOS) {
+  test(`o truque de ${quem} acaba, e não deixa nada para trás`, () => {
+    // com e sem companhia, e vezes o bastante para sair o que dá certo, o que dá errado e cada um da lista
+    for (let i = 0; i < 12; i++) conferirFalas(rodar(i % 2 ? [quem, quem === 'ed' ? 'luma' : 'ed'] : [quem], 'truque', { sozinho: true }));
+    const { levou } = rodar([quem], 'truque');
+    assert.ok(levou > 4 && levou < 30, `o truque de ${quem} leva ${levou} s`);
+    for (let i = 1; i <= 14; i++) rodar(i % 3 ? [quem] : [quem, quem === 'ed' ? 'hud' : 'ed'], 'truque', { corta: levou * i / 15, quemLarga: i % 3 ? 0 : 1, sozinho: true });
   });
 }

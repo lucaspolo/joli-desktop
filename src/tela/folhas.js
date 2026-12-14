@@ -17,7 +17,8 @@ export function criarFolhas(palco) {
       d, app, x: 0, y: 0, w: d.offsetWidth, h: d.offsetHeight, giro: 0, aberta: true,
       por(x, y) { f.x = x; f.y = y; f.arrumar(); },
       girar(graus) { f.giro = graus; f.arrumar(); },
-      arrumar() { d.style.transform = `translate(${Math.round(f.x)}px, ${Math.round(f.y)}px) rotate(${f.giro}deg)`; },
+      treme: 0,
+      arrumar() { const salto = f.treme > 0 ? Math.sin(f.treme * 40) * f.treme * 14 : 0; d.style.transform = `translate(${Math.round(f.x)}px, ${Math.round(f.y + salto)}px) rotate(${f.giro}deg)`; },
       /** traz de volta para dentro da tela, inteira */
       caber() { f.por(limitar(f.x, 8, palco.tam.w - f.w - 8), limitar(f.y, 8, palco.tam.h - f.h - 8)); },
       fechar() { f.aberta = false; d.remove(); abertas.delete(f); },
@@ -62,7 +63,9 @@ export function criarFolhas(palco) {
       app.aoBotao = rotina => { f.fechar(); aoBotao(rotina); };
       return f;
     },
-    passo(dt) { for (const f of abertas) { f.app?.passo(dt); if ((f.falta -= dt) <= 0) f.fechar(); } },
+    /** as folhas tremem por `seg` segundos, até parar */
+    tremer(seg) { for (const f of abertas) f.treme = seg; },
+    passo(dt) { for (const f of abertas) { if (f.treme > 0) { f.treme -= dt; f.arrumar(); } f.app?.passo(dt); if ((f.falta -= dt) <= 0) f.fechar(); } },
     quantas: () => abertas.size,
     /** uma folha que passe no teste, ou null */
     achar: teste => [...abertas].find(teste) ?? null,
