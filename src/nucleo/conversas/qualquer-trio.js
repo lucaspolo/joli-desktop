@@ -21,7 +21,7 @@ export const QUALQUER_TRIO = [
   ],
   [
     [0, ['Silêncio! A pessoa tá concentrada.', '¡Silencio! La persona está concentrada.', 'Zitti! A pessoa tá concentrada.']],
-    [1, ['EU TÔ QUIETO!', '¡YO ESTOY CALLADITO!', 'IO TÔ QUIETA!'], ['pulo', '!']],
+    [1, ['EU NEM TÔ FALANDO ALTO!', '¡YO ESTOY CALLADITA!', 'IO TÔ QUIETA!'], ['pulo', '!']],
     [2, ['Ela olhou pra gente. Disfarça!', 'Nos miró. ¡Disimulen!', 'Olhou pra gente! Faz cara de ícone!']],
     [0, ['(os três viram estátua)', '(os três viram estátua)', '(os três viram estátua)'], ['equilibrio']],
   ],
