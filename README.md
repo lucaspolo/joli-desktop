@@ -33,7 +33,7 @@ Os nomes são `ed`, `hud`, `milton`, `beto`, `pelucio`, `patrinho`, `maurinho`, 
 | Arrasta | Ele vai no colo, esperneando |
 | Solta em movimento | Ele sai voando, quica nas beiradas e derruba quem estiver no caminho. Se for um dos mais novos e a Picolla estiver na tela, ela larga tudo, corre para ver se machucou e dá uma bronca em você |
 | Solta em cima de outro | Os dois se abraçam |
-| Botão direito | Um menu: a mania dele, brincar com alguém (ou chamar alguém), rolar na lama, escrever um recado, lanche, truque, nanar, tchau |
+| Botão direito | Um menu: a mania dele, brincar com alguém (ou chamar alguém), rolar na lama, escrever um recado, lanche, truque (cada um tem o seu), nanar, tchau |
 | Arrasta a bolinha da Luma e solta | Ela vai buscar |
 | Arrasta um bilhete, um aplicativo ou uma foto, ou clica no × | Muda de lugar, ou fecha (some sozinho em 90 a 150 s) |
 | Abre o ícone da bandeja | Escolhe quem pode vir e quantos por vez, chama todo mundo, manda nanar, esconde |
@@ -74,13 +74,41 @@ Todos passeiam, pulam, dormem (mais de noite), rolam na lama (e respingam nos ir
 | Lúcia | Trazer o aluguel do Nano Hostel, dar ordens no megafone e lançar o foguete da Missão NANO, que às vezes estoura |
 | Luma | Brincar de bolinha com você, cavar, morder rabicó e fugir com um papel na boca |
 
-Quando há dois na tela, eles conversam (cada dupla tem a própria conversa), cochicham, se abraçam, dançam, jogam jokenpô e bola, brincam de pega-pega, apostam corrida, dão susto, dividem o lanche, pegam carona nas costas e posam para o Hud, que vem de fora só para a foto se for preciso. O Popo e a Popi, que são casados, vêm um atrás do outro e também sentam juntos para ver o pôr do sol.
+E cada um tem o seu truque, que às vezes dá errado:
+
+| Quem | Truque |
+|---|---|
+| Ed | Malabarismo com a colheita |
+| Hud | Estrelinhas e bananeira |
+| Milton | Looping sem avião |
+| Beto | Três caixotes na cabeça |
+| Pelúcio | Torre de canecas |
+| Patrinho | Virar panqueca no ar |
+| Maurinho | Torre de tijolos, no prumo |
+| Picoça | Bambolê |
+| Picolla | Girar a massa da pizza |
+| Dani | Um pulo que treme a tela e derruba os outros |
+| Kevin | Sumir debaixo do lençol |
+| Popo | Empinar |
+| Popi | Bolo de andares |
+| Lúcia | Erguer um irmão com uma mão só (ou uma abóbora, se não houver ninguém) |
+| Luma | Fingir de morta e salto mortal |
+
+Quando há dois na tela, eles:
+
+- conversam (cada dupla tem a própria conversa), cochicham, se abraçam, dançam, dividem o lanche e o guarda-chuva, fazem piquenique e cochilam juntos;
+- brincam de jokenpô, bola, pega-pega, corrida, susto, gangorra, cabo de guerra, esconde-esconde, bolha de sabão, estátua e pula-sela, e um faz truque para o outro aplaudir;
+- pegam carona nas costas e posam para o Hud, que vem de fora só para a foto se for preciso.
+
+Algumas cenas são de gente certa: a viola do Ed, a pechincha no caixote do Beto, o duelo dos chefs (Patrinho, Popi e Picolla), o Milton pousando com a Lúcia na torre, a Luma fugindo com a cenoura do Ed e a Picolla lavando o lençol do Kevin. O Popo e a Popi, que são casados, vêm um atrás do outro e também sentam juntos para ver o pôr do sol.
+
+Com três ou mais (em **Quantos por vez**), há também conversa de roda, telefone sem fio, ciranda, trenzinho e batata quente.
 
 A Luma e a Picoça falam portunhol, e a Picolla, português com sotaque italiano.
 
 Do mais velho ao mais novo: Popo e Popi; Maurinho e Patrinho; Kevin, Picolla e Picoça; Pelúcio; Milton; Ed; Beto; Hud; Dani. A Luma pode até ter mais anos que isso, mas é a cachorrinha, e todos a tratam como a neném da casa. A Lúcia não é irmã: é a nano que aluga um terreno do Ed, que ela chama de tomada. Pequena assim, a Picolla cuida dela também.
 
-Os pesos e a ordem de idade estão em `src/nucleo/familia.js`, as falas e o tempo de cada uma em `src/nucleo/falas.js`, a duração das visitas em `src/nucleo/turnos.js`, os aplicativos de mentira em `src/nucleo/recados.js`, o que é só para a mamãe e o papai em `src/nucleo/mamae-papai.js` e os comportamentos em `src/tela/comportamentos.js` (os do Popo, da Popi e da Lúcia, em `popo-popi-lucia.js`). Para um comportamento novo, escreva o gerador em `comportamentos.js` e dê um peso a ele em `familia.js`. As cenas de dois têm as falas e os pesos em `src/nucleo/entre-eles.js` e a encenação em `src/tela/a-dois.js`.
+Os pesos e a ordem de idade estão em `src/nucleo/familia.js`, as falas e o tempo de cada uma em `src/nucleo/falas.js`, a duração das visitas em `src/nucleo/turnos.js`, os aplicativos de mentira em `src/nucleo/recados.js`, o que é só para a mamãe e o papai em `src/nucleo/mamae-papai.js` e os comportamentos em `src/tela/comportamentos.js` (os do Popo, da Popi e da Lúcia, em `popo-popi-lucia.js`). Para um comportamento novo, escreva o gerador em `comportamentos.js` e dê um peso a ele em `familia.js`. Os truques estão em `src/tela/truques.js`; as conversas, em `src/nucleo/conversas/`; e as cenas têm as regras em `src/nucleo/entre-eles.js`, as falas em `src/nucleo/cenas/` e o que acontece em `src/tela/cenas/`. O passo a passo para acrescentar cada coisa está no `AGENTS.md`.
 
 Para ver um comportamento sem esperar o sorteio, abra com `npm start -- --remote-debugging-port=9333`, entre em `chrome://inspect` no Chrome (com `localhost:9333` em *Configure*) e use o console: `joli.mandar('ed', 'horta')`.
 

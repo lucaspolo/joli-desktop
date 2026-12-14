@@ -2,7 +2,7 @@
 
 Os porquinhos da Joli Farm (`../joli-farm`) na área de trabalho, no estilo do Desktop Goose. Uma janela transparente do tamanho da tela mostra quem está de visita; o clique fora deles passa para a janela de baixo. Roda no Ubuntu (GNOME com Wayland, pelo XWayland) e no Windows, onde o CI só confere que ele instala, abre e alguém entra: **o mouse ainda não foi testado lá**. O que dá para fazer com eles está no `README.md`.
 
-Glossário: **ator** é quem anda pela tela; **comportamento** é o que um ator faz agora (um gerador); **cena** é um comportamento de dois; **folha** é o que fica na tela e se arrasta (bilhete, aplicativo de mentira, foto); **palco** é o chão que cobre a tela, medido em ladrilhos da fazenda (140 pixels); **área** é um retângulo da janela em que o clique pega.
+Glossário: **ator** é quem anda pela tela; **comportamento** é o que um ator faz agora (um gerador); **cena** é um comportamento de dois ou mais, e quem fica nela se diz que está na **roda**; **truque** é a gracinha que só um faz; **folha** é o que fica na tela e se arrasta (bilhete, aplicativo de mentira, foto); **palco** é o chão que cobre a tela, medido em ladrilhos da fazenda (140 pixels); **área** é um retângulo da janela em que o clique pega.
 
 ## Stack
 
@@ -11,7 +11,7 @@ Glossário: **ator** é quem anda pela tela; **comportamento** é o que um ator 
 | Ferramentas | Node pelo mise (`mise.toml`) |
 | Janela | Electron 45, sem build: a página carrega os módulos de `src/` direto |
 | 3D | three.js 0.187, com a luz da r128 copiada da Joli Farm |
-| Testes | `node --test`, só o que não precisa de tela |
+| Testes | `node --test`, sem tela |
 | Instaladores | electron-builder: `.deb` e NSIS |
 | CI | GitHub Actions, com o git-cliff para a versão e as notas |
 
@@ -21,11 +21,17 @@ Glossário: **ator** é quem anda pela tela; **comportamento** é o que um ator 
 src/principal/   o processo principal: a janela, a bandeja e a área do clique (entrada-x11.js fala com o servidor X)
 src/nucleo/      puro, sem DOM nem three.js, com teste: quem existe, o que diz, quando vem, o motor dos comportamentos;
                  voce.js escolhe cada fala (a língua de quem fala e como ele chama a pessoa)
-src/tela/        a página: tela.js (o laço e o mouse), palco.js, atores.js, comportamentos.js, a-dois.js, popo-popi-lucia.js
-                 (as manias dos três), folhas.js, apps.js, lama.js (poça, gotas e sujeira), objetos.js (o que eles trazem,
-                 usam e comem), trajes.js, modelo-*.js; nome.html é a janelinha do nome
+  entre-eles.js  as regras das cenas: quem pode, com quantos e com que peso
+  cenas/         as falas das cenas
+  conversas/     as conversas prontas: de cada dupla, e as que servem para qualquer dupla ou trio
+src/tela/        a página: tela.js (o mouse, o menu e o laço), vida.js (quem está na tela e o que resolve fazer; roda sem
+                 tela), palco.js, chao.js, atores.js, passos.js (andar, falar, esperar, pôr coisas no chão),
+                 comportamentos.js, truques.js, popo-popi-lucia.js (as manias dos três), folhas.js, apps.js, lama.js (poça,
+                 gotas e sujeira), objetos.js (o que eles trazem, usam e comem), aderecos.js (o que só aparece nos truques
+                 e nas cenas), trajes.js, modelo-*.js; nome.html é a janelinha do nome
+  cenas/         o que acontece em cada cena, em arquivos de mesmo nome que os das falas
 src/joli-farm/   cópias da Joli Farm, sem mudança (de que versão, em "As cópias da Joli Farm")
-tests/           node --test
+tests/           node --test; ajuda/casa.js monta a casa sem tela, com o relógio na mão
 instalador/      o ícone dos instaladores; o resto da receita está em electron-builder.yml
 ```
 
@@ -41,9 +47,33 @@ instalador/      o ícone dos instaladores; o resto da receita está em electron
 
 - ⚠️ O que o comportamento põe na tela ou na mão de alguém sai num `finally`. Sem isso, a abóbora (ou o balde, ou a pose) fica para sempre quando ele é interrompido.
 - ⚠️ Fala só com `diz` ou `dizer`, que esperam a anterior sair. Com `papel.falar` direto uma apaga a outra no meio da leitura; use só quando a cena precisa cortar.
-- Nas cenas (`a-dois.js`), `p` conduz e `q` fica por conta dele. `cena()` já larga o `q` no fim e para tudo se a pessoa o pegar. Cena nova precisa de uma linha em `A_DOIS`, que diz se a Luma pode: ela não tem mãos. `casal: true` é só do Popo com a Popi.
+- O que se põe no chão com `posta(objeto, x, z)`, nos truques e nas cenas, já sai sozinho, acabe como acabar.
+- `tomba` inclina o ator, `suspenso` deixa a altura dele (`alt`) por conta da cena, sem gravidade nem trombada, e `teto` empurra o balão para cima do que ele segura no alto. Quem larga um ator zera os três (`endireitar`).
 - Ir montado é `pegarCarona(x)`, e `x` é um ator ou qualquer coisa com `pos`, `ang`, `alt`, `fase` e `assento` (a `Moto` tem dois: ela e o `sidecar`).
 - Personagem novo entra em `FAMILIA` e em `IDADES` e precisa das listas de fala, dos recados e de uma conversa com cada um dos outros. Os testes dizem o que falta.
+
+## Como acrescentar
+
+- ⚠️ O nome vale para tudo: cena, truque e comportamento dividem a mesma lista, e dois com o mesmo nome dão erro ao abrir.
+
+**Uma cena:**
+
+1. A regra, em `src/nucleo/entre-eles.js`: uma linha em `A_DOIS` (`peso` e, se não for para todos, `serve(a, b)`; a Luma não tem mãos) ou em `EM_GRUPO` (`peso`, `min` e `max`, contando quem chama).
+2. As falas, em `src/nucleo/cenas/`, com `emTres(português, portunhol, italiano)`. Fala que é só de uma pessoa fica sob a chave dela (`CENOURA.luma.rouba`): é por ali que os testes sabem em que língua ela tem de estar.
+3. O que acontece, em `src/tela/cenas/`, no arquivo de mesmo nome: `cena('nome', function* (p, q, posta) { … })` ou `grupo('nome', function* (roda, posta) { … })`. `p` conduz e os outros ficam por conta dele; a cena já larga todos no fim e para tudo se a pessoa pegar um deles.
+
+O sorteio e os testes a acham sozinhos. Os pesos só dizem **qual** cena: somadas, elas valem sempre o mesmo contra as manias de cada um (`TODAS_JUNTAS`), e uma a mais não tira tempo da horta nem do café.
+
+**Uma conversa:** um bloco em `src/nucleo/conversas/`, no arquivo da dupla, separado dos outros por uma linha em branco. Uma dupla pode ter quantas quiser, e os gestos são uma pose, um pulo ou um sinal que sobe da cabeça:
+
+```
+ed: Kevin, cadê o lençol do varal?
+kevin [pulo ♥]: Que lençol?
+```
+
+**Um truque:** mais um gerador na lista do artista, em `TRUQUES` (`src/tela/truques.js`). Ele devolve `false` se deu errado, e aí a fala é a de `TRUQUE.erra`. Quem tem mais de um sorteia.
+
+Para ver: `joli.mandar('ed', 'gangorra', 'hud')`, `joli.mandar('ed', 'ciranda', ['hud', 'luma', 'beto'])` ou `joli.mandar('ed', 'truque')`, no console.
 
 ## Como uma fala é escolhida
 
@@ -52,7 +82,7 @@ instalador/      o ícone dos instaladores; o resto da receita está em electron
 - ⚠️ As trocas acham a lista pela identidade do array. Uma cópia (`[...F.OI.ed]`, `filter`) sai sempre em português puro e sem mamãe nem papai.
 - `{v}` é como ele chama a pessoa, e `{n}` é o outro com quem ele fala; em maiúscula no começo da frase. Sem nome escolhido, só os de `JEITO` têm como chamar a pessoa: `{v}` na fala de outro sairia vazio.
 - `{n}` pode ser qualquer um: nem todos são irmãos (a Lúcia não é de ninguém, e o Popo e a Popi são casados). Fala de todos não diz mana, maninho nem irmão.
-- Lista que qualquer um usa precisa da versão em `portunhol.js` e em `italiano.js`. O que é só de uma delas já se escreve na língua dela, no lugar. Entre parênteses fala o narrador, em português.
+- Lista que qualquer um usa se escreve nas três línguas, com `emTres`. O que é só de uma delas já se escreve na língua dela, no lugar. Entre parênteses fala o narrador, em português.
 - A Picolla diz `non`, `un`, `una` e `con` no lugar de não, um, uma e com. É o que o teste procura para saber se a fala tem o sotaque.
 - A família da pessoa pode ter só mãe, só pai ou dois de um: fala de mamãe não cita o papai, nem o contrário.
 
@@ -65,7 +95,7 @@ npm start -- --remote-debugging-port=9333  # com o console: joli.mandar('ed', 'h
 npm run instalador                         # em dist/, o instalador do sistema em que roda
 ```
 
-O `npm run check` não abre a tela. Mudou desenho, mouse ou cena, abra o app e veja.
+Os testes fazem cada cena e cada truque até o fim e também os cortam no meio, para ver se sobrou alguma coisa no chão ou alguém torto, mas não abrem a tela: se ficou bonito, só olhando. Mudou desenho, mouse ou cena, abra o app e veja.
 
 ## Versões e releases
 
