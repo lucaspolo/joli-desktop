@@ -6,7 +6,7 @@ import { FAMILIA, gostosDe, maisNovo } from '../nucleo/familia.js';
 import { Mente, rnd, sorteia, sorteiaPeso } from '../nucleo/roteiro.js';
 import { Turnos } from '../nucleo/turnos.js';
 import { Boca } from '../nucleo/voce.js';
-import { PEGADA, criarAtor } from './atores.js';
+import { PEGADA, RITMO, criarAtor } from './atores.js';
 import { criarComportamentos } from './comportamentos.js';
 
 const MOUSE_VELHO = 3000;
@@ -85,7 +85,7 @@ export function criarVida({ palco, papel, folhas, lama, baixar = () => {} }) {
 
   function largar(p) {
     p.mente.parar();
-    p.largarCarona(); p.parar(); p.pose = null; p.colo = p.colado = false; p.pausa = rnd(...PAUSA);
+    p.largarCarona(); p.parar(); p.pose = null; p.ritmo = RITMO.anda; p.colo = p.colado = false; p.pausa = rnd(...PAUSA);
   }
   const mandar = (p, nome, ...resto) => M.fazer(p, nome, faz[nome](p, ...resto));
 
