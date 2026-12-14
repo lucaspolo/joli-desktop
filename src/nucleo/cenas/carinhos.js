@@ -58,3 +58,46 @@ popi: Amanhã eu faço aquele pão que você gosta.
 popo: E eu conserto aquele forno que tá rangendo.
 `),
 };
+
+export const CHUVA = {
+  molhou: emTres(['Ué. Tá chovendo só em mim?', 'Ei! Eu já tomei banho esse mês!'],
+    ['¡¿Llueve sólo en mí?!', '¡Ay, no! ¡Baño sorpresa!'],
+    ['Ma che?! Só em cima de mim?!']),
+  traz: emTres(['Calma, {n}! Tem lugar pra dois!', 'Cheguei com o guarda-chuva, {n}!'],
+    ['¡Venga, {n}! ¡Hay lugar para dos!', '¡Tranquilo todo, {n}! Traje paraguas.'],
+    ['{N}! Vai pegar un resfriado! Vem aqui embaixo!']),
+  agradece: emTres(['Você salvou o meu penteado, {n}.', 'Aqui embaixo é quentinho.'],
+    ['¡Qué romántico, {n}! Digo, ¡qué seco!', 'Aquí abajo está calentito.'],
+    ['Grazie, {n}! Que coração grande!']),
+  arcoIris: emTres(['Olha, {n}! Um arco-íris!', 'Valeu a pena molhar o rabicó.'],
+    ['¡Mire, {n}! ¡El arcoíris!', '¡Siete colores! ¡Y yo combino en todas!'],
+    ['Guarda, {n}! Un arcobaleno! Che bello!']),
+};
+export const SONECA = {
+  boceja: emTres(['Uaaaah... {n}, você também tá com sono?', 'Cinco minutinhos, {n}?'],
+    ['Uaaaah... ¿una siestita, {n}?', '{N}... los ojitos se me cierran...'],
+    ['Uaaah... un pisolino, {n}?']),
+  topa: emTres(['Só se for agora...', 'Bocejo pega, sabia? Uaaah...'],
+    ['Uaaah... eso se contagia...', 'Yo ya estoy dormida, {n}.'],
+    ['Uaaah... ma só cinco minutos!']),
+  sonha: emTres(['Não... essa abóbora é minha... zzz', 'Mais um pedaço... zzz', 'Cuidado com a lixeira... zzz'],
+    { luma: ['Guau... el chinelo... zzz', 'Corre, pelotita, corre... zzz'], picoca: ['No... ese cappuccino es mío... zzz', 'Más brillo en el pompón... zzz'] },
+    ['Mangia, mangia... zzz', 'Bota o casaco... zzz']),
+  responde: emTres(['Então me dá metade... zzz', 'Pode ser com calda... zzz', 'Concordo plenamente... zzz'],
+    ['La mitad para mí... zzz', 'Estoy de acuerdo... zzz'],
+    ['Con queijo... zzz', 'Va bene... zzz']),
+  acorda: emTres(['Hã?! Quem roncou?!', 'RÓNC! ...Ué. Fui eu?'],
+    ['¡¿Eh?! ¡¿Quién roncó?!', '¡Ay! ¿Qué pasó?'],
+    ['Ahn?! Queimou?! Ah, era sonho.']),
+  culpa: emTres(['Foi você, {n}. A tela tremeu.', 'Eu que não fui. Eu ronco em outro tom.'],
+    ['Fue usted, {n}. Se movieron los íconos.', 'Yo no ronco. Yo canto dormida.'],
+    ['Foi você, {n}! Parecia una motocicletta!']),
+};
+export const PIQUENIQUE = {
+  chama: emTres(['Trouxe a toalha xadrez, {n}! Piquenique!', 'Piquenique, {n}! Cuidado com as formigas.'],
+    ['¡Picnic, {n}! ¡Traiga el hambre!', '¡{N}, a comer en el pasto!'],
+    ['Piquenique, {n}! Io trouxe comida pra doze!']),
+  fim: emTres(['Sobrou uma migalha. Quer dividir, {n}?', 'Ninguém levanta. A barriga não deixa.'],
+    ['¡Qué rico todo, {n}! ¿Y el postre?', 'No me puedo mover. Qué felicidad.'],
+    ['Só isso, {n}? Ma ninguém repetiu!', 'Ecco. Agora descansa, senão faz mal.']),
+};

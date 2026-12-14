@@ -6,6 +6,7 @@ import { POPO_POPI_LUCIA } from './popo-popi-lucia.js';
 import { PORQUINHOS } from './porquinhos.js';
 
 export { QUALQUER_DUPLA } from './qualquer-dupla.js';
+export { QUALQUER_TRIO } from './qualquer-trio.js';
 export const CONVERSAS = [PORQUINHOS, ALPACAS_E_LUMA, POPO_POPI_LUCIA].flatMap(lerConversas);
 
 const POR_ELENCO = Map.groupBy(CONVERSAS, c => elenco(c).join('+'));

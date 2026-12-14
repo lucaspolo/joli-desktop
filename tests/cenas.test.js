@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { A_DOIS, serve } from '../src/nucleo/entre-eles.js';
+import { A_DOIS, EM_GRUPO, serve } from '../src/nucleo/entre-eles.js';
 import { FAMILIA, PEDIDOS } from '../src/nucleo/familia.js';
 import { linguaDe } from '../src/nucleo/linguas.js';
 import { MAMAE, PAPAI } from '../src/nucleo/mamae-papai.js';
@@ -18,7 +18,7 @@ test('todo gosto, pedido do menu, botão de aviso e cena existe', () => {
   }
   for (const { botoes = [] } of [MAMAE, PAPAI].flatMap(g => Object.values(g).flatMap(x => x.RECADOS ?? []))) for (const [, rotina] of botoes) existe(rotina, 'recado de mamãe e papai');
   for (const [, rotina] of PEDIDOS) existe(rotina, 'menu');
-  for (const cena of Object.keys(A_DOIS)) existe(cena, 'cena');
+  for (const cena of Object.keys({ ...A_DOIS, ...EM_GRUPO })) existe(cena, 'cena');
 });
 
 /** o que cada um tinha antes de a cena começar: tem de estar igual depois dela */
@@ -38,7 +38,7 @@ function conferirLimpo(casa, antes, onde) {
 function rodar(quem, rotina, { corta, quemLarga = 0, sozinho = false } = {}) {
   const casa = abrirCasa(...quem), [p, q] = casa.gente, antes = new Map(casa.gente.map(a => [a, bagagem(a)]));
   const onde = `${rotina} de ${quem.join(' e ')}${corta === undefined ? '' : `, largada em ${corta.toFixed(1)} s`}`;
-  casa.mandar(p, rotina, ...(q && !sozinho ? [q] : []));
+  casa.mandar(p, rotina, ...(rotina in EM_GRUPO ? [casa.gente.slice(1)] : q && !sozinho ? [q] : []));
   const levou = casa.ate(p, corta ?? ACABA_EM);
   if (corta === undefined) assert.ok(levou < ACABA_EM, `${onde} não acaba`);
   // a pessoa pega um deles e depois solta
@@ -71,6 +71,19 @@ for (const cena of Object.keys(A_DOIS)) {
     for (const par of quem.slice(0, 4)) {
       const { levou } = rodar(par, cena);
       for (let i = 1; i <= 8; i++) rodar(par, cena, { corta: levou * i / 9, quemLarga: i % 2 });
+    }
+  });
+}
+
+// as de grupo: só porquinhos, as línguas todas na mesma roda, e a roda cheia
+const RODAS = [['ed', 'hud', 'beto'], ['luma', 'picoca', 'picolla'], ['picolla', 'dani', 'lucia', 'kevin'], ['hud', 'luma', 'popo', 'popi', 'milton', 'ed']];
+for (const [cena, { max }] of Object.entries(EM_GRUPO)) {
+  const rodas = RODAS.map(r => r.slice(0, max));
+  test(`a cena ${cena} acaba, e não deixa nada para trás`, () => { for (const roda of rodas) for (let i = 0; i < 5; i++) conferirFalas(rodar(roda, cena)); });
+  test(`a cena ${cena} pode ser interrompida a qualquer momento`, () => {
+    for (const roda of rodas) {
+      const { levou } = rodar(roda, cena);
+      for (let i = 1; i <= 8; i++) rodar(roda, cena, { corta: levou * i / 9, quemLarga: i % roda.length });
     }
   });
 }
