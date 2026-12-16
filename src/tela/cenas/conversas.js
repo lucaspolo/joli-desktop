@@ -5,7 +5,7 @@ import { esperar, sorteia } from '../../nucleo/roteiro.js';
 
 /** o que p e q têm para conversar: quase sempre o que foi escrito para eles */
 export function assuntoDe(M, p, q) {
-  const sobre = M.boca.pais && Math.random() < 0.35;
+  const sobre = M.boca.pais(p.quem, q.quem) && Math.random() < 0.35;
   return sobre || Math.random() < 0.2 ? M.boca.conversa(p.quem, q.quem, sobre) : sorteia(conversasDe(p.quem, q.quem));
 }
 

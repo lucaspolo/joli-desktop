@@ -5,7 +5,7 @@ import { VI, vAboboraEd } from '../joli-farm/render/modelos.js';
 import { vBiscoito, vCaneca } from '../joli-farm/render/bonecos.js';
 import * as F from '../nucleo/falas.js';
 import { ate, esperar, rnd, sorteia } from '../nucleo/roteiro.js';
-import { vAndar, vBambole, vBandeja, vFrigideira, vMassaDePizza, vPanqueca, vPizza, vTijolo } from './aderecos.js';
+import { vAndar, vBambole, vBandeja, vFrigideira, vMassaDePizza, vPanqueca, vPizza, vTijolo, vVagao } from './aderecos.js';
 import { RITMO } from './atores.js';
 import { Moto } from './modelo-moto.js';
 import { KEVIN, vLencolFantasma } from './modelo-kevin.js';
@@ -105,6 +105,40 @@ export function criarTruques(M, { diz, dizer, andar, durante, posar, crescer, be
       tomate.objeto.position.set(p.pos.x, p.altura - 0.02, p.pos.y + 0.05); tomate.objeto.visible = true;
       for (const c of caixas) { yield* durante(0.3, k => altura(c, 0.25 + 0.4 * suave(k))); c.sumir(0.1); yield* esperar(0.35); }
       p.amassar(0.1);
+    }],
+
+    // ele é a locomotiva, e os vagões passam por onde ele passou
+    jaca: [function* trem(p, posta) {
+      const VAO = 0.56, ENGATE = 0.25, lado = -beirada(p), x0 = p.pos.x, z0 = p.pos.y, perde = Math.random() < 0.35;
+      const vagoes = [0xe0463e, 0xf2b63a, 0x6aa7da].map((cor, i) => posta(coisa('vagao' + i, () => vVagao(cor), 38), x0 - lado * (ENGATE + (i + 1) * VAO), z0, 0, 0.35, 0.4));
+      const rastro = Array.from({ length: 60 }, (_, i) => [x0 - lado * (59 - i) * 0.04, z0]);
+      /** o ponto do rastro que ficou a `dist` ladrilhos dele, e o rumo ali */
+      const atras = dist => {
+        for (let i = rastro.length - 1; i > 0; i--) {
+          const [x, z] = rastro[i], [ax, az] = rastro[i - 1], d = Math.hypot(x - ax, z - az);
+          if (dist <= d) { const k = dist / d; return [x + (ax - x) * k, z + (az - z) * k, Math.atan2(az - z, x - ax)]; }
+          dist -= d;
+        }
+        return [...rastro[0], 0];
+      };
+      const engatados = [...vagoes];
+      const puxar = () => engatados.forEach(({ objeto }, i) => { const [x, z, rumo] = atras(ENGATE + (i + 1) * VAO); objeto.position.x = x; objeto.position.z = z; objeto.rotation.y = rumo; });
+      puxar();
+      yield* esperar(0.8);
+      // duas voltas; na segunda, o último vagão às vezes se solta
+      const volta = Array.from({ length: 48 }, (_, i) => { const a = (i + 1) / 24 * VOLTA; return palco.dentro(x0 + lado * 1.35 * (1 - Math.cos(a)), z0 + Math.sin(a) * 1.3); });
+      p.ritmo = 0.72; p.pose = 'puxando'; p.ir(volta);
+      for (let t = 0, falta = 0; p.estado === 'andando' && t < 14;) {
+        const dt = yield, [ux, uz] = rastro.at(-1);
+        t += dt;
+        if (Math.hypot(p.pos.x - ux, p.pos.y - uz) > 0.015) rastro.push([p.pos.x, p.pos.y]);
+        puxar();
+        if ((falta -= dt) <= 0) { falta = 0.22; baforada(p.pos.x, p.altura + 0.04, p.pos.y, [-Math.sin(p.ang) * 0.3, 0.45, -Math.cos(p.ang) * 0.3], 24); }
+        if (perde && engatados.length === 3 && p.pontos.length < 16) { const { objeto } = engatados.pop(); objeto.rotation.z = 0.35; objeto.position.y = 0.06; poeira(objeto.position.x, objeto.position.z, 6, 0.6); papel.coracao(p, '!'); }
+      }
+      p.parar(); p.pose = null; p.olharFrente();
+      yield* esperar(0.7);
+      return !perde;
     }],
 
     pelucio: [function* torreDeCanecas(p, posta) {

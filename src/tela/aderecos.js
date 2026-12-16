@@ -59,6 +59,16 @@ export const vTijolo = claro => {
   return v;
 };
 
+/** um vagão do trem do Jaca, de frente para +x, com a carga aparecendo */
+export const vVagao = pintura => {
+  const v = new Vox(), carga = [0xd2a05c, 0xe2443f, 0xef8a2b, 0x62bb58];
+  v.box(-8, 3, -6, 8, 11, 6, (x, y, z) => (Math.abs(x) === 8 || Math.abs(z) === 6 || y === 3 ? (y === 11 || y === 3 ? 0xfdf8ef : x % 4 === 0 ? 0x5a4a44 : pintura) : null));
+  for (const [i, [x, z]] of [[-4, -2], [4, -2], [0, 3], [-5, 3], [5, 2]].entries()) v.ell(x, 10, z, 3, 2.8, 2.8, carga[i % carga.length]);
+  for (const x of [-5, 5]) for (const z of [-7, 7]) v.ell(x, 2.5, z, 2.6, 2.6, 0.4, (a, b) => (Math.hypot(a - x, b - 2.5) < 1.2 ? 0xbdbdbd : 0x2f2f33));
+  v.box(9, 4, 0, 11, 4, 0, 0x8a8a90);
+  return v;
+};
+
 // ----- as brincadeiras
 export const vCorda = () => {
   const v = new Vox();

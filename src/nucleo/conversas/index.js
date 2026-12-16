@@ -2,13 +2,14 @@
 // para quem fala nela, e entra no sorteio quando todos eles, e só eles, estão na roda.
 import { ALPACAS_E_LUMA } from './alpacas-e-luma.js';
 import { EM_TRIO } from './em-trio.js';
+import { JACA, JACA_EM_TRIO } from './jaca.js';
 import { elenco, lerConversas } from './ler.js';
 import { POPO_POPI_LUCIA } from './popo-popi-lucia.js';
 import { PORQUINHOS } from './porquinhos.js';
 
 export { QUALQUER_DUPLA } from './qualquer-dupla.js';
 export { QUALQUER_TRIO } from './qualquer-trio.js';
-export const CONVERSAS = [PORQUINHOS, ALPACAS_E_LUMA, POPO_POPI_LUCIA, EM_TRIO].flatMap(lerConversas);
+export const CONVERSAS = [PORQUINHOS, ALPACAS_E_LUMA, POPO_POPI_LUCIA, JACA, EM_TRIO, JACA_EM_TRIO].flatMap(lerConversas);
 
 const POR_ELENCO = Map.groupBy(CONVERSAS, c => elenco(c).join('+'));
 /** as conversas escritas para esses, na ordem que for */

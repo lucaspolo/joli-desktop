@@ -1,6 +1,6 @@
 // O que eles fazem quando há mais de um na tela: que cena serve para cada dupla e como um chama o outro. As falas das cenas
 // estão em cenas/, e a encenação, nos arquivos de mesmo nome em src/tela/cenas/. O que eles conversam está em conversas/.
-import { CASAL, FAMILIA, maisNovo } from './familia.js';
+import { CASAL, DE_FORA, FAMILIA, maisNovo } from './familia.js';
 import { emTres } from './linguas.js';
 
 export * from './cenas/conversas.js';
@@ -46,6 +46,7 @@ export const A_DOIS = {
   pouso: { peso: 8, serve: sao('milton', 'lucia') },
   cenoura: { peso: 8, serve: sao('ed', 'luma') },
   lencol: { peso: 8, serve: sao('kevin', 'picolla') },
+  caminhao: { peso: 8, serve: sao('beto', 'jaca') },
   namorar: { peso: 9, serve: sao(...CASAL) },
 };
 /** as de três ou mais: de `min` a `max` na roda. */
@@ -87,6 +88,7 @@ export function cenasDe(a, b, livres = 2) {
 const APELIDOS = {
   picoca: { ed: 'Edinho', luma: 'bebé' },
   picolla: { ed: 'Edinho', dani: 'bambinone', hud: 'piccolino', luma: 'bambina', lucia: 'piccolina', picoca: 'sorella', popi: 'sorella', maurinho: 'fratello', patrinho: 'fratello', popo: 'fratello' },
+  beto: { jaca: 'sócio' }, jaca: { beto: 'sócio', luma: 'parceira' },
   popo: { popi: 'benzinho' }, popi: { popo: 'meu bem', luma: 'Lumazinha' },
   // desde que chegou na fazenda: o focinho dele tem dois furinhos
   lucia: { ed: 'tomada' },
@@ -96,7 +98,7 @@ export function apelido(quem, outro) {
   const { nome } = FAMILIA[outro], dele = APELIDOS[quem]?.[outro];
   if (dele) return dele;
   if (quem === 'picolla') return maisNovo(outro, quem) ? 'bambino' : nome;
-  if (quem === 'lucia' || outro === 'lucia') return nome;
+  if (DE_FORA.includes(quem) || DE_FORA.includes(outro)) return nome;
   if (outro === 'picoca' || outro === 'picolla') return quem === 'luma' || quem === 'picoca' ? 'hermana' : 'mana';
   if (outro === 'luma') return 'neném';
   if (quem === 'beto') return outro === 'popi' ? 'maninha' : 'maninho';

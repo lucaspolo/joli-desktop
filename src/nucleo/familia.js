@@ -11,6 +11,7 @@ export const FAMILIA = {
   hud: { nome: 'Hud', mania: ['Tirar uma foto', 'fotografar'], gosta: { ...DE_TODOS, fotografar: 4, correria: 4, perseguirMouse: 4, pular: 2, baguncar: 5 } },
   milton: { nome: 'Milton', mania: ['Decolar', 'aviao'], gosta: { ...DE_TODOS, aviao: 3 } },
   beto: { nome: 'Beto', mania: ['Pedir uma entrega', 'entrega'], gosta: { ...DE_TODOS, entrega: 4 } },
+  jaca: { nome: 'Jaca', mania: ['Pedir um presente', 'presente'], outra: ['Ensinar o caminho', 'perdido'], gosta: { ...DE_TODOS, manha: 0, lama: 2, presente: 4, perdido: 3 } },
   pelucio: { nome: 'Pelúcio', mania: ['Pedir um café', 'cafe'], gosta: { ...DE_TODOS, cafe: 4 } },
   patrinho: { nome: 'Patrinho', mania: ['Procurar uma trufa', 'trufa'], gosta: { ...DE_TODOS, trufa: 4 } },
   maurinho: { nome: 'Maurinho', mania: ['Medir a tela', 'medir'], gosta: { ...DE_TODOS, medir: 4, lama: 0, alinhar: 8 } },
@@ -26,18 +27,22 @@ export const FAMILIA = {
 
 /** casados um com o outro. São irmãos de todos os porquinhos, mas não entre si. */
 export const CASAL = ['popo', 'popi'];
+/** não são irmãos de ninguém: a Lúcia é a nano que aluga um terreno do Ed, e o Jaca, o melhor amigo e sócio do Beto */
+export const DE_FORA = ['lucia', 'jaca'];
+/** quem chama a pessoa de mamãe ou papai, se ela escolher assim. O Jaca não: ele é da casa, mas não é filho dela. */
+export const eFilho = quem => quem !== 'jaca';
 
 // do mais velho ao mais novo; quem está junto tem a mesma idade. A Luma pode até ter mais anos que isso, mas é a
-// cachorrinha, e todos a tratam como a neném da casa. A Lúcia não é irmã de ninguém: é a nano que aluga um terreno do Ed.
-// Está no fim por ser tão pequena, que é o que faz a Picolla cuidar dela também.
-const IDADES = [CASAL, ['maurinho', 'patrinho'], ['kevin', 'picolla', 'picoca'], ['pelucio'], ['milton'], ['ed'], ['beto'], ['hud'], ['dani'], ['lucia'], ['luma']];
+// cachorrinha, e todos a tratam como a neném da casa. A Lúcia está no fim por ser tão pequena, que é o que faz a Picolla
+// cuidar dela também, e o Jaca tem a idade do Beto.
+const IDADES = [CASAL, ['maurinho', 'patrinho'], ['kevin', 'picolla', 'picoca'], ['pelucio'], ['milton'], ['ed'], ['beto', 'jaca'], ['hud'], ['dani'], ['lucia'], ['luma']];
 const geracao = quem => IDADES.findIndex(l => l.includes(quem));
 export const maisNovo = (quem, outro) => geracao(quem) > geracao(outro);
 
 const NOITE = { de: 22, ate: 6, sono: 5, disco: 4, assombrar: 4 };
 
 // com um irmão do lado, o que se faz sozinho fica para depois; estes já são com ele
-const COM_ALGUEM = ['aluguel', 'anunciar', 'assar', 'assustar', 'bombom', 'cafe', 'cuidar', 'macarronada', 'morder', 'moto'], SOZINHO = 0.3;
+const COM_ALGUEM = ['aluguel', 'anunciar', 'assar', 'assustar', 'bombom', 'cafe', 'cuidar', 'macarronada', 'morder', 'moto', 'perdido', 'presente'], SOZINHO = 0.3;
 
 /** os pesos de quem, na hora do relógio dada: de noite todo mundo tem mais sono, e o disco voador passa mais. `cenas`
  *  são os pesos do que dá para fazer com quem está por perto. */

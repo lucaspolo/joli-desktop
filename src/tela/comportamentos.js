@@ -17,6 +17,7 @@ import { criarDisco } from './disco.js';
 import { coisa, lancheDe, vCaixote, vMacarrao, vMelanciona, vPrato, vTerrinha } from './objetos.js';
 import { LADO_A_LADO, criarPassos } from './passos.js';
 import { criarPopoPopiLucia } from './popo-popi-lucia.js';
+import { criarJaca } from './jaca.js';
 import { criarTruques } from './truques.js';
 
 const PRODUTOS = ['tomate', 'cenoura', 'milho', 'abobora', 'morango', 'alface', 'ovo', 'leite'];
@@ -157,12 +158,12 @@ export function criarComportamentos(M) {
     for (let i = 0; i < 3; i++) { p.pulo = 0.45; yield* esperar(0.55); }
   },
   *lama(p) {
-    const [x, z] = M.lama.lugar(p.pos.x, p.pos.y), poca = M.lama.abrir(x, z);
+    const [x, z] = M.lama.lugar(p.pos.x, p.pos.y), poca = M.lama.abrir(x, z), falas = F.LAMA[p.quem] || F.LAMA;
     try {
       p.olhar(x, z);
       yield* esperar(0.7);
       for (let i = 0; i < 2; i++) { p.pulo = 0.45; yield* esperar(0.5); }
-      yield* diz(p, F.LAMA.acha);
+      yield* diz(p, falas.acha);
       yield* esperar(2.4);
       // toma distância, abaixa e pula de bomba
       const lado = p.pos.x < x ? -1 : 1;
@@ -173,7 +174,7 @@ export function criarComportamentos(M) {
       cairNaLama(p, 46, 1); p.sujar(0.45); p.amassar(0.42); respingar(p);
       p.olharFrente();
       yield* posar(p, 'sentado', 1.1);
-      const rola = yield* diz(p, F.LAMA.rola);
+      const rola = yield* diz(p, falas.rola);
       p.deLado(); p.pose = 'rolando';
       yield* esperar(0.3);
       cairNaLama(p, 18, 0.6);
@@ -188,7 +189,7 @@ export function criarComportamentos(M) {
       yield* esperar(0.7);
       yield* sacudir(p);
       p.olharFrente(); p.pulo = 0.45;
-      yield* dizer(p, F.LAMA.sai);
+      yield* dizer(p, falas.sai);
     } finally { p.pose = null; poca.secar(2.5); }
     yield* andar(p, palco.lugar());
   },
@@ -832,7 +833,7 @@ export function criarComportamentos(M) {
   },
   };
   const truques = criarTruques(M, passos);
-  for (const outros of [truques, criarCenas(M, passos, truques.truque), criarPopoPopiLucia(M, passos)]) {
+  for (const outros of [truques, criarCenas(M, passos, truques.truque), criarPopoPopiLucia(M, passos), criarJaca(M, passos)]) {
     for (const nome of Object.keys(outros)) if (nome in comportamentos) throw new Error(`dois comportamentos com o nome "${nome}"`);
     Object.assign(comportamentos, outros);
   }

@@ -26,7 +26,7 @@ ponte.receber('familia', familia => {
 ponte.receber('voce', voce => {
   M.boca.definir(voce);
   M.batizar = M.boca.voce.tipo !== 'nenhum' && atores.size > 0;
-  const p = M.batizar && M.qualquer();
+  const p = M.batizar && M.qualquer(null, q => M.boca.comenta(q.quem));
   if (p) { M.batizar = false; mandar(p, 'batizado'); }
 });
 ponte.receber('novidade', versao => { M.novidade = versao; });

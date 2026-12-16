@@ -2,12 +2,12 @@
 // divide em corpo, cabeça e pernas, para sentar, acenar com a cabeça e balançar os pés.
 import { LUCIA as L, vLucia } from '../joli-farm/render/lucia.js';
 import { Vox } from '../joli-farm/render/voxels.js';
+import { clara } from './cor.js';
 
 // na fazenda ela tem 1/224 por cubinho, e na tela não daria para ver o rosto; ainda é a menor de todos
 export const LUCIA = { cubo: 1 / 146, altura: 0.48, pescoco: [0, 41, 0], quadril: [5, 17, 0], megafone: [8, 45, 13], topo: 69 };
 
-// a curva de cor.js escurece, e sem este desconto a pele e a jardineira dela saíam cor de laranja, e o cabelo castanho, preto
-const clara = c => [16, 8, 0].reduce((s, b) => s + (Math.round(255 * (((c >> b) & 255) / 255) ** 0.62) << b), 0);
+// sem `clara`, a pele e a jardineira dela saíam cor de laranja, e o cabelo castanho, preto
 const recorte = (inteira, serve) => { const v = new Vox(); for (const { x, y, z, c } of inteira.m.values()) if (serve(x, y, z, c)) v.set(x, y, z, clara(c)); return v; };
 const daCabeca = (x, y) => y >= 41;
 // a barra dobrada do short vai com a perna, e cobre o corte quando ela senta

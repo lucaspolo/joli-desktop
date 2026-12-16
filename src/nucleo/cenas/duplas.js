@@ -1,5 +1,5 @@
 // As falas das cenas que só acontecem com alguém certo: a viola do Ed, o freguês do Beto, os chefs, o Milton com a Lúcia, o Ed
-// com a Luma e o Kevin com a Picolla. O que é sempre da mesma pessoa fica sob o nome dela, já no jeito dela falar; o resto é de
+// com a Luma, o Kevin com a Picolla e o Beto com o Jaca. O que é sempre da mesma pessoa fica sob o nome dela, já no jeito dela falar; o resto é de
 // qualquer um, com `emTres`.
 import { lerConversas } from '../conversas/ler.js';
 import { emTres } from '../linguas.js';
@@ -37,6 +37,22 @@ export const PECHINCHA = {
   leva: emTres(['Adoro fazer compras!', 'O que é que eu comprei mesmo?'],
     ['¡Qué buen negocio! ¿Qué es?', '¡Compré! ¡Compré! ¡No sé qué, pero compré!'],
     ['Ecco! Bom negócio! Agora vem tomar a sopa!']),
+};
+/** o Beto, o Jaca e o caminhão do Joli Market, que não pega */
+export const CAMINHAO = {
+  beto: {
+    chama: ['{N}, o caminhão tá carregado! Bora pra feira!', 'Dia de entrega, {n}! Liga o caminhão!'],
+    chave: ['Você virou a chave, {n}?', '{N}... e a chave?'],
+    empurra: ['Deixa. Empurra que pega! Hnnng!', 'No três, {n}! Um, dois... hnnng!'],
+    quem: ['{N}... quem é que tá dirigindo?', 'Ué. Se você tá aqui, {n}...'],
+    corre: ['VOLTA AQUI! Os tomates são meus!', 'PEGA O CAMINHÃO! Ele tá com o troco!'],
+  },
+  jaca: {
+    liga: ['Deixa comigo, {n}! Vrum... vrum...', 'Cinto, espelho, sorriso... e liga!'],
+    chave: ['Que chave?', 'Ah, isso é uma chave? Eu usava de chaveiro.'],
+    pegou: ['PEGOU! PEGOU! Ué, pra onde ele vai?', 'Aêêê! Ele andou! Ele... ele tá andando!'],
+    quem: ['Eu achei que era você, {n}!', 'Ninguém, {n}. Por isso que ele tá indo tão bem.'],
+  },
 };
 /** os dois cozinham ao mesmo tempo, e a pessoa é quem julga */
 export const DUELO = {

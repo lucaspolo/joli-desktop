@@ -71,7 +71,8 @@ export const CHUVA = {
     ['Grazie, {n}! Que coração grande!']),
   arcoIris: emTres(['Olha, {n}! Um arco-íris!', 'Valeu a pena molhar o rabicó.'],
     ['¡Mire, {n}! ¡El arcoíris!', '¡Siete colores! ¡Y yo combino en todas!'],
-    ['Guarda, {n}! Un arcobaleno! Che bello!']),
+    ['Guarda, {n}! Un arcobaleno! Che bello!'],
+    { jaca: ['Olha, {n}! Um arco-íris!', 'No fim dele tem um caminho, {n}. Só não sei qual.'] }),
 };
 export const SONECA = {
   boceja: emTres(['Uaaaah... {n}, você também tá com sono?', 'Cinco minutinhos, {n}?'],

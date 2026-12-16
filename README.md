@@ -21,7 +21,7 @@ npm start -- ed patrinho      # só esses dois se revezam
 
 Cada um fica de 2 a 5 minutos, e o próximo chega um minuto e meio antes de ele ir: é nesse encontro que os dois brincam. Para ter mais gente junta, use **Quantos por vez** no ícone da bandeja.
 
-Os nomes são `ed`, `hud`, `milton`, `beto`, `pelucio`, `patrinho`, `maurinho`, `picoca`, `picolla`, `dani`, `kevin`, `popo`, `popi`, `lucia` e `luma`. Para sair, use o ícone da bandeja (**Sair**) ou Ctrl+C no terminal.
+Os nomes são `ed`, `hud`, `milton`, `beto`, `jaca`, `pelucio`, `patrinho`, `maurinho`, `picoca`, `picolla`, `dani`, `kevin`, `popo`, `popi`, `lucia` e `luma`. Para sair, use o ícone da bandeja (**Sair**) ou Ctrl+C no terminal.
 
 ## Mexer com eles
 
@@ -46,9 +46,9 @@ No ícone da bandeja, em **Como eles me chamam**:
 
 | Opção | O que muda |
 |---|---|
-| Mamãe ou Papai | Cada um tem falas, bilhetes e recados só para você. Eles também te chamam para nada, pedem colo, contam tudo um do outro e conversam sobre você |
+| Mamãe ou Papai | Cada um tem falas, bilhetes e recados só para você. Eles também te chamam para nada, pedem colo, contam tudo um do outro e conversam sobre você. Menos o Jaca, que não é filho: ele continua chamando você de parceria |
 | Pelo nome… | Abre uma janelinha para escrever um nome ou apelido, de até 24 letras |
-| Cada um do seu jeito | Como vem: o Beto chama de maninho, a Picoça de corazón, a Picolla de amore, a Lúcia de gigante, e alguns não chamam de nada |
+| Cada um do seu jeito | Como vem: o Beto chama de maninho, a Picoça de corazón, a Picolla de amore, a Lúcia de gigante, o Jaca de parceria, e alguns não chamam de nada |
 
 A escolha fica guardada em `voce.json`, na pasta de dados do app (`~/.config/joli-desktop` no Linux, `%APPDATA%\joli-desktop` no Windows), e não sai do seu computador.
 
@@ -62,6 +62,7 @@ Todos passeiam, pulam, dormem (mais de noite), rolam na lama (e respingam nos ir
 | Hud | Fotografar os irmãos (de colete, chapéu e câmera), correr até cansar e bagunçar as janelinhas |
 | Milton | Passar de teco-teco, com uma faixa na segunda volta |
 | Beto | Trazer um caixote do Joli Market |
+| Jaca | Trazer um presente com laço, e se perder: pergunta o caminho, vai para o outro lado e deixa uma placa |
 | Pelúcio | Servir café para um irmão |
 | Patrinho | Farejar e cavar trufas |
 | Maurinho | Medir a tela com a trena e endireitar janelinha torta |
@@ -82,6 +83,7 @@ E cada um tem o seu truque, que às vezes dá errado:
 | Hud | Estrelinhas e bananeira |
 | Milton | Looping sem avião |
 | Beto | Três caixotes na cabeça |
+| Jaca | Virar trem, com três vagões atrás |
 | Pelúcio | Torre de canecas |
 | Patrinho | Virar panqueca no ar |
 | Maurinho | Torre de tijolos, no prumo |
@@ -100,15 +102,15 @@ Quando há dois na tela, eles:
 - brincam de jokenpô, bola, pega-pega, corrida, susto, gangorra, cabo de guerra, esconde-esconde, bolha de sabão, estátua e pula-sela, e um faz truque para o outro aplaudir;
 - pegam carona nas costas e posam para o Hud, que vem de fora só para a foto se for preciso.
 
-Algumas cenas são de gente certa: a viola do Ed, a pechincha no caixote do Beto, o duelo dos chefs (Patrinho, Popi e Picolla), o Milton pousando com a Lúcia na torre, a Luma fugindo com a cenoura do Ed e a Picolla lavando o lençol do Kevin. O Popo e a Popi, que são casados, vêm um atrás do outro e também sentam juntos para ver o pôr do sol.
+Algumas cenas são de gente certa: a viola do Ed, a pechincha no caixote do Beto, o Beto e o Jaca empurrando o caminhão do Joli Market, o duelo dos chefs (Patrinho, Popi e Picolla), o Milton pousando com a Lúcia na torre, a Luma fugindo com a cenoura do Ed e a Picolla lavando o lençol do Kevin. O Popo e a Popi, que são casados, vêm um atrás do outro e também sentam juntos para ver o pôr do sol.
 
 Com três ou mais (em **Quantos por vez**), há também conversa de roda (alguns trios têm a sua), telefone sem fio, ciranda, trenzinho e batata quente.
 
 A Luma e a Picoça falam portunhol, e a Picolla, português com sotaque italiano.
 
-Do mais velho ao mais novo: Popo e Popi; Maurinho e Patrinho; Kevin, Picolla e Picoça; Pelúcio; Milton; Ed; Beto; Hud; Dani. A Luma pode até ter mais anos que isso, mas é a cachorrinha, e todos a tratam como a neném da casa. A Lúcia não é irmã: é a nano que aluga um terreno do Ed, que ela chama de tomada. Pequena assim, a Picolla cuida dela também.
+Do mais velho ao mais novo: Popo e Popi; Maurinho e Patrinho; Kevin, Picolla e Picoça; Pelúcio; Milton; Ed; Beto; Hud; Dani. A Luma pode até ter mais anos que isso, mas é a cachorrinha, e todos a tratam como a neném da casa. A Lúcia não é irmã: é a nano que aluga um terreno do Ed, que ela chama de tomada. Pequena assim, a Picolla cuida dela também. O Jaca também não é irmão: é o melhor amigo do Beto e sócio dele no Joli Market, e os dois se chamam de sócio.
 
-Os pesos e a ordem de idade estão em `src/nucleo/familia.js`, as falas e o tempo de cada uma em `src/nucleo/falas.js`, a duração das visitas em `src/nucleo/turnos.js`, os aplicativos de mentira em `src/nucleo/recados.js`, o que é só para a mamãe e o papai em `src/nucleo/mamae-papai.js` e os comportamentos em `src/tela/comportamentos.js` (os do Popo, da Popi e da Lúcia, em `popo-popi-lucia.js`). Para um comportamento novo, escreva o gerador em `comportamentos.js` e dê um peso a ele em `familia.js`. Os truques estão em `src/tela/truques.js`; as conversas, em `src/nucleo/conversas/`; e as cenas têm as regras em `src/nucleo/entre-eles.js`, as falas em `src/nucleo/cenas/` e o que acontece em `src/tela/cenas/`. O passo a passo para acrescentar cada coisa está no `AGENTS.md`.
+Os pesos e a ordem de idade estão em `src/nucleo/familia.js`, as falas e o tempo de cada uma em `src/nucleo/falas.js`, a duração das visitas em `src/nucleo/turnos.js`, os aplicativos de mentira em `src/nucleo/recados.js`, o que é só para a mamãe e o papai em `src/nucleo/mamae-papai.js` e os comportamentos em `src/tela/comportamentos.js` (os do Popo, da Popi e da Lúcia, em `popo-popi-lucia.js`, e os do Jaca, em `jaca.js`). Para um comportamento novo, escreva o gerador em `comportamentos.js` e dê um peso a ele em `familia.js`. Os truques estão em `src/tela/truques.js`; as conversas, em `src/nucleo/conversas/`; e as cenas têm as regras em `src/nucleo/entre-eles.js`, as falas em `src/nucleo/cenas/` e o que acontece em `src/tela/cenas/`. O passo a passo para acrescentar cada coisa está no `AGENTS.md`.
 
 Para ver um comportamento sem esperar o sorteio, abra com `npm start -- --remote-debugging-port=9333`, entre em `chrome://inspect` no Chrome (com `localhost:9333` em *Configure*) e use o console: `joli.mandar('ed', 'horta')`.
 
@@ -121,7 +123,6 @@ Para ver um comportamento sem esperar o sorteio, abra com `npm start -- --remote
   sudo chown root node_modules/electron/dist/chrome-sandbox
   sudo chmod 4755 node_modules/electron/dist/chrome-sandbox
   ```
-- **Windows:** o CI instala, abre e confere que alguém entra na tela, mas o mouse (clicar, arrastar, deixar passar para a janela de baixo) ainda não foi testado por uma pessoa.
 - **Sem placa de vídeo:** numa máquina virtual, por exemplo, quem desenha é o processador, e o app pesa mais.
 - Só o monitor principal.
 
@@ -134,7 +135,7 @@ npm run instalador    # em dist/, o .deb no Linux ou o .exe no Windows
 
 Cada push na `main` que passa nos testes e traz novidade ou correção vira um release, com os dois instaladores. A versão sai das mensagens de commit; a tabela está no `AGENTS.md`.
 
-`src/joli-farm/` é cópia sem mudança de arquivos da Joli Farm (os modelos, a luz e a classe `Porco`). Mudou um desenho lá, copie de novo em vez de editar aqui (de que versão elas são, e como copiar, está no `AGENTS.md`). É daqui, e não se copia: o modelo da Picoça, com o dobro da resolução, e o da Picolla, que é o mesmo com outra cor de pelo (`src/tela/modelo-picoca.js`), os trajes do Hud e da Popi (`src/tela/trajes.js`), o Dani, o Popo e a Popi, com o tamanho e as cores da primeira fazenda (`PORCOS`, em `src/tela/atores.js`), o Kevin (`src/tela/modelo-kevin.js`) e a motinha (`src/tela/modelo-moto.js`). A Lúcia é a da Joli Farm, repartida em corpo, cabeça e pernas para se mexer (`src/tela/modelo-lucia.js`).
+`src/joli-farm/` é cópia sem mudança de arquivos da Joli Farm (os modelos, a luz e a classe `Porco`). Mudou um desenho lá, copie de novo em vez de editar aqui (de que versão elas são, e como copiar, está no `AGENTS.md`). É daqui, e não se copia: o modelo da Picoça, com o dobro da resolução, e o da Picolla, que é o mesmo com outra cor de pelo (`src/tela/modelo-picoca.js`), os trajes do Hud e da Popi (`src/tela/trajes.js`), o Dani, o Popo e a Popi, com o tamanho e as cores da primeira fazenda (`PORCOS`, em `src/tela/atores.js`), o Kevin (`src/tela/modelo-kevin.js`) e a motinha (`src/tela/modelo-moto.js`). A Lúcia é a da Joli Farm, repartida em corpo, cabeça e pernas para se mexer (`src/tela/modelo-lucia.js`), e o Jaca também, com o rabo à parte (`src/tela/modelo-jaca.js`).
 
 ## Licença
 

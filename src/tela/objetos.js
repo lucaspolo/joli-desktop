@@ -43,6 +43,31 @@ export const vMacarrao = () => {
 };
 export const vFumaca = () => { const v = new Vox(); v.ell(0, 1, 0, 1.4, 1.4, 1.4, 0xffffff); return v; };
 
+// ----- do Jaca: o presente, com a tampa separada, para ela voar, e a placa
+const LACO = 0xe0463e, PAPEL = [0x6aa7da, 0x8fc0ea];
+export const vPresente = () => {
+  const v = new Vox();
+  v.box(-7, 0, -7, 7, 9, 7, (x, y, z) => (y === 9 && Math.abs(x) < 6 && Math.abs(z) < 6 ? null : Math.abs(x) <= 1 || Math.abs(z) <= 1 ? LACO : PAPEL[(x + y + z) % 5 === 0 ? 1 : 0]));
+  return v;
+};
+export const vTampa = () => {
+  const v = new Vox();
+  v.box(-8, 10, -8, 8, 12, 8, (x, y, z) => (Math.abs(x) <= 1 || Math.abs(z) <= 1 ? LACO : PAPEL[1]));
+  for (const s of [-1, 1]) v.ell(s * 3.5, 15, 0, 3, 2.4, 1.4, (x, y) => (Math.hypot(x - s * 3.5, y - 15) < 1.2 ? 0xb8342c : LACO));
+  v.box(-1, 13, -1, 1, 15, 1, 0xb8342c);
+  return v;
+};
+/** a seta aponta para +x */
+export const vPlaca = () => {
+  const v = new Vox(), tabua = (x, y) => ((y * 3 + Math.floor(x / 7)) % 5 ? 0xd9a868 : 0xc99a5c);
+  v.box(-1, 0, -1, 1, 26, 0, 0x8a5a36); v.ell(0, 0, 0, 5, 2, 4, 0x7a4e2e, (x, y) => y >= 0);
+  v.box(-11, 14, 1, 11, 24, 2, tabua);
+  for (let i = 1; i <= 5; i++) v.box(11 + i, 14 + i, 1, 11 + i, 24 - i, 2, tabua);
+  v.box(-7, 18, 3, 6, 20, 3, 0xfdf6ea);
+  for (let i = 0; i <= 3; i++) v.box(5 + i, 16 + i, 3, 5 + i, 22 - i, 3, 0xfdf6ea);
+  return v;
+};
+
 // ----- a cozinha da Popi e os bombons do Popo
 const ESCURO = [0x5a3020, 0x6b3a26];
 /** o da forminha de papel, com o confeito em cima */
@@ -151,5 +176,5 @@ export const vTripulante = (roupa, cabelo, tampinha) => {
 
 const COMIDAS = { ...VI, trufa: vTrufa, biscoito: vBiscoito, bombom: vBombom };
 // o lanche preferido de cada um
-const LANCHES = { ed: 'abobora', hud: 'morango', milton: 'milho', beto: 'tomate', pelucio: 'cenoura', patrinho: 'trufa', maurinho: 'ovo', picoca: 'alface', picolla: 'tomate', dani: 'melancia', kevin: 'milho', luma: 'biscoito', popo: 'bombom', popi: 'bolo', lucia: 'morango' };
+const LANCHES = { ed: 'abobora', hud: 'morango', milton: 'milho', beto: 'tomate', jaca: 'bombom', pelucio: 'cenoura', patrinho: 'trufa', maurinho: 'ovo', picoca: 'alface', picolla: 'tomate', dani: 'melancia', kevin: 'milho', luma: 'biscoito', popo: 'bombom', popi: 'bolo', lucia: 'morango' };
 export const lancheDe = (quem, lado) => coisa('lanche' + LANCHES[quem], COMIDAS[LANCHES[quem]], lado);

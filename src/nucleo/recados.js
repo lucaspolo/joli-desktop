@@ -34,6 +34,12 @@ export const RECADOS = {
     { tipo: 'conversa', titulo: 'Beto e Jaca', falas: [['Jaca', 'Beto, o caminhão não pega.'], ['Beto', 'Já tentou virar a chave?'], ['Jaca', 'Que chave?'], ['Beto', 'Tô indo aí.']] },
     { tipo: 'aviso', titulo: 'Promoção do Joli Market', texto: 'Parabéns, {v}!\nVocê é o visitante número 3 de hoje.', botoes: [['Quero a entrega', 'entrega'], ['Fica com o troco', 'carinho']] },
   ],
+  jaca: [
+    { tipo: 'notas', titulo: 'como voltar pra casa.txt', texto: 'COMO VOLTAR PRA CASA\n\n1. Sair pela porteira\n2. Virar na árvore\n3. Não, na outra árvore\n4. Ligar pro Beto\n\nObs.: levar lanche.' },
+    { tipo: 'conversa', titulo: 'Jaca e Beto', falas: [['Jaca', 'Sócio, achei a chave!'], ['Beto', 'Boa! Onde tava?'], ['Jaca', 'No caminhão. Ligada.'], ['Beto', 'E o caminhão?'], ['Jaca', 'Já te ligo.']] },
+    { tipo: 'planilha', titulo: 'entregas.jacare', linhas: [['Entrega', 'Chegou', 'Onde'], ['Ovos', 'todos', 'na galinha'], ['Café', 'quente', 'na Luma'], ['Bombons', 'alguns', 'em mim']] },
+    { tipo: 'aviso', titulo: 'Recalculando a rota', texto: 'Você chegou ao seu destino.\nSe não chegou, chega já.', botoes: [['Por ali!', 'perdido'], ['Trouxe presente?', 'presente']] },
+  ],
   pelucio: [
     { tipo: 'aviso', titulo: 'Nível de café baixo', texto: 'Restam 4% de café.\nConecte uma caneca.', botoes: [['Aceitar um café', 'cafe'], ['Tirar uma soneca', 'nanar']] },
     { tipo: 'conversa', titulo: 'Joli Coffee', falas: [['Picoça', 'Pelúcio, ¿está durmiendo direito?'], ['Pelúcio', 'Tô, mana!'], ['Picoça', 'Son las 3 de la mañana.'], ['Pelúcio', 'Descafeinado, mana. Juro.']] },

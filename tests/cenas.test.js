@@ -63,7 +63,7 @@ function conferirFalas({ casa, onde }) {
 }
 
 // cada cena com quem muda o jeito de ela acontecer: um porquinho com outro, a Luma, o Kevin, as alpacas e a Lúcia, nos dois papéis
-const PARES = [['ed', 'hud'], ['ed', 'luma'], ['luma', 'beto'], ['kevin', 'picoca'], ['picolla', 'dani'], ['lucia', 'picolla'], ['picoca', 'lucia'], ['dani', 'kevin'], ['popo', 'popi'], ['popi', 'popo'], ['luma', 'picolla']];
+const PARES = [['ed', 'hud'], ['ed', 'luma'], ['luma', 'beto'], ['kevin', 'picoca'], ['picolla', 'dani'], ['lucia', 'picolla'], ['picoca', 'lucia'], ['dani', 'kevin'], ['popo', 'popi'], ['popi', 'popo'], ['luma', 'picolla'], ['jaca', 'luma'], ['ed', 'jaca']];
 for (const cena of Object.keys(A_DOIS)) {
   const quem = [...PARES, ...TODOS.flatMap(a => TODOS.map(b => [a, b]))].filter(([a, b]) => a !== b && serve(cena, a, b)).slice(0, PARES.length);
   test(`a cena ${cena} acaba, e não deixa nada para trás`, () => { for (const par of quem) conferirFalas(rodar(par, cena)); });
@@ -76,7 +76,7 @@ for (const cena of Object.keys(A_DOIS)) {
 }
 
 // as de grupo: só porquinhos, as línguas todas na mesma roda, e a roda cheia
-const RODAS = [['ed', 'hud', 'beto'], ['luma', 'picoca', 'picolla'], ['picolla', 'dani', 'lucia', 'kevin'], ['hud', 'luma', 'popo', 'popi', 'milton', 'ed']];
+const RODAS = [['ed', 'hud', 'beto'], ['luma', 'picoca', 'picolla'], ['picolla', 'dani', 'lucia', 'kevin'], ['hud', 'luma', 'popo', 'popi', 'milton', 'ed'], ['jaca', 'beto', 'luma', 'ed']];
 for (const [cena, { max }] of Object.entries(EM_GRUPO)) {
   const rodas = RODAS.map(r => r.slice(0, max));
   test(`a cena ${cena} acaba, e não deixa nada para trás`, () => { for (const roda of rodas) for (let i = 0; i < 5; i++) conferirFalas(rodar(roda, cena)); });
@@ -87,6 +87,28 @@ for (const [cena, { max }] of Object.entries(EM_GRUPO)) {
     }
   });
 }
+
+for (const mania of [FAMILIA.jaca.mania[1], FAMILIA.jaca.outra[1]]) test(`a mania ${mania}, do Jaca, acaba, e não deixa nada para trás`, () => {
+  for (const quem of [['jaca'], ['jaca', 'beto'], ['jaca', 'luma'], ['jaca', 'picolla']]) {
+    conferirFalas(rodar(quem, mania, { sozinho: true }));
+    const { levou } = rodar(quem, mania, { sozinho: true });
+    for (let i = 1; i <= 10; i++) rodar(quem, mania, { corta: levou * i / 11, quemLarga: i % quem.length, sozinho: true });
+  }
+});
+
+test('a pessoa virou papai: o Jaca não comenta nem faz manha, e deixa isso para um filho', () => {
+  const casa = abrirCasa('jaca'), [jaca] = casa.gente, { M, atores, papel } = casa, fez = new Set(), mandado = M.fazer;
+  M.boca.definir({ tipo: 'papai' }); M.batizar = true;
+  M.fazer = (p, nome, g) => { if (p === jaca) fez.add(nome); mandado(p, nome, g); };
+  for (let i = 0; i < 400; i++) { casa.largar(jaca); papel.calar(jaca); jaca.pausa = 0; casa.andar(); }
+  assert.ok(fez.size > 5 && !fez.has('batizado') && !fez.has('manha'), [...fez].join());
+  assert.ok(M.batizar);
+  casa.trazer('beto');
+  const beto = atores.get('beto');
+  casa.largar(beto); papel.calar(beto); beto.pausa = 0; jaca.pausa = 99; casa.andar();
+  assert.equal(beto.mente.fazendo, 'batizado');
+  assert.ok(!M.batizar);
+});
 
 for (const quem of TODOS) {
   test(`o truque de ${quem} acaba, e não deixa nada para trás`, () => {

@@ -1,6 +1,6 @@
 # Joli Desktop
 
-Os porquinhos da Joli Farm (`../joli-farm`) na área de trabalho, no estilo do Desktop Goose. Uma janela transparente do tamanho da tela mostra quem está de visita; o clique fora deles passa para a janela de baixo. Roda no Ubuntu (GNOME com Wayland, pelo XWayland) e no Windows, onde o CI só confere que ele instala, abre e alguém entra: **o mouse ainda não foi testado lá**. O que dá para fazer com eles está no `README.md`.
+Os porquinhos da Joli Farm (`../joli-farm`) na área de trabalho, no estilo do Desktop Goose. Uma janela transparente do tamanho da tela mostra quem está de visita; o clique fora deles passa para a janela de baixo. Roda no Ubuntu (GNOME com Wayland, pelo XWayland) e no Windows. O CI só confere que ele instala, abre e alguém entra; o mouse se testa à mão, e no Windows funcionou (dezembro de 2026). O que dá para fazer com eles está no `README.md`.
 
 Glossário: **ator** é quem anda pela tela; **comportamento** é o que um ator faz agora (um gerador); **cena** é um comportamento de dois ou mais, e quem fica nela se diz que está na **roda**; **truque** é a gracinha que só um faz; **folha** é o que fica na tela e se arrasta (bilhete, aplicativo de mentira, foto); **palco** é o chão que cobre a tela, medido em ladrilhos da fazenda (140 pixels); **área** é um retângulo da janela em que o clique pega.
 
@@ -26,7 +26,7 @@ src/nucleo/      puro, sem DOM nem three.js, com teste: quem existe, o que diz, 
   conversas/     as conversas prontas: de cada dupla, e as que servem para qualquer dupla ou trio
 src/tela/        a página: tela.js (o mouse, o menu e o laço), vida.js (quem está na tela e o que resolve fazer; roda sem
                  tela), palco.js, chao.js, atores.js, passos.js (andar, falar, esperar, pôr coisas no chão),
-                 comportamentos.js, truques.js, popo-popi-lucia.js (as manias dos três), folhas.js, apps.js, lama.js (poça,
+                 comportamentos.js, truques.js, popo-popi-lucia.js (as manias dos três), jaca.js (as dele), folhas.js, apps.js, lama.js (poça,
                  gotas e sujeira), objetos.js (o que eles trazem, usam e comem), aderecos.js (o que só aparece nos truques
                  e nas cenas), trajes.js, modelo-*.js; nome.html é a janelinha do nome
   cenas/         o que acontece em cada cena, em arquivos de mesmo nome que os das falas
@@ -50,6 +50,7 @@ instalador/      o ícone dos instaladores; o resto da receita está em electron
 - O que se põe no chão com `posta(objeto, x, z)`, nos truques e nas cenas, já sai sozinho, acabe como acabar.
 - `tomba` inclina o ator, `suspenso` deixa a altura dele (`alt`) por conta da cena, sem gravidade nem trombada, e `teto` empurra o balão para cima do que ele segura no alto. Quem larga um ator zera os três (`endireitar`).
 - Ir montado é `pegarCarona(x)`, e `x` é um ator ou qualquer coisa com `pos`, `ang`, `alt`, `fase` e `assento` (a `Moto` tem dois: ela e o `sidecar`).
+- Quem não é irmão entra em `DE_FORA` (`familia.js`), e os outros o chamam pelo nome. Quem também não é filho da pessoa, como o Jaca, fica de fora em `eFilho`.
 - Personagem novo entra em `FAMILIA` e em `IDADES` e precisa das listas de fala, dos recados e de três conversas com cada um dos outros. Os testes dizem o que falta.
 
 ## Como acrescentar
@@ -84,7 +85,7 @@ Para ver: `joli.mandar('ed', 'gangorra', 'hud')`, `joli.mandar('ed', 'ciranda', 
 - ⚠️ As trocas acham a lista pela identidade do array. Uma cópia (`[...F.OI.ed]`, `filter`) sai sempre em português puro e sem mamãe nem papai.
 - `{v}` é como ele chama a pessoa, e `{n}` é o outro com quem ele fala; em maiúscula no começo da frase. Sem nome escolhido, só os de `JEITO` têm como chamar a pessoa: `{v}` na fala de outro sairia vazio.
 - `{n}` pode ser qualquer um: nem todos são irmãos (a Lúcia não é de ninguém, e o Popo e a Popi são casados). Fala de todos não diz mana, maninho nem irmão.
-- Lista que qualquer um usa se escreve nas três línguas, com `emTres`. O que é só de uma delas já se escreve na língua dela, no lugar. Entre parênteses fala o narrador, em português.
+- Lista que qualquer um usa se escreve nas três línguas, com `emTres`. O quarto argumento, `{ jaca: [...] }`, é para quem fala português mas não diria aquilo: o Jaca não faz oinc nem tem rabicó. O que é só de uma delas já se escreve na língua dela, no lugar. Entre parênteses fala o narrador, em português.
 - A Picolla diz `non`, `un`, `una` e `con` no lugar de não, um, uma e com. É o que o teste procura para saber se a fala tem o sotaque.
 - A família da pessoa pode ter só mãe, só pai ou dois de um: fala de mamãe não cita o papai, nem o contrário.
 
@@ -126,7 +127,7 @@ O CI (`.github/workflows/ci.yml`) roda `npm run check` no Ubuntu e no Windows em
 - ⚠️ Animação de CSS que roda o tempo todo redesenha a janela inteira a cada quadro. A do radar anda em degraus por isso.
 - ⚠️ A forma da beirada da poça está escrita duas vezes em `lama.js`, em JavaScript (`beirada`, `longe`) e no shader. Mudou uma, mude a outra: senão o porquinho suja o pé fora da poça ou passa limpo por dentro dela.
 - ⚠️ A lama troca o material das peças do ator (`sujar`), e só de quem usa `MAT`. Peça nova com material próprio nunca suja.
-- ⚠️ A curva de cor escurece e satura: cor copiada da fazenda sai mais forte aqui. Os rosas do Kevin, a motinha e os macacões do Popo e da Popi são mais claros que os da v1 por isso.
+- ⚠️ A curva de cor escurece e satura: cor copiada da fazenda sai mais forte aqui. `clara` (`cor.js`) desconta isso, e é o que a Lúcia e o Jaca usam. Os rosas do Kevin, a motinha e os macacões do Popo e da Popi são mais claros que os da v1 por isso.
 - ⚠️ A curva de cor (`cor.js`) é aplicada na cor do cubinho, antes da luz. Depois da luz, ela transforma a diferença entre faces vizinhas em pontilhado.
 
 - ⚠️ `--ozone-platform=x11` só vale na linha de comando: `app.commandLine.appendSwitch` em `main.js` chega tarde, e o app abre pelo Wayland. Quem põe é o `npm start`, o atalho do `.deb` (`executableArgs`) ou o próprio app, que se reabre com ela.
@@ -139,10 +140,11 @@ O CI (`.github/workflows/ci.yml`) roda `npm run check` no Ubuntu e no Windows em
 - **A Picoça tem 1,25 vez a altura do Ed** (`ALTURA` em `modelo-picoca.js`). A da fazenda fica 69% maior, porque o Ed de lá encolheu e ela não; o Lucas pediu os 25%.
 - **Quem cuida dos pequenos é a Picolla, e não a Picoça** (`gosta` em `familia.js`). As duas são das mais velhas, mas o Lucas pediu a Picoça menos maternal: ela é a vaidosa, do cappuccino e dos pulinhos.
 - **A Luma é a última em `IDADES`**, abaixo do Dani, mesmo que tenha mais anos: é a cachorrinha, e todos a tratam como a neném.
+- **O Jaca nunca diz mamãe nem papai** (`eFilho` em `familia.js`). Ele não é irmão de ninguém, é o melhor amigo do Beto, e o Lucas pediu assim. Com a pessoa de mamãe ou papai, ele a chama como antes, não pede colo nem conversa sobre ela, e o comentário do nome novo fica para um filho.
 - **A Lúcia tem 1/146 por cubinho, e não os 1/224 da fazenda** (`LUCIA` em `modelo-lucia.js`). No tamanho de lá não se vê o rosto dela; aqui ela ainda é a menor de todos.
 - **A lama não passa da jardineira da Lúcia** (`sujar` em `Comandante`). No rosto dela, pequeno assim, cobriria os óculos e o sorriso.
 - **A Lúcia tira os óculos quando perde a pose** (`SEM_OCULOS` em `atores.js`): no colo, na cócega, no abraço e tonta. As falas contam com isso ("Cadê os meus óculos?", em `PEGO`).
-- **O Popo e a Popi saem juntos da fila** (`proximo` em `turnos.js`). Na sorte, com quinze na família, quase nunca se encontrariam.
+- **O Popo e a Popi saem juntos da fila** (`proximo` em `turnos.js`). Na sorte, com dezesseis na família, quase nunca se encontrariam.
 - **Um de cada vez, com uma sobra de 90 segundos** (`turnos.js`). Todos juntos foi a primeira versão, e era gente demais. Sem a sobra, as cenas de dois nunca aconteceriam.
 - **A fala fica de 4,5 a 11 segundos no balão** (`tempoDeLeitura`). Parece muito, mas quem lê está olhando para outra coisa.
 - **Só há som quando a pessoa mexe com eles.** Um porquinho que guincha sozinho no meio de uma reunião não dura um dia instalado.

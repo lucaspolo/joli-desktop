@@ -1,5 +1,5 @@
 // As cenas que só acontecem com alguém certo.
-import { VI } from '../../joli-farm/render/modelos.js';
+import { VI, vCaminhao } from '../../joli-farm/render/modelos.js';
 import * as E from '../../nucleo/entre-eles.js';
 import { ate, esperar, rnd, sorteia } from '../../nucleo/roteiro.js';
 import { vFrigideira, vViola } from '../aderecos.js';
@@ -62,6 +62,54 @@ export const duplas = (M, { cena, texto, diz, dizer, calado, andar, durante, cre
     yield* durante(0.6, k => { surpresa.objeto.position.y = 0.1 * (1 - k) + arco(k, 0.6); });
     fregues.pulo = 0.45; fregues.olharFrente();
     yield* dizer(fregues, E.PECHINCHA.leva, beto);
+  }),
+
+  // o caminhão do Joli Market não pega. Os dois empurram, e aí ele vai embora sozinho
+  caminhao: cena('caminhao', function* (p, q, posta) {
+    const [beto, jaca] = papeis('beto', p, q), [x, z] = meio(p, q, 2.6), lado = Math.sign(jaca.pos.x - beto.pos.x) || 1, LONGE = 1.15, ANDA = 0.9;
+    yield* juntos([[beto, [x - lado * (LONGE + ANDA / 2), z]], [jaca, [x + lado * (LONGE - ANDA / 2), z]]]);
+    deFrente(beto, jaca);
+    const caminhao = posta(coisa('caminhao', vCaminhao, 32, [20, 0, 8.5]), x - lado * ANDA / 2, z, 0, 0.75, 0.9), { position: o, rotation: giro } = caminhao.objeto;
+    giro.y = lado > 0 ? 0 : Math.PI;
+    const escape = (v = 0.3) => baforada(o.x - lado * 0.62, 0.14, z + 0.1, [-lado * v, 0.2, 0], 26);
+    poeira(o.x, z, 10, 0.9);
+    yield* crescer(caminhao.objeto, 0.4);
+    yield* dizer(beto, E.CAMINHAO.beto.chama, jaca);
+    yield* dizer(jaca, E.CAMINHAO.jaca.liga, beto);
+    // tosse três vezes e apaga
+    for (let i = 0; i < 3; i++) { const x1 = o.x; yield* durante(0.45, k => { o.x = x1 + Math.sin(k * 50) * 0.02 * (1 - k); }); o.x = x1; escape(); yield* esperar(0.25); }
+    beto.conversarCom(jaca); jaca.conversarCom(beto);
+    yield* dizer(beto, E.CAMINHAO.beto.chave, jaca);
+    jaca.pose = 'mostrando';
+    yield* dizer(jaca, E.CAMINHAO.jaca.chave, beto);
+    beto.pose = 'abraco'; jaca.pose = 'puxando';
+    papel.falar(beto, texto(beto, E.CAMINHAO.beto.empurra, jaca));
+    for (const a of [beto, jaca]) { a.ritmo = 0.14; a.ir([[a.pos.x + lado * ANDA, z]]); }
+    const sobra = o.x - beto.pos.x;
+    for (let t = 0; t < 8 && (beto.estado === 'andando' || jaca.estado === 'andando'); t += yield) o.x = beto.pos.x + sobra;
+    for (const a of [beto, jaca]) { a.parar(); a.pose = null; a.ritmo = RITMO.anda; }
+    // pegou: o Jaca pula para o lado, e o Beto fica sem ter em que se apoiar
+    papel.calar(beto); jaca.pulo = 0.45; papel.coracao(jaca, '!');
+    jaca.ir([palco.dentro(jaca.pos.x, z + 0.95)]); jaca.ritmo = RITMO.corre;
+    papel.falar(jaca, texto(jaca, E.CAMINHAO.jaca.pegou, beto));
+    yield* durante(0.7, k => { o.y = Math.abs(Math.sin(k * 30)) * 0.02; if (Math.random() < 0.3) escape(0.8); });
+    beto.amassar(0.5); poeira(beto.pos.x + lado * 0.3, z, 6, 0.6);
+    const [fim] = palco.fora(lado, z);
+    for (let v = 0.4, falta = 0; (fim + lado * 0.8 - o.x) * lado > 0;) {
+      const dt = yield;
+      v = Math.min(4.5, v + 2.6 * dt); o.x += lado * v * dt;
+      if ((falta -= dt) <= 0) { falta = 0.1; escape(0.5); }
+    }
+    caminhao.tirar();
+    jaca.ritmo = RITMO.anda; beto.conversarCom(jaca); jaca.conversarCom(beto);
+    yield* calado(jaca);
+    yield* dizer(beto, E.CAMINHAO.beto.quem, jaca);
+    yield* dizer(jaca, E.CAMINHAO.jaca.quem, beto);
+    papel.falar(beto, texto(beto, E.CAMINHAO.beto.corre, jaca));
+    const [beira] = palco.dentro(fim, z);
+    yield* juntos([[beto, [beira, z]], [jaca, palco.dentro(beira - lado * 1.1, z + 0.3)]], RITMO.corre);
+    deFrente(beto, jaca);
+    yield* calado(beto);
   }),
 
   duelo: cena('duelo', function* (p, q, posta) {

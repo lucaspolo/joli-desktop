@@ -58,7 +58,8 @@ export const DANCA = {
     ['Tarantella, {n}! Andiamo!', 'Balla comigo, {n}!']),
   fim: emTres(['Arrasamos!', 'Que par! Oinc!', 'De novo! De novo!'],
     ['¡Arrasamos!', '¡Qué sabor! ¡De nuevo!'],
-    ['Bravissimo!', 'Ma che par bello!']),
+    ['Bravissimo!', 'Ma che par bello!'],
+    { jaca: ['Que par! Não pisei em ninguém!', 'De novo! Agora com o rabo!'] }),
 };
 
 export const SUSTO = {

@@ -2,6 +2,9 @@
 // fundo é a janela da pessoa, quase sempre branca ou preta, e sem isto o focinho e as bochechas somem na pele.
 const CURVA = '2.0', SATURACAO = '1.05';
 
+/** o desconto da curva, para uma cor copiada da fazenda não sair mais escura que lá */
+export const clara = c => [16, 8, 0].reduce((s, b) => s + (Math.round(255 * (((c >> b) & 255) / 255) ** 0.62) << b), 0);
+
 /** aprofunda as cores do material; chame antes do primeiro desenho */
 export function realcar(material) {
   material.onBeforeCompile = shader => {

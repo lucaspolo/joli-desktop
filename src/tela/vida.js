@@ -37,8 +37,8 @@ export function criarVida({ palco, papel, folhas, lama, baixar = () => {} }) {
     todos: () => [...atores.values()].filter(q => q.raiz.visible),
     livre: q => atores.has(q.quem) && A_TOA.has(q.mente.fazendo) && !papel.falando(q) && q.alt <= 0,
     /** alguém que larga o que estiver fazendo, porque foi a pessoa que pediu */
-    qualquer(p) {
-      const q = [...atores.values()].find(q => q !== p && q !== M.naMao && !['chegar', 'partir'].includes(q.mente.fazendo) && q.raiz.visible);
+    qualquer(p, serve = () => true) {
+      const q = [...atores.values()].find(q => q !== p && serve(q) && q !== M.naMao && !['chegar', 'partir'].includes(q.mente.fazendo) && q.raiz.visible);
       if (q) papel.calar(q);
       return q ?? null;
     },
@@ -79,7 +79,7 @@ export function criarVida({ palco, papel, folhas, lama, baixar = () => {} }) {
   const faz = criarComportamentos(M);
   const pode = {
     perseguirMouse: () => M.mouse.fresco(),
-    manha: () => M.boca.pais,
+    manha: p => M.boca.pais(p.quem),
     morder: p => M.companhia(p, q => q.quem !== 'luma'),
     recado: () => folhas.quantas() < 2,
     alinhar: () => M.torta(), baguncar: () => M.folha(), roubar: () => M.folha(),
@@ -93,7 +93,7 @@ export function criarVida({ palco, papel, folhas, lama, baixar = () => {} }) {
 
   function decidir(p) {
     if (turnos.podeIr(p.quem)) { mandar(p, 'partir'); return; }
-    if (M.batizar) { M.batizar = false; mandar(p, 'batizado'); return; }
+    if (M.batizar && M.boca.comenta(p.quem)) { M.batizar = false; mandar(p, 'batizado'); return; }
     if (M.novidade) { const versao = M.novidade; M.novidade = null; mandar(p, 'novidade', versao); return; }
     const q = M.companhia(p), cenas = q && cenasDe(p.quem, q.quem, M.livres(p).length + 1);
     if (cenas && !M.temFotografo(p, q)) delete cenas.foto;

@@ -1,5 +1,5 @@
-// Quem anda pela tela: os porquinhos (o Porco da Joli Farm, com as poses que a fazenda não tem), a Luma, o Kevin, a
-// Picoça, a Picolla e a Lúcia.
+// Quem anda pela tela: os porquinhos (o Porco da Joli Farm, com as poses que a fazenda não tem), o Jaca, a Luma, o Kevin,
+// a Picoça, a Picolla e a Lúcia.
 // Todos têm o mesmo jeito de usar: `pos`, `ir`, `olhar`, `pulo`, `pose`, `naMao`, `caixa`.
 import * as THREE from 'three';
 import { MAT, geo, malha, AO_SUAVE } from '../joli-farm/render/voxels.js';
@@ -7,6 +7,7 @@ import { COR } from '../joli-farm/render/modelos.js';
 import { LUMA, vLumaTronco, vLumaPerna, vLumaCabeca, vLumaRabo } from '../joli-farm/render/bonecos.js';
 import { Porco, MODELOS, modeloDeMacacao } from '../joli-farm/jogo/personagens.js';
 import { materialDeLama } from './lama.js';
+import { JACA, RABO, vRaboJaca } from './modelo-jaca.js';
 import { KEVIN, POSES_KEVIN, vKevin, vLencolFantasma } from './modelo-kevin.js';
 import { PICOCA, pecasDaAlpaca } from './modelo-picoca.js';
 import { LUCIA, vLuciaCabeca, vLuciaCorpo, vLuciaPerna, vLuciaSono, vMegafone } from './modelo-lucia.js';
@@ -29,12 +30,14 @@ const DISCO = new THREE.CircleGeometry(1, 28).rotateX(-Math.PI / 2);
 const MAT_PE = new THREE.MeshBasicMaterial({ color: 0x5a3a22, transparent: true, opacity: 0.65, depthWrite: false });
 export const PEGADA = { geometria: new THREE.CircleGeometry(0.045, 10).rotateX(-Math.PI / 2), material: MAT_PE };
 
-/** o corpo do porquinho de olhos fechados: cada olho vira um risquinho */
-function corpoDormindo(M) {
-  const v = M.corpo();
+// onde ficam os olhos do porquinho, em cubinhos: de que altura a que altura, a que distância do meio e de que z para a frente
+const OLHOS = { alto: [44, 52], lado: [5, 11], frente: 10, risco: 47, palpebra: COR.pele };
+/** o corpo de olhos fechados: cada olho vira um risquinho */
+function corpoDormindo({ corpo, olhos: { alto, lado, frente, risco, palpebra } = OLHOS }) {
+  const v = corpo();
   for (const e of [...v.m.values()]) {
-    if (e.y < 44 || e.y > 52 || Math.abs(e.x) < 5 || Math.abs(e.x) > 11 || e.z < 10) continue;
-    if (e.c === COR.olho || e.c === 0xffffff) e.c = e.y === 47 ? COR.olho : COR.pele;
+    if (e.y < alto[0] || e.y > alto[1] || Math.abs(e.x) < lado[0] || Math.abs(e.x) > lado[1] || e.z < frente) continue;
+    if (e.c === COR.olho || e.c === 0xffffff) e.c = e.y === risco ? COR.olho : palpebra;
   }
   return v;
 }
@@ -161,6 +164,7 @@ const PORCOS = {
   dani: { ...modeloDeMacacao(0xc9b2ea, 0xddd0f4), altura: 1.32 / 2, escala: ESCALA_DANI },
   popo: { ...modeloDeMacacao(0x6aa2ea, 0xb4d4f8), ...DO_CASAL },
   popi: { ...modeloDeMacacao(0xfab4d4, 0xfde6f0), ...DO_CASAL },
+  jaca: JACA,
 };
 
 export class Porquinho extends Ator(Porco) {
@@ -168,7 +172,7 @@ export class Porquinho extends Ator(Porco) {
     super(quem, PORCOS[quem]);
     // perna curta, passo curto
     this.vel = 2.4 * Math.sqrt(this.g.scale.x / 0.75);
-    this.preparar(palco, quem, 0.42 * this.g.scale.x / 0.75);
+    this.preparar(palco, quem, this.modelo.raio ?? 0.42 * this.g.scale.x / 0.75);
     this.acordado = this.corpo.children[0];
     this.dormindo = malha(geo('dorme' + quem, () => corpoDormindo(this.modelo).build(S, OP)));
     this.dormindo.visible = false; this.corpo.add(this.dormindo);
@@ -273,6 +277,25 @@ export class Porquinho extends Ator(Porco) {
       this.pE.rotation.x = -0.5 * k + encolhe; this.pD.rotation.x = -0.35 * k - encolhe;
       if (naLama) { this.bE.rotation.set(-1, 0, -0.35); this.bD.rotation.set(-1, 0, 0.35); }
     }
+  }
+}
+
+/** o Jaca: um Porquinho no jeito de andar e nas poses, com rabo */
+export class Jacare extends Porquinho {
+  constructor(palco) {
+    super(palco, 'jaca');
+    const [x, y, z] = RABO;
+    this.rabo = new THREE.Group(); this.rabo.position.set(x * S, y * S, z * S);
+    this.rabo.add(malha(geo('jacaRabo', () => vRaboJaca().build(S, { ...OP, origin: [x + 0.5, y, z + 0.5] }))));
+    this.corpo.add(this.rabo);
+  }
+  atualizar(dt) {
+    super.atualizar(dt);
+    const { pose, relogio: t } = this, anda = this.estado === 'andando', contente = pose === 'cocegas' || pose === 'dancando' || pose === 'mostrando' || pose === 'abraco';
+    // de barriga para cima, o rabo fica entre as pernas; sentado, deitado no chão atrás dele
+    const sobe = this.deita > 0 && pose !== 'dormindo' ? -1.45 * this.deita : pose === 'sentado' ? 0.28 : anda ? 0.08 : 0;
+    this.rabo.rotation.x += (sobe - this.rabo.rotation.x) * Math.min(1, dt * 12);
+    this.rabo.rotation.y = Math.sin(anda ? this.fase : t * (contente ? 9 : 2.2)) * (anda ? 0.3 : contente ? 0.35 : pose === 'dormindo' ? 0.04 : 0.14);
   }
 }
 
@@ -527,5 +550,5 @@ export class Comandante extends Ator(Nano) {
   }
 }
 
-const OUTROS = { picoca: Mana, picolla: Mana, luma: Cachorrinha, kevin: Arteiro, lucia: Comandante };
-export const criarAtor = (palco, quem) => (quem in PORCOS ? new Porquinho(palco, quem) : new OUTROS[quem](palco, quem));
+const OUTROS = { jaca: Jacare, picoca: Mana, picolla: Mana, luma: Cachorrinha, kevin: Arteiro, lucia: Comandante };
+export const criarAtor = (palco, quem) => (quem in OUTROS ? new OUTROS[quem](palco, quem) : new Porquinho(palco, quem));
