@@ -8,7 +8,7 @@ export const linguaDe = quem => DE[quem] ?? 'portugues';
 
 const VERSOES = new Map();
 /** Uma lista que qualquer um usa: a em português, a da Luma e da Picoça (ou { luma, picoca }, quando cada uma diria de um
- *  jeito) e a da Picolla. `so` é de quem fala português mas diria outra coisa: { jaca: [...] }, que não tem rabicó.
+ *  jeito) e a da Picolla. `so` é de quem fala português mas diria outra coisa: { jaca: [...], lucia: [...] }, que não são porquinhos.
  *  Devolve a primeira, que é a chave das outras: `diz` e `dizer` trocam sozinhos. */
 export function emTres(portugues, portunhol, italiano, so) { VERSOES.set(portugues, { portunhol, italiano, so }); return portugues; }
 

@@ -59,7 +59,7 @@ export const DANCA = {
   fim: emTres(['Arrasamos!', 'Que par! Oinc!', 'De novo! De novo!'],
     ['¡Arrasamos!', '¡Qué sabor! ¡De nuevo!'],
     ['Bravissimo!', 'Ma che par bello!'],
-    { jaca: ['Que par! Não pisei em ninguém!', 'De novo! Agora com o rabo!'] }),
+    { jaca: ['Que par! Não pisei em ninguém!', 'De novo! Agora com o rabo!'], lucia: ['Que par! Ninguém me pisou!', 'De novo! Agora eu conduzo!'] }),
 };
 
 export const SUSTO = {

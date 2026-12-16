@@ -5,7 +5,7 @@ import { emTres } from '../linguas.js';
 export const RODA = emTres(['Gente! Chega mais!', 'Reunião da família! Todo mundo aqui!'],
   ['¡Gente! ¡Vengan todos!', '¡Reunión de familia!'],
   ['Famiglia! Tutti aqui!', 'Vieni qua, todo mundo! Já lavaram a mão?'],
-  { jaca: ['Gente! Chega mais! Eu tô aqui!', 'Todo mundo aqui! Assim ninguém se perde.'] });
+  { jaca: ['Gente! Chega mais! Eu tô aqui!', 'Todo mundo aqui! Assim ninguém se perde.'], lucia: ['Assembleia do Nano Hostel! Todo mundo aqui!', 'Gigantes! Reunião! Cuidado onde pisam!'] });
 /** o recado vai de um para o outro, e chega torto */
 export const TELEFONE = {
   chama: emTres(['Telefone sem fio! Passa adiante!'], ['¡Teléfono descompuesto! ¡Pásela!'], ['Telefone sem fio! Ma fala baixinho!']),

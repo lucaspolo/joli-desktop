@@ -11,7 +11,7 @@ export const FAMILIA = {
   hud: { nome: 'Hud', mania: ['Tirar uma foto', 'fotografar'], gosta: { ...DE_TODOS, fotografar: 4, correria: 4, perseguirMouse: 4, pular: 2, baguncar: 5 } },
   milton: { nome: 'Milton', mania: ['Decolar', 'aviao'], gosta: { ...DE_TODOS, aviao: 3 } },
   beto: { nome: 'Beto', mania: ['Pedir uma entrega', 'entrega'], gosta: { ...DE_TODOS, entrega: 4 } },
-  jaca: { nome: 'Jaca', mania: ['Pedir um presente', 'presente'], outra: ['Ensinar o caminho', 'perdido'], gosta: { ...DE_TODOS, manha: 0, lama: 2, presente: 4, perdido: 3 } },
+  jaca: { nome: 'Jaca', mania: ['Pedir um presente', 'presente'], outra: ['Ensinar o caminho', 'perdido'], gosta: { ...DE_TODOS, manha: 0, recado: 7, lama: 2, presente: 4, perdido: 3 } },
   pelucio: { nome: 'Pelúcio', mania: ['Pedir um café', 'cafe'], gosta: { ...DE_TODOS, cafe: 4 } },
   patrinho: { nome: 'Patrinho', mania: ['Procurar uma trufa', 'trufa'], gosta: { ...DE_TODOS, trufa: 4 } },
   maurinho: { nome: 'Maurinho', mania: ['Medir a tela', 'medir'], gosta: { ...DE_TODOS, medir: 4, lama: 0, alinhar: 8 } },
@@ -21,7 +21,7 @@ export const FAMILIA = {
   kevin: { nome: 'Kevin', mania: ['Dar um susto', 'assustar'], gosta: { ...DE_TODOS, cumprimentar: 0.5, assustar: 6, assombrar: 1.5, lama: 2, baguncar: 4, perseguirMouse: 3 } },
   popo: { nome: 'Popo', mania: ['Passear de motinha', 'moto'], outra: ['Pedir um bombom', 'bombom'], gosta: { ...DE_TODOS, moto: 4, bombom: 3 } },
   popi: { nome: 'Popi', mania: ['Pedir um bolo', 'assar'], gosta: { ...DE_TODOS, assar: 5 } },
-  lucia: { nome: 'Lúcia', mania: ['Cobrar o aluguel', 'aluguel'], outra: ['Lançar o foguete', 'foguete'], gosta: { ...DE_TODOS, lama: 0, aluguel: 4, anunciar: 4, foguete: 2 } },
+  lucia: { nome: 'Lúcia', mania: ['Cobrar o aluguel', 'aluguel'], outra: ['Lançar o foguete', 'foguete'], gosta: { ...DE_TODOS, manha: 0, lama: 0, aluguel: 4, anunciar: 4, foguete: 2 } },
   luma: { nome: 'Luma', mania: ['Jogar a bolinha', 'bolinha'], gosta: { passear: 5, reparar: 3, bolinha: 4, morder: 3, cavar: 2, latir: 2, perseguirMouse: 4, nanar: 2, recado: 2, manha: 3, roubar: 5 } },
 };
 
@@ -29,8 +29,8 @@ export const FAMILIA = {
 export const CASAL = ['popo', 'popi'];
 /** não são irmãos de ninguém: a Lúcia é a nano que aluga um terreno do Ed, e o Jaca, o melhor amigo e sócio do Beto */
 export const DE_FORA = ['lucia', 'jaca'];
-/** quem chama a pessoa de mamãe ou papai, se ela escolher assim. O Jaca não: ele é da casa, mas não é filho dela. */
-export const eFilho = quem => quem !== 'jaca';
+/** quem chama a pessoa de mamãe ou papai, se ela escolher assim: quem não é irmão também não é filho dela */
+export const eFilho = quem => !DE_FORA.includes(quem);
 
 // do mais velho ao mais novo; quem está junto tem a mesma idade. A Luma pode até ter mais anos que isso, mas é a
 // cachorrinha, e todos a tratam como a neném da casa. A Lúcia está no fim por ser tão pequena, que é o que faz a Picolla

@@ -26,6 +26,11 @@ beto: É do nosso estoque, Jaca.
 jaca: Mas o laço fui eu que fiz!
 beto [pulo ♥]: Então vale o dobro.
 
+jaca [mostrando]: Sócio, fiz um dashboard das vendas!
+beto [♥]: Que barrona! É a melancia?
+jaca: É o que você deu de desconto.
+beto: ...Muda a cor, pelo menos.
+
 # Ed e Jaca
 jaca: Ed! Passei só pra te dar um abraço!
 ed [♥]: Aoooa! E a carga?
@@ -62,6 +67,11 @@ hud [mostrando]: Mostro! Custa uma bala.
 jaca: E pra voltar?
 hud: Duas balas.
 
+hud: Jaca, faz uma planilha da minha mesada?
+jaca [♥]: Faço! Com gráfico e tudo!
+hud: E por que a linha só desce?
+jaca: É a coluna das balas.
+
 # Milton e Jaca
 milton: Lá de cima eu vi o seu caminhão.
 jaca [♥]: Ele tava bonito?
@@ -92,6 +102,11 @@ jaca: Pelúcio, esse bolo é pra vender?
 pelucio: É sim.
 jaca: Eu provo tudo, prometo!
 pelucio: Provar é um pedaço, Jaca. Não a vitrine.
+
+pelucio: Outra noite acordado, Jaca?
+jaca: Meu programa em Python não rodava.
+pelucio: E o que era?
+jaca: Um espaço. Um só. Às quatro da manhã.
 
 # Patrinho e Jaca
 patrinho: Jaca, as trufas chegaram amassadas?
@@ -124,6 +139,11 @@ maurinho: Que laço bem centralizado!
 jaca [♥]: Medi com a régua!
 maurinho [pulo ♥]: Jaca, você é meu amigo.
 
+jaca [mostrando]: Maurinho, olha a minha planilha!
+maurinho [!]: As colunas têm todas a mesma largura!
+jaca: E a primeira linha tá congelada.
+maurinho [♥]: Que obra de arte.
+
 # Picoça e Jaca
 picoca: Jaca, ¿trajo mi collar nuevo?
 jaca: Trouxe! Embrulhei com cuidadinho.
@@ -154,6 +174,11 @@ picolla: Leva o casaco, Jaca! Na estrada faz frio.
 jaca: Mas eu sou jacaré, Picolla.
 picolla: Jacaré con casaco, então. Capisce?
 
+jaca: Picolla, botei a sua receita numa planilha!
+picolla: E o que é esse #VALOR! aqui?
+jaca: É onde tava escrito "un pouquinho".
+picolla: Ma un pouquinho é un pouquinho!
+
 # Dani e Jaca
 dani: Jaca, cabe eu no caminhão?
 jaca: Cabe! Ou você, ou a melancia.
@@ -183,6 +208,11 @@ jaca: Kevin, por que a minha carga tá rindo?
 kevin: Não tem ninguém nessa caixa!
 jaca: Ah, bom.
 kevin [rindo]: Hihihi!
+
+jaca: Kevin, eu tô programando em Python.
+kevin [!]: Python?! Tem uma cobra aí?!
+jaca: É só o nome. Buu?
+kevin: Essa foi boa. Anotei.
 
 # Popo e Jaca
 jaca: Popo, o caminhão tá fazendo um barulhinho.
@@ -244,6 +274,11 @@ luma: ¿Por qué usted es verde?
 jaca: Porque jacaré é assim, parceira.
 luma: ¿Ya maduró?
 jaca: Acho que ainda não.
+
+luma: ¿Qué es esa cosa de colores?
+jaca [mostrando]: Um gráfico de pizza, parceira!
+luma [latindo]: ¡¿Pizza?! ¡¿Dónde?!
+jaca: Não! Não lambe o dashboard!
 `;
 export const JACA_EM_TRIO = `
 # Ed, Beto e Jaca

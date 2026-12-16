@@ -48,9 +48,17 @@ const TIPOS = {
     });
     return passos;
   },
-  desenho(corpo, { tracos, legenda }) {
+  painel(corpo, { numeros, barras, legenda }) {
+    const linha = no(corpo, 'numeros'), passos = [];
+    for (const [rotulo, valor] of numeros) { const n = no(linha, 'numero'); no(n, '', valor, 'b'); no(n, '', rotulo, 'span'); passos.push({ mostra: n, antes: 0.35 }); }
+    // as barras são traços grossos, riscados de baixo para cima
+    const vao = 282 / barras.length;
+    const tracos = barras.flatMap(([rotulo, v], i) => { const x = vao * (i + 0.5); return [{ d: `M${x} 92 V${92 - v * 0.82}`, cor: ['#4a9a4e', '#4a7fb5', '#e08a2a', '#b5483a', '#7a4fb0'][i % 5], grosso: vao * 0.55 }, { texto: rotulo, x, y: 106 }]; });
+    return [...passos, ...TIPOS.desenho(corpo, { tracos, legenda, alto: 112 })];
+  },
+  desenho(corpo, { tracos, legenda, alto = 170 }) {
     const svg = document.createElementNS(SVG, 'svg'), passos = [];
-    svg.setAttribute('viewBox', '0 0 282 170');
+    svg.setAttribute('viewBox', `0 0 282 ${alto}`);
     corpo.append(svg);
     for (const { d, texto, x, y, cor, grosso } of tracos) {
       const t = document.createElementNS(SVG, texto ? 'text' : 'path');

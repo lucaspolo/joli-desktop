@@ -284,27 +284,30 @@ test('todo filho tem o que dizer só para a mamãe e só para o papai', () => {
   }
 });
 
-test('o Jaca é da casa, mas não é filho: com ele a pessoa nunca é mamãe nem papai', () => {
+test('o Jaca e a Lúcia são da casa, mas não são filhos: com eles a pessoa nunca é mamãe nem papai', () => {
   const DE_FILHO = /(?<!\p{L})(mamãe|mãe|manhê+|mami|mamma(?! mia)|papai|pai|papi|pap[áà])(?!\p{L})/iu;
-  assert.deepEqual(TODOS.filter(q => !eFilho(q)), ['jaca']);
-  for (const tipo of ['mamae', 'papai']) {
-    const b = bocaDe({ tipo });
-    assert.equal(b.chama('jaca'), bocaDe().chama('jaca'));
-    assert.equal(b.aMais('jaca').size, 0);
-    assert.ok(!b.pais('jaca') && !b.pais('beto', 'jaca') && b.pais('beto', 'ed'));
-    assert.ok(!b.comenta('jaca') && b.comenta('beto'));
-    for (const modulo of [FALAS, { RECADOS }]) for (const v of Object.values(modulo)) textos(b.tratar('jaca', v?.jaca)).forEach(f => assert.doesNotMatch(f, DE_FILHO));
-    for (const [k, lista] of [...DE_TODOS(FALAS), ...DE_TODOS(ENTRE)]) textos(naLingua('jaca', lista)).forEach(f => assert.doesNotMatch(f, DE_FILHO, k));
-    // nem ele conversa sobre a mamãe ou o papai, nem um filho com ele
-    for (const dupla of [['jaca', 'beto'], ['ed', 'jaca']]) for (let i = 0; i < 60; i++) {
-      const falas = b.conversa(...dupla, true);
-      assert.ok(QUALQUER_DUPLA.some(c => c.every((par, j) => par[0] === falas[j]?.[1])), falas.join());
+  assert.deepEqual(TODOS.filter(q => !eFilho(q)).sort(), ['jaca', 'lucia']);
+  for (const quem of DE_FORA) {
+    assert.ok(!FAMILIA[quem].gosta.manha && !MAMAE[quem] && !PAPAI[quem]);
+    for (const tipo of ['mamae', 'papai']) {
+      const b = bocaDe({ tipo });
+      assert.equal(b.chama(quem), bocaDe().chama(quem));
+      assert.equal(b.aMais(quem).size, 0);
+      assert.ok(!b.pais(quem) && !b.pais('beto', quem) && b.pais('beto', 'ed'));
+      assert.ok(!b.comenta(quem) && b.comenta('beto'));
+      for (const modulo of [FALAS, { RECADOS }]) for (const v of Object.values(modulo)) textos(b.tratar(quem, v?.[quem])).forEach(f => assert.doesNotMatch(f, DE_FILHO));
+      for (const [k, lista] of [...DE_TODOS(FALAS), ...DE_TODOS(ENTRE)]) textos(naLingua(quem, lista)).forEach(f => assert.doesNotMatch(f, DE_FILHO, k));
+      // nem eles conversam sobre a mamãe ou o papai, nem um filho com eles
+      for (const dupla of [[quem, 'beto'], ['ed', quem]]) for (let i = 0; i < 60; i++) {
+        const falas = b.conversa(...dupla, true);
+        assert.ok(QUALQUER_DUPLA.some(c => c.every((par, j) => par[0] === falas[j]?.[1])), falas.join());
+      }
     }
+    // pelo nome, eles chamam como todo mundo
+    const ana = bocaDe({ tipo: 'nome', nome: 'Ana' });
+    assert.equal(ana.chama(quem), 'Ana');
+    assert.match(ana.escolher(quem, BATISMO), /Ana/);
   }
-  // pelo nome, ele chama como todo mundo
-  const ana = bocaDe({ tipo: 'nome', nome: 'Ana' });
-  assert.equal(ana.chama('jaca'), 'Ana');
-  assert.match(ana.escolher('jaca', BATISMO), /Ana/);
 });
 
 test('quem não é irmão se chama pelo nome, e o Beto e o Jaca, de sócio', () => {
@@ -312,17 +315,20 @@ test('quem não é irmão se chama pelo nome, e o Beto e o Jaca, de sócio', () 
   for (const quem of DE_FORA) for (const q of TODOS) if (q !== quem) { assert.doesNotMatch(ENTRE.apelido(quem, q), PARENTE, `${quem} e ${q}`); assert.doesNotMatch(ENTRE.apelido(q, quem), PARENTE, `${q} e ${quem}`); }
   assert.equal(ENTRE.apelido('beto', 'jaca'), 'sócio');
   assert.equal(ENTRE.apelido('jaca', 'beto'), 'sócio');
-  for (const c of CONVERSAS) if (c.some(([q]) => q === 'jaca')) for (const [q, f] of c) if (q === 'jaca') assert.doesNotMatch(f, /maninh|irmã/i, f);
+  for (const [q, f] of CONVERSAS.flat()) if (DE_FORA.includes(q)) assert.doesNotMatch(f, /maninh|irmã/i, f);
 });
 
-test('o Jaca é um jacaré: não faz oinc, nem tem rabicó', () => {
-  const DE_PORCO = /oinc|rabicó|porquinh/i;
-  for (const v of [...Object.values(FALAS), RECADOS]) textos(v?.jaca).forEach(f => assert.doesNotMatch(f, DE_PORCO));
-  for (const [k, lista] of DE_TODOS(ENTRE)) textos(naLingua('jaca', lista)).forEach(f => assert.doesNotMatch(f, DE_PORCO, k));
-  for (const k of ['CHAMADO', 'LUMA.mordida', 'BILHETE.traz', 'BILHETE.entrega', 'CAFE.agradece', 'CUIDA.resposta', 'MACARRONADA.come', 'ACODE.resposta', 'MOTO.aceita', 'MOTO.agradece', 'BOMBOM.agradece', 'ASSAR.come', 'MEGAFONE.ouve', 'KEVIN.flagra', 'NOVIDADE.traz', 'NOVIDADE.baixa', 'TRUQUE.erguido']) naLingua('jaca', listaEm(k, 'ninguém')).forEach(f => assert.doesNotMatch(f, DE_PORCO, k));
-  // as de `todos` são de porquinho: onde elas existem, ele precisa da dele
-  for (const [k, v] of Object.entries(FALAS)) if (v?.todos) assert.ok(v.jaca, k);
-  for (const [a, b] of QUALQUER_DUPLA) for (const fala of [a, b]) assert.doesNotMatch(fala[0], DE_PORCO);
+test('o Jaca e a Lúcia não são porquinhos: não fazem oinc, nem têm rabicó', () => {
+  const DE_PORCO = /oinc|rabicó|porquinh|(reunião|fam[ií]lia) d[ea] família/i;
+  for (const quem of DE_FORA) {
+    for (const v of [...Object.values(FALAS), RECADOS]) textos(v?.[quem]).forEach(f => assert.doesNotMatch(f, DE_PORCO));
+    for (const [k, lista] of DE_TODOS(ENTRE)) textos(naLingua(quem, lista)).forEach(f => assert.doesNotMatch(f, DE_PORCO, k));
+    for (const k of ['CHAMADO', 'LUMA.mordida', 'BILHETE.traz', 'BILHETE.entrega', 'CAFE.agradece', 'CUIDA.resposta', 'MACARRONADA.come', 'ACODE.resposta', 'MOTO.aceita', 'MOTO.agradece', 'BOMBOM.agradece', 'ASSAR.come', 'MEGAFONE.ouve', 'KEVIN.flagra', 'NOVIDADE.traz', 'NOVIDADE.baixa', 'TRUQUE.erguido']) naLingua(quem, listaEm(k, 'ninguém')).forEach(f => assert.doesNotMatch(f, DE_PORCO, k));
+    // as de `todos`, e as de quem não tem as suas, são de porquinho: onde elas existem, eles precisam das deles
+    for (const [k, v] of Object.entries(FALAS)) if (v?.todos) assert.ok(v[quem], k);
+    for (const k of ['MOUSE', 'LANCHE', 'RECADO']) assert.ok(FALAS[k][quem], k);
+  }
+  for (const par of QUALQUER_DUPLA.flat()) assert.doesNotMatch(par[0], DE_PORCO);
 });
 
 test('o gesto de cada fala é uma pose que existe', () => {

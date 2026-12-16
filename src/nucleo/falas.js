@@ -12,7 +12,7 @@ export const OI = {
   hud: ['Hud na área!', 'Hud fotógrafo na área!', 'Cheguei! Por onde eu começo?', 'Eu sou pequeno mas sou rápido!', 'Ajudante a postos!'],
   milton: ['Milton na área!', 'Milton na área! Sentiu a minha falta?', 'Torre, aqui é o Milton. Câmbio!'],
   beto: ['Oi, {v}! Bora fazer negócio?', 'Oinc! O Joli Market tá cheio de cliente.', 'Cheguei! O que tem pra hoje?'],
-  jaca: ['Oi, {v}! Eu sou o Jaca, o melhor amigo e sócio do Beto!', 'Cheguei! Dirigi com cuidadinho, viu?', 'Oi oi! Estacionei direitinho. Eu acho.', 'O Beto ficou no caixa, então vim eu!'],
+  jaca: ['Oi, {v}! Eu sou o Jaca, o melhor amigo e sócio do Beto!', 'Cheguei! Dirigi com cuidadinho, viu?', 'Oi oi! Estacionei direitinho. Eu acho.', 'O Beto ficou no caixa, então vim eu!', 'Oi, {v}! Fiz um dashboard da nossa amizade. Só sobe!'],
   pelucio: ['Oi, {v}! Aceita um café?', 'A Joli Coffee mandou um abraço!', 'Esse café aí do lado é meu?'],
   patrinho: ['Olá, {v}! Já almoçou?', 'Que cheirinho bom tem por aqui!', 'O chef do Joli Bistrô chegou!'],
   maurinho: ['Primeiro a gente mede, depois a gente elogia!', 'Passei para dar uma olhadinha na obra!', 'Óculos no rosto, prancheta na mão!'],
@@ -48,7 +48,7 @@ export const TELA = {
   hud: ['Esse papel de parede tem um bom enquadramento!', 'O que é isso? Posso mexer?', 'Deixa que eu faço!', 'Posso apertar esse botão?', 'Tô ajudando! Tô ajudando!'],
   milton: ['Vista boa daqui de cima!', 'Essa barra aí dá uma bela pista de pouso.', 'Nuvem? Eu voo em cima dela!'],
   beto: ['Isso aí tá à venda?', 'Se sobrar janela, eu levo pro mercado.', '{V}, quanto custa esse ícone?'],
-  jaca: ['Eu já passei por essa janela umas três vezes hoje.', 'Essa tela tinha que ter placa.', 'Dá pra estacionar um caminhão nessa barra?', 'Que tela caprichada! Nem um ícone amassado.', 'A lixeira é pra que lado?'],
+  jaca: ['Eu já passei por essa janela umas três vezes hoje.', 'Essa tela tinha que ter placa.', 'Dá pra estacionar um caminhão nessa barra?', 'Que tela caprichada! Nem um ícone amassado.', 'A lixeira é pra que lado?', 'Isso aí é uma planilha? Posso congelar a primeira linha?', 'Essa tela pedia um gráfico de pizza.', 'Isso dá pra fazer em Python, sabia?'],
   pelucio: ['Isso pede uma pausa pro café.', 'Reunião? Vai precisar de um coado.', 'Trabalhando até essa hora? Vou passar um café.'],
   patrinho: ['Tem cookie nesse navegador?', 'Faltou sal nesse código.', 'Deixa cozinhar mais um pouquinho.'],
   maurinho: ['Essa janela tá torta.', 'Quem alinhou esses ícones?', 'Aqui cabia uma varanda.'],
@@ -104,7 +104,7 @@ export const SOLTO = {
 };
 export const ACORDA = {
   dani: ['Uaaah! Bati a mão no teto!', 'Acordei com fome de melancia!', 'Dormi que nem um tronco!'],
-  jaca: ['Uaaah! Sonhei com um trem!', 'Acordei! Já passou a minha parada?', 'Dormi contando dormente. Dormi no duzentos.'],
+  jaca: ['Uaaah! Sonhei com um trem!', 'Acordei! Já passou a minha parada?', 'Dormi contando dormente. Dormi no duzentos.', 'Sonhei com uma tabela dinâmica!'],
   picoca: ['Ahh... dormí temprano, acordé nuevita.', '¡Buen día! ¿Ya tomó café, {v}?'],
   picolla: ['Ahh, che soninho bom. Os bambini já comeram?', 'Buongiorno! Vou botar a água do macarrão.'],
   todos: ['Uaaah! Que soninho bom!', 'Acordei novinho em folha!', 'Oinc! Dormi feito um porquinho!', 'Já é amanhã?'],
@@ -141,6 +141,7 @@ export const RESPINGO = {
 export const MOUSE = {
   corre: ['Volta aqui, setinha!', 'Pega! Pega!', 'Ei, setinha, me espera!'], pegou: ['Peguei! Oinc!', 'É minha agora!', 'Rá! Te peguei!'], fugiu: ['Ufa... ela é rápida.', 'Deixa, eu nem queria.', 'Cansei da setinha.'],
   jaca: { corre: ['Espera, setinha! Você sabe o caminho?', 'Siga aquela setinha!'], pegou: ['Cheguei! Era aqui?', 'Peguei! Com todo cuidado.'], fugiu: ['Perdi ela na curva.', 'Ela não deu seta. Que feio, setinha.'] },
+  lucia: { corre: ['Para essa seta, em nome do hostel!', 'Setinha! Me dá uma carona!'], pegou: ['Capturada! Tá hospedada.', 'Peguei! Ela é maior que eu!'], fugiu: ['Fugiu sem pagar a diária!', 'Perna curta, seta comprida.'] },
   luma: { corre: ['¡Ven acá, setinha! ¡Guau guau!'], pegou: ['¡Ñac! ¡Te agarré!'], fugiu: ['Ufa... esa setinha corre mucho.'] },
 };
 export const HORTA = { cava: ['Aqui a terra é boa!', 'Vou plantar só uma aboborinha...'], rega: ['Mais um pouquinho de água, abóbora!', 'Cresce, abóbora!'], colhe: ['Aoooa! Que abóbora pesada!', 'Colhida! Essa foi feita com carinho.', 'Mais uma da horta do Ed!'] };
@@ -274,12 +275,12 @@ export const LUMA = {
   mordida: emTres(['Ai! Luma!', 'Ui, meu rabicó!', 'Luma, sua sapeca!', 'Oinc! Meu rabicó não é petisco!'],
     ['¡Ay! ¡Luma!', '¡Mi rabito no es petisco, Luma!'],
     ['Ai! Bambina! Isso non se come!', 'Ma Luma! Io te dou biscoito!'],
-    { jaca: ['Ai! O meu rabo, Luma!', 'Luma! Isso não é bolinha, é o meu rabo!'] }),
+    { jaca: ['Ai! O meu rabo, Luma!', 'Luma! Isso não é bolinha, é o meu rabo!'], lucia: ['Ei! Eu não sou petisco, Luma!', 'Luma! Solta a comandante!'] }),
 };
 export const CHAMADO = emTres(['Oba! Reunião de família!', 'Cheguei!', 'Todo mundo aqui? Oinc!', 'Quem chamou?'],
   ['¡Reunión de familia!', '¡Llegué! ¿Qué pasó?', '¿Quién llamó?'],
   ['Todos na mesa!', 'Cheguei! Quem falta? Un, due, tre...'],
-  { jaca: ['Cheguei! É aqui, né?', 'Oba! Tá todo mundo aqui?', 'Quem chamou? Vim pelo caminho mais longo.'] });
+  { jaca: ['Cheguei! É aqui, né?', 'Oba! Tá todo mundo aqui?', 'Quem chamou? Vim pelo caminho mais longo.'], lucia: ['Comandante na área!', 'Quem chamou? Tô aqui embaixo!', 'Cheguei! Vim pulando de ícone em ícone.'] });
 export const BILHETE = {
   traz: emTres(['Chegou carta!', 'Uff... que papel pesado!', 'Olha o que eu achei lá fora!'],
     ['¡Llegó carta!', 'Uf... ¡qué papel pesado!'],
@@ -300,7 +301,7 @@ export const BILHETES = {
   hud: ['EU QUE ESCREVI SOZINHO\nass: Hud', 'O Ed ronca.\nass: ninguém', 'Vale 1 ajuda\n(validade: até a soneca)'],
   milton: ['PLANO DE VOO\nDaqui até ali.\nDepois a gente vê.', 'Aviso aos passageiros: o lanche de bordo acabou.\nFui eu.'],
   beto: ['JOLI MARKET\nLeve 3, pague 3!', 'Fiado só amanhã, {v}.'],
-  jaca: ['COMO CHEGAR:\n1. Siga reto\n2. Vire\n3. Pergunte\n\nJaca', 'Deixei um presentinho\nem algum lugar daqui.\nQuem achar me fala onde é.\n\nJaca', 'JOLI MARKET\nEntregas com carinho.\n(com calma também)'],
+  jaca: ['COMO CHEGAR:\n1. Siga reto\n2. Vire\n3. Pergunte\n\nJaca', 'Deixei um presentinho\nem algum lugar daqui.\nQuem achar me fala onde é.\n\nJaca', 'JOLI MARKET\nEntregas com carinho.\n(com calma também)', 'Fiz uma planilha\ncom as minhas planilhas.\nSão catorze.\n\nJaca', 'amigo = "você"\nwhile True:\n    abraçar(amigo)\n\nJaca'],
   pelucio: ['JOLI COFFEE\nCafé: 1 carinho\nCafé com bolo: 2 carinhos', 'Volto já.\nFui moer uns grãos.'],
   patrinho: ['Receita do dia:\n1 pausa\n1 copo d\'água\n1 alongada\nMisture bem.', 'JOLI BISTRÔ\nPrato do dia: o de ontem.'],
   maurinho: ['Laudo técnico:\na sua área de trabalho precisa de uma arrumação.', 'Projeto: ponte entre a lixeira e o navegador.\nSituação: aprovado por mim.'],
@@ -312,7 +313,7 @@ export const RECADO = {
   traz: ['Abri um programa aqui, tá?', 'Deixa eu escrever um negócio.', 'Licença... vou usar um cantinho.'],
   pronto: ['Pronto! Pode ler com calma.', 'Salvei! Eu acho.', 'Escrevi tudo com o focinho.', 'Ficou bonito, né?'],
   fechou: ['Ei! Eu não tinha salvado!', 'Nossa, nem leu!', 'Tá bom... depois eu escrevo outro.'],
-  jaca: { traz: ['Trouxe uma coisinha pra você ler!', 'Anotei tudo direitinho. Olha só.'], pronto: ['Pronto! Confere pra mim?', 'Escrevi devagarinho, pra não amassar.'], fechou: ['Ei! Essa entrega era pra você!', 'Tudo bem. Eu trago outro, com mais cuidado.'] },
+  jaca: { traz: ['Trouxe uma coisinha pra você ler!', 'Só uma planilha. Rapidinho!', 'Espera, que isso merece um dashboard!', 'Vou fazer um programinha em Python. Dois minutos!'], pronto: ['Pronto! Confere pra mim?', 'Escrevi devagarinho, pra não amassar.', 'Olha que gráfico bonito!', 'Rodou de primeira! Na décima vez.'], fechou: ['Ei! Essa entrega era pra você!', 'Tudo bem. Eu trago outro, com mais cuidado.'] },
   lucia: { traz: ['Comunicado do Nano Hostel!', 'Vou anotar isso na prancheta!'], pronto: ['Escrevi pulando nas teclas. Uma por uma.', 'Relatório pronto! Nota... oito e meio.'], fechou: ['Ei! Eu levei meia hora pulando nessas teclas!'] },
   luma: { traz: ['¡Guau! ¡Encontré el teclado!'], pronto: ['¡Listo! Soy una escritora.'], fechou: ['¿Cómo? ¡Era mi obra-prima!'] },
 };

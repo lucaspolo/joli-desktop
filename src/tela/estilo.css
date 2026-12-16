@@ -61,6 +61,13 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: transparent;
 .planilha th:nth-child(2) { width: 41%; }
 .planilha th:nth-child(3) { width: 22%; }
 .planilha .titulos td { font-weight: 700; }
+.painel { --barra: #2f7f78; }
+.numeros { display: flex; gap: 8px; padding: 10px 10px 4px; }
+.numero { flex: 1; padding: 4px 8px 5px; background: #e6f1ea; border-radius: 8px; text-align: center; }
+.numero b { display: block; font-size: 20px; line-height: 1.2; }
+.numero span { font-size: 11px; color: #5c6b62; }
+.painel svg { display: block; width: 100%; fill: none; }
+.painel text { fill: var(--letra); font: 500 11px Rubik, sans-serif; text-anchor: middle; }
 .desenho svg, .planta svg { display: block; width: 100%; fill: none; stroke: #8a5a36; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .legenda { min-height: 28px; padding: 4px 12px 7px; font-size: 12px; text-align: center; }
 .desenho { --barra: #e08a2a; }

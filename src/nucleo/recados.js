@@ -39,6 +39,11 @@ export const RECADOS = {
     { tipo: 'conversa', titulo: 'Jaca e Beto', falas: [['Jaca', 'Sócio, achei a chave!'], ['Beto', 'Boa! Onde tava?'], ['Jaca', 'No caminhão. Ligada.'], ['Beto', 'E o caminhão?'], ['Jaca', 'Já te ligo.']] },
     { tipo: 'planilha', titulo: 'entregas.jacare', linhas: [['Entrega', 'Chegou', 'Onde'], ['Ovos', 'todos', 'na galinha'], ['Café', 'quente', 'na Luma'], ['Bombons', 'alguns', 'em mim']] },
     { tipo: 'aviso', titulo: 'Recalculando a rota', texto: 'Você chegou ao seu destino.\nSe não chegou, chega já.', botoes: [['Por ali!', 'perdido'], ['Trouxe presente?', 'presente']] },
+    { tipo: 'painel', titulo: 'Painel do Joli Market', numeros: [['Entregas', '12'], ['No prazo', '3'], ['Com laço', '12']], barras: [['seg', 35], ['ter', 55], ['qua', 45], ['qui', 80], ['sex', 100]], legenda: 'Abraços por dia. Sexta tem promoção.' },
+    { tipo: 'painel', titulo: 'Onde foram os bombons?', numeros: [['Saíram', '20'], ['Chegaram', '6'], ['Suspeitos', '1']], barras: [['Jaca', 100], ['Dani', 30], ['Beto', 15], ['buraco', 5]], legenda: 'Os dados não mentem. Desculpa, sócio.' },
+    { tipo: 'planilha', titulo: 'caminhos.jacare', linhas: [['Caminho', 'Vezes', 'Cheguei?'], ['Reto', '4', 'no lago'], ['Atalho', '9', 'no lago'], ['=SOMA(B2:B3)', '13', 'molhado']] },
+    { tipo: 'terminal', titulo: 'jaca@joli', comandos: [['python caminho.py --ate casa', 'CasaNotFoundError:\na casa tava aqui ontem'], ['python caminho.py --com-calma', 'recalculando...\nrecalculando...\nchegou! (no lago)']] },
+    { tipo: 'terminal', titulo: 'jaca@joli', comandos: [['python', 'Python 3, de três vagões'], ['"piuí" * 3', "'piuípiuípiuí'"], ['import amigos', 'Beto: ok\n{v}: ok']] },
   ],
   pelucio: [
     { tipo: 'aviso', titulo: 'Nível de café baixo', texto: 'Restam 4% de café.\nConecte uma caneca.', botoes: [['Aceitar um café', 'cafe'], ['Tirar uma soneca', 'nanar']] },

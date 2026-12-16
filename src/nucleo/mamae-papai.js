@@ -110,10 +110,6 @@ export const MAMAE = {
     OI: ['Mamãe! Fiz o bolo igual ao seu. Quase igual.'], TELA: ['Mamãe, qual é o segredinho do seu bolo? Conta, vai!'], CARINHO: ['Filha mais velha também quer colo, mamãe.'],
     'ASSAR.sozinha': ['O primeiro pedaço é da mamãe!'], BILHETES: ['Mamãe,\n\nlavei a louça.\nGuardei a louça.\nAgora senta.\n\nPopi'],
   },
-  lucia: {
-    OI: ['Mamãe! As nanos votaram: você é a mamãe do hostel!'], TELA: ['Mamãe, você é a única gigante que olha onde pisa.'], CARINHO: ['Um dedinho de mamãe já me abraça inteira!'],
-    'ALUGUEL.entrega': ['Aluguel da mamãe: um beijo nano. Deu pra sentir?'], 'MEGAFONE.anuncio': ['A MAMÃE MAIS LINDA DA TELA TÁ SENTADA AÍ NA FRENTE!'], BILHETES: ['Mamãe,\n\no seu café na cama tá pronto.\nÉ uma gota.\nNão derrama.\n\nLúcia'],
-  },
   luma: {
     OI: ['¡Mami! ¡Mami! ¡Mamiii! ¡Guau!', '¡Mi mamita linda! ¿Trajo biscoito?'], TELA: ['Mami, ¿esa pantalla es más bonita que yo?'], CARINHO: ['Yo soy la hija favorita, ¿verdad, mami?'],
     'LUMA.joga': ['¡Mami, tira la pelotita! ¡Porfi, porfi!'], 'LUMA.achou': ['¡Mami, mira! ¡Un regalo para usted! Está un poco babado.'],
@@ -208,10 +204,6 @@ export const PAPAI = {
   popi: {
     OI: ['Papai! Trouxe o pedaço da beiradinha, o seu preferido.'], TELA: ['Papai, isso pode esperar. Bolo quente, não.'], CARINHO: ['Ai, papai! Agora você também tá de farinha!'],
     'ASSAR.sozinha': ['Papai, esse é o seu. Esconde do Dani!'], BILHETES: ['Papai,\n\no bolo da geladeira é da festa.\nNão adianta virar\no lado comido pra parede.\n\nPopi'],
-  },
-  lucia: {
-    OI: ['Papai! Me põe no ombro? Eu peso menos que uma pena!'], TELA: ['Papai, esse teclado dá um campo de futebol!'], CARINHO: ['Papai, esse seu dedão é do tamanho do meu sofá!'],
-    'ALUGUEL.entrega': ['Papai, tá aqui o aluguel. Dá pra descontar da mesada?'], 'MEGAFONE.anuncio': ['O PAPAI PROMETEU SORVETE! TENHO TESTEMUNHAS!'], BILHETES: ['Papai,\n\npeguei a sua tampinha de garrafa.\nAgora é a piscina do hostel.\nPode nadar. Um dedo.\n\nLúcia'],
   },
   luma: {
     OI: ['¡Papi! ¡Papi! ¡Papiii! ¡Guau!', '¡Llegó la princesa de papi!'], TELA: ['Papi, ¿cuándo vamos a pasear?'], CARINHO: ['Papi decía que no quería perrito. ¡Y mírelo ahora!'],

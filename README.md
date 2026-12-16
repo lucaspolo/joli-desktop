@@ -46,7 +46,7 @@ No ícone da bandeja, em **Como eles me chamam**:
 
 | Opção | O que muda |
 |---|---|
-| Mamãe ou Papai | Cada um tem falas, bilhetes e recados só para você. Eles também te chamam para nada, pedem colo, contam tudo um do outro e conversam sobre você. Menos o Jaca, que não é filho: ele continua chamando você de parceria |
+| Mamãe ou Papai | Cada um tem falas, bilhetes e recados só para você. Eles também te chamam para nada, pedem colo, contam tudo um do outro e conversam sobre você. Menos o Jaca e a Lúcia, que não são filhos: para eles você continua sendo parceria e gigante |
 | Pelo nome… | Abre uma janelinha para escrever um nome ou apelido, de até 24 letras |
 | Cada um do seu jeito | Como vem: o Beto chama de maninho, a Picoça de corazón, a Picolla de amore, a Lúcia de gigante, o Jaca de parceria, e alguns não chamam de nada |
 
@@ -54,7 +54,7 @@ A escolha fica guardada em `voce.json`, na pasta de dados do app (`~/.config/jol
 
 ## O que cada um faz
 
-Todos passeiam, pulam, dormem (mais de noite), rolam na lama (e respingam nos irmãos e no vidro da tela), trazem bilhetes, correm atrás do mouse e abrem aplicativos de mentira (bloco de notas, terminal, conversa, planilha, desenho, planta, radar, site e aviso) para deixar um recado. Às vezes o ETzinho passa de disco voador e leva um. Além disso:
+Todos passeiam, pulam, dormem (mais de noite), rolam na lama (e respingam nos irmãos e no vidro da tela), trazem bilhetes, correm atrás do mouse e abrem aplicativos de mentira (bloco de notas, terminal, conversa, planilha, painel, desenho, planta, radar, site e aviso) para deixar um recado. Às vezes o ETzinho passa de disco voador e leva um. Além disso:
 
 | Quem | Gosta de |
 |---|---|
@@ -62,7 +62,7 @@ Todos passeiam, pulam, dormem (mais de noite), rolam na lama (e respingam nos ir
 | Hud | Fotografar os irmãos (de colete, chapéu e câmera), correr até cansar e bagunçar as janelinhas |
 | Milton | Passar de teco-teco, com uma faixa na segunda volta |
 | Beto | Trazer um caixote do Joli Market |
-| Jaca | Trazer um presente com laço, e se perder: pergunta o caminho, vai para o outro lado e deixa uma placa |
+| Jaca | Trazer um presente com laço, e se perder: pergunta o caminho, vai para o outro lado e deixa uma placa. Também adora planilha, dashboard e programar em Python, e deixa os dele na tela |
 | Pelúcio | Servir café para um irmão |
 | Patrinho | Farejar e cavar trufas |
 | Maurinho | Medir a tela com a trena e endireitar janelinha torta |
@@ -93,7 +93,7 @@ E cada um tem o seu truque, que às vezes dá errado:
 | Kevin | Sumir debaixo do lençol |
 | Popo | Empinar |
 | Popi | Bolo de andares |
-| Lúcia | Erguer um irmão com uma mão só (ou uma abóbora, se não houver ninguém) |
+| Lúcia | Erguer alguém com uma mão só (ou uma abóbora, se não houver ninguém) |
 | Luma | Fingir de morta e salto mortal |
 
 Quando há dois na tela, eles:

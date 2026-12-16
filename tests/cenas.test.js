@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { A_DOIS, EM_GRUPO, serve } from '../src/nucleo/entre-eles.js';
-import { FAMILIA, PEDIDOS } from '../src/nucleo/familia.js';
+import { DE_FORA, FAMILIA, PEDIDOS } from '../src/nucleo/familia.js';
 import { linguaDe } from '../src/nucleo/linguas.js';
 import { MAMAE, PAPAI } from '../src/nucleo/mamae-papai.js';
 import { RECADOS } from '../src/nucleo/recados.js';
@@ -96,16 +96,16 @@ for (const mania of [FAMILIA.jaca.mania[1], FAMILIA.jaca.outra[1]]) test(`a mani
   }
 });
 
-test('a pessoa virou papai: o Jaca não comenta nem faz manha, e deixa isso para um filho', () => {
-  const casa = abrirCasa('jaca'), [jaca] = casa.gente, { M, atores, papel } = casa, fez = new Set(), mandado = M.fazer;
+for (const quem of DE_FORA) test(`a pessoa virou papai: ${quem} não comenta nem faz manha, e deixa isso para um filho`, () => {
+  const casa = abrirCasa(quem), [hospede] = casa.gente, { M, atores, papel } = casa, fez = new Set(), mandado = M.fazer;
   M.boca.definir({ tipo: 'papai' }); M.batizar = true;
-  M.fazer = (p, nome, g) => { if (p === jaca) fez.add(nome); mandado(p, nome, g); };
-  for (let i = 0; i < 400; i++) { casa.largar(jaca); papel.calar(jaca); jaca.pausa = 0; casa.andar(); }
+  M.fazer = (p, nome, g) => { if (p === hospede) fez.add(nome); mandado(p, nome, g); };
+  for (let i = 0; i < 400; i++) { casa.largar(hospede); papel.calar(hospede); hospede.pausa = 0; casa.andar(); }
   assert.ok(fez.size > 5 && !fez.has('batizado') && !fez.has('manha'), [...fez].join());
   assert.ok(M.batizar);
   casa.trazer('beto');
   const beto = atores.get('beto');
-  casa.largar(beto); papel.calar(beto); beto.pausa = 0; jaca.pausa = 99; casa.andar();
+  casa.largar(beto); papel.calar(beto); beto.pausa = 0; hospede.pausa = 99; casa.andar();
   assert.equal(beto.mente.fazendo, 'batizado');
   assert.ok(!M.batizar);
 });

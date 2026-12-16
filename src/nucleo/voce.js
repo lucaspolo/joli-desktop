@@ -40,7 +40,7 @@ export function listaEm(caminho, quem) {
 export class Boca {
   constructor() { this.definir(); }
   definir(voce) { this.voce = arrumarVoce(voce); this.dela = new Map(); }
-  /** a pessoa é a mamãe ou o papai de todos estes? Do Jaca, nunca (familia.js). */
+  /** a pessoa é a mamãe ou o papai de todos estes? Do Jaca e da Lúcia, nunca (familia.js). */
   pais(...quem) { return this.voce.tipo in CHAMA && quem.every(eFilho); }
   /** quem tem o que dizer quando a pessoa escolhe como quer ser chamada (BATISMO) */
   comenta(quem) { return this.voce.tipo === 'nome' || this.pais(quem); }

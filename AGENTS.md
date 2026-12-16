@@ -50,7 +50,7 @@ instalador/      o ícone dos instaladores; o resto da receita está em electron
 - O que se põe no chão com `posta(objeto, x, z)`, nos truques e nas cenas, já sai sozinho, acabe como acabar.
 - `tomba` inclina o ator, `suspenso` deixa a altura dele (`alt`) por conta da cena, sem gravidade nem trombada, e `teto` empurra o balão para cima do que ele segura no alto. Quem larga um ator zera os três (`endireitar`).
 - Ir montado é `pegarCarona(x)`, e `x` é um ator ou qualquer coisa com `pos`, `ang`, `alt`, `fase` e `assento` (a `Moto` tem dois: ela e o `sidecar`).
-- Quem não é irmão entra em `DE_FORA` (`familia.js`), e os outros o chamam pelo nome. Quem também não é filho da pessoa, como o Jaca, fica de fora em `eFilho`.
+- Quem não é irmão entra em `DE_FORA` (`familia.js`): os outros o chamam pelo nome, e ele nunca diz mamãe nem papai (`eFilho`).
 - Personagem novo entra em `FAMILIA` e em `IDADES` e precisa das listas de fala, dos recados e de três conversas com cada um dos outros. Os testes dizem o que falta.
 
 ## Como acrescentar
@@ -85,7 +85,7 @@ Para ver: `joli.mandar('ed', 'gangorra', 'hud')`, `joli.mandar('ed', 'ciranda', 
 - ⚠️ As trocas acham a lista pela identidade do array. Uma cópia (`[...F.OI.ed]`, `filter`) sai sempre em português puro e sem mamãe nem papai.
 - `{v}` é como ele chama a pessoa, e `{n}` é o outro com quem ele fala; em maiúscula no começo da frase. Sem nome escolhido, só os de `JEITO` têm como chamar a pessoa: `{v}` na fala de outro sairia vazio.
 - `{n}` pode ser qualquer um: nem todos são irmãos (a Lúcia não é de ninguém, e o Popo e a Popi são casados). Fala de todos não diz mana, maninho nem irmão.
-- Lista que qualquer um usa se escreve nas três línguas, com `emTres`. O quarto argumento, `{ jaca: [...] }`, é para quem fala português mas não diria aquilo: o Jaca não faz oinc nem tem rabicó. O que é só de uma delas já se escreve na língua dela, no lugar. Entre parênteses fala o narrador, em português.
+- Lista que qualquer um usa se escreve nas três línguas, com `emTres`. O quarto argumento, `{ jaca: [...], lucia: [...] }`, é para quem fala português mas não diria aquilo: os dois não fazem oinc nem têm rabicó. O que é só de uma delas já se escreve na língua dela, no lugar. Entre parênteses fala o narrador, em português.
 - A Picolla diz `non`, `un`, `una` e `con` no lugar de não, um, uma e com. É o que o teste procura para saber se a fala tem o sotaque.
 - A família da pessoa pode ter só mãe, só pai ou dois de um: fala de mamãe não cita o papai, nem o contrário.
 
@@ -140,7 +140,7 @@ O CI (`.github/workflows/ci.yml`) roda `npm run check` no Ubuntu e no Windows em
 - **A Picoça tem 1,25 vez a altura do Ed** (`ALTURA` em `modelo-picoca.js`). A da fazenda fica 69% maior, porque o Ed de lá encolheu e ela não; o Lucas pediu os 25%.
 - **Quem cuida dos pequenos é a Picolla, e não a Picoça** (`gosta` em `familia.js`). As duas são das mais velhas, mas o Lucas pediu a Picoça menos maternal: ela é a vaidosa, do cappuccino e dos pulinhos.
 - **A Luma é a última em `IDADES`**, abaixo do Dani, mesmo que tenha mais anos: é a cachorrinha, e todos a tratam como a neném.
-- **O Jaca nunca diz mamãe nem papai** (`eFilho` em `familia.js`). Ele não é irmão de ninguém, é o melhor amigo do Beto, e o Lucas pediu assim. Com a pessoa de mamãe ou papai, ele a chama como antes, não pede colo nem conversa sobre ela, e o comentário do nome novo fica para um filho.
+- **O Jaca e a Lúcia nunca dizem mamãe nem papai** (`eFilho` em `familia.js`). Não são irmãos dos porquinhos: ele é o melhor amigo do Beto, ela é a nano que aluga um terreno do Ed, e o Lucas pediu assim. Com a pessoa de mamãe ou papai, eles a chamam como antes, não pedem colo nem conversam sobre ela, e o comentário do nome novo fica para um filho.
 - **A Lúcia tem 1/146 por cubinho, e não os 1/224 da fazenda** (`LUCIA` em `modelo-lucia.js`). No tamanho de lá não se vê o rosto dela; aqui ela ainda é a menor de todos.
 - **A lama não passa da jardineira da Lúcia** (`sujar` em `Comandante`). No rosto dela, pequeno assim, cobriria os óculos e o sorriso.
 - **A Lúcia tira os óculos quando perde a pose** (`SEM_OCULOS` em `atores.js`): no colo, na cócega, no abraço e tonta. As falas contam com isso ("Cadê os meus óculos?", em `PEGO`).
